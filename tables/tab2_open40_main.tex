@@ -1,0 +1,18 @@
+\begin{table*}[t]
+  \centering
+  \scriptsize
+  \caption{Primary Open-World Manipulation Benchmark Across All $8$ Official RoboDojo Open Tasks ($5$ Frozen Layouts/Task = $40$ Strictly Paired Episodes, \texttt{Pass@1}, Frozen DrawCan Adapter on 14B VPP-2). Rightmost column reports completed $160$-episode full-suite reference ($20$ layouts/task).}
+  \label{tab:open40_main}
+  \setlength{\tabcolsep}{2.1pt}
+  \renewcommand{\arraystretch}{1.04}
+  \begin{tabular}{@{}lc cccccccc cc c@{}}
+    \toprule
+    \textbf{System / Method} & $N$ & \textbf{Gen.\ Pick} & \textbf{Solve Eq.} & \textbf{Stack Lang} & \textbf{Class.\ Lang} & \textbf{Tools Box} & \textbf{Align Blk} & \textbf{Pour Lang} & \textbf{Conv.\ Img} & \textbf{Paired SR} & \textbf{Mean Score} & \textbf{Full-160 SR} \\
+    \midrule
+    VPP-2 (14B Native Text) & 40 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 4.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0.0\% (0/40) & 0.50 & 3.12\% (5/160) \\
+    VPP-2 + RGB-Overlay VP & 40 & 0\% / --- & 0\% / --- & 0\% / --- & 20\% / --- & 0\% / --- & 0\% / --- & 0\% / --- & 0\% / --- & 2.5\% (1/40) & --- & 1.25\% (2/160) \\
+    \textbf{DrawCan (Gemini 4 Carbon)} & \textbf{40} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & --- \\
+    \textbf{DrawCan (Gemini 4 Neon)} & \textbf{40} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

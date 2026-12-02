@@ -1,0 +1,18 @@
+\begin{table}[b]
+  \centering
+  \scriptsize
+  \caption{RSS 2027 Stage-2 Extension Charter Matrix (Feb.--Apr.\ 2027), defining pre-specified scales and falsification criteria.}
+  \label{tab:charter}
+  \setlength{\tabcolsep}{2.4pt}
+  \renewcommand{\arraystretch}{1.01}
+  \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{4.35cm}@{}}
+    \toprule
+    \textbf{Axis} & \textbf{Planned Study \& Scale} & \textbf{Verification / Falsification Criterion} \\
+    \midrule
+    \textbf{A1} & Leave-one-out adapter ablations ($544$w) & Isolate Soft-Argmax, $30\times 52$ grid, $\sigma_{\text{cf}}$, and $\mathcal{L}_{\text{brake}}$ at matched steps. \\
+    \textbf{A2} & Multi-seed Open-8 ($160$) \& Non-Open ($\ge\!150$) & Beat VPP-2 on Open-8 while retaining $\ge\!90\%$ Seen-5 ($\ge\!3$ seeds). \\
+    \textbf{A3} & Dual-wrist VP + masks on dense clutter & Lift clutter non-default source swap ($19.2\%\to {>}70\%$). \\
+    \textbf{A4} & Physical ARX-X5 + real-time gate $w_\phi$ & Verify sim-to-real transfer, cut turn latency, and fix $w\!=\!1$ stiffness. \\
+    \bottomrule
+  \end{tabular}
+\end{table}

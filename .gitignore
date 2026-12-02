@@ -1,0 +1,27 @@
+# LaTeX build artifacts (keep figures/*.pdf tracked for Overleaf compilation)
+_tmp/
+/main.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local rendered PNG previews & figure helper scripts
+figures/fig1_hero_overview.png
+figures/fig3_phase_handoff.png
+figures/fig_quant_diagnostics.png
+figures/*.py
+
+# Local slides, lock files, starter kit & internal notes (remain safely on local disk)
+*.pptx
+~$*
+template_orig/
+PAPER_AUDIT_MEMO.md
+SYNC_FROM_VP_WAM_20261201.md
+README.md
+build.ps1

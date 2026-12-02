@@ -1,0 +1,67 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{times}
+
+% Official RSS template packages (DO NOT alter margins, font sizes, or spacing)
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{multicol}
+\usepackage[bookmarks=true,hidelinks]{hyperref}
+
+% Standard academic math, tables, and graphics packages (Type-1 font safe)
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+
+% Clean anonymized PDF metadata
+\pdfinfo{
+   /Author ()
+   /Title  (From SayCan to DrawCan: Steering World-Action Models for Open-World Manipulation via 4D Visual Prompting)
+   /Subject (Robotics: Science and Systems 2027 Stage 1 Extended Abstract)
+   /Keywords (World-Action Models; Visual Prompting; Flow Matching; Bimanual Manipulation; Embodied Agents)
+}
+\hypersetup{
+   pdfauthor={},
+   pdftitle={From SayCan to DrawCan: Steering World-Action Models for Open-World Manipulation via 4D Visual Prompting},
+   pdfsubject={Robotics: Science and Systems 2027 Stage 1 Extended Abstract},
+   pdfcreator={},
+   pdfproducer={}
+}
+
+% Helper macro for remaining in-progress benchmark slots
+\newcommand{\todo}[1]{\textcolor{red!75!black}{\textbf{[TODO: #1]}}}
+\newcommand{\tbd}{\textit{TBD}}
+
+\begin{document}
+
+% Paper title
+\title{From SayCan to DrawCan: Steering World-Action Models for Open-World Manipulation via 4D Visual Prompting}
+
+% Double-blind anonymous author line (replace [TBD] with assigned OpenReview Paper-ID)
+\author{Author Names Omitted for Anonymous Review. Paper-ID [TBD]}
+
+\maketitle
+
+\input{sections/00_abstract}
+
+\IEEEpeerreviewmaketitle
+
+% =========================================================================
+% RSS 2027 Stage 1 Extended Abstract: STRICT 5 pages content + 1 page refs
+% =========================================================================
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem_and_diagnosis}
+\input{sections/04_method}
+\input{sections/05_experiments}
+\input{sections/06_stage2_charter}
+\input{sections/07_limitations_conclusion}
+
+% Force References onto Page 6 to guarantee strict 5+1 compliance
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,159 @@
+\RequirePackage{fix-cm}
+\documentclass[border=2pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc}
+
+% Exact semantic colors matching Figure 1 (Indigo = Agent 4D Steering, Teal = Frozen WAM Prior)
+\definecolor{cAgent}{HTML}{2563EB}
+\definecolor{cAgentDark}{HTML}{1E3A8A}
+\definecolor{cWam}{HTML}{0D9488}
+\definecolor{cWamDark}{HTML}{134E4A}
+\definecolor{cInk}{HTML}{0F172A}
+\definecolor{cSub}{HTML}{475569}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    name=ax,
+    xbar stacked,
+    width=7.75cm,
+    height=4.30cm,
+    xmin=0, xmax=100,
+    ymin=0.38, ymax=11.62,
+    bar width=5.2pt,
+    ytick={1,2,3,4,5,6,7,8,9,10,11},
+    yticklabels={
+        {Put Bottles (In-Dist.)},
+        {Push-T (Planar)},
+        {Pour Cup (In-Dist.)},
+        {Build Tower (1.1\,mm)},
+        {Stack Blocks (3-Cube)},
+        {Cover Blocks (Seq.)},
+        {Classify Objects (6-Obj)},
+        {Press by Number (Cnt.)},
+        {Stack by Lang.\ [\textbf{Open}]},
+        {Solve Equation [\textbf{Open}]},
+        {Pour by Lang.\ [\textbf{Open}]}
+    },
+    yticklabel style={font=\fontsize{6.1}{6.8}\selectfont, text=cInk},
+    xtick={0,25,50,75,100},
+    xticklabel={\pgfmathprintnumber{\tick}\%},
+    xticklabel style={font=\fontsize{6.1}{6.8}\selectfont, text=cSub},
+    xlabel={Step-Weighted Velocity Share: Agent 4D Steering vs.\ Frozen WAM (\%)},
+    xlabel style={font=\fontsize{6.4}{7.2}\selectfont, text=cInk, yshift=2pt},
+    axis line style={line width=0.55pt, cInk!75},
+    tick style={line width=0.45pt, cInk!65},
+    xmajorgrids=true,
+    grid style={densely dashed, gray!32, line width=0.35pt},
+    legend columns=2,
+    legend style={
+        at={(0.48,1.03)},
+        anchor=south,
+        draw=black!22,
+        fill=white,
+        font=\fontsize{6.2}{7.0}\selectfont,
+        column sep=6pt,
+        inner sep=2pt
+    },
+    clip=false
+]
+
+% 1. Agent 4D Steering Share (Indigo, left side of stacked bar)
+\addplot+[
+    xbar,
+    fill=cAgent!85,
+    draw=cAgentDark,
+    line width=0.35pt
+] coordinates {
+    (0.0, 1)
+    (0.0, 2)
+    (4.9, 3)
+    (10.1, 4)
+    (26.8, 5)
+    (49.3, 6)
+    (61.7, 7)
+    (75.0, 8)
+    (59.2, 9)
+    (63.9, 10)
+    (77.3, 11)
+};
+\addlegendentry{\textbf{Agent 4D Steering ($w_t\,v_{\text{vp}}$)}}
+
+% 2. Native Frozen WAM Share (Teal, right side of stacked bar)
+\addplot+[
+    xbar,
+    fill=cWam!82,
+    draw=cWamDark,
+    line width=0.35pt
+] coordinates {
+    (100.0, 1)
+    (100.0, 2)
+    (95.1, 3)
+    (89.9, 4)
+    (73.2, 5)
+    (50.7, 6)
+    (38.3, 7)
+    (25.0, 8)
+    (40.8, 9)
+    (36.1, 10)
+    (22.7, 11)
+};
+\addlegendentry{\textbf{Frozen VPP-2 WAM ($(1\!-\!w_t)\,v_{\text{lang}}$)}}
+
+% Reset stacking so annotation coordinates use standard (0..100, 1..11) axis cs
+\pgfplotsset{stack plots=false}
+
+% Horizontal regime dividers separating the 3 task families
+\draw[cInk!55, densely dashed, line width=0.55pt] (axis cs:0, 4.5) -- (axis cs:100, 4.5);
+\draw[cInk!55, densely dashed, line width=0.55pt] (axis cs:0, 8.5) -- (axis cs:100, 8.5);
+
+% Right-margin task-type regime brackets & labels
+\draw[cWamDark!75, line width=0.55pt] (axis cs:101.2, 0.75) -- (axis cs:102.4, 0.75) -- (axis cs:102.4, 4.25) -- (axis cs:101.2, 4.25);
+\node[anchor=west, font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cWamDark, align=left] at (axis cs:102.8, 2.5) {In-Dist.\\Contact};
+
+\draw[cSub!80, line width=0.55pt] (axis cs:101.2, 4.75) -- (axis cs:102.4, 4.75) -- (axis cs:102.4, 8.25) -- (axis cs:101.2, 8.25);
+\node[anchor=west, font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cSub, align=left] at (axis cs:102.8, 6.5) {Multi-Stage\\Sorting};
+
+\draw[cAgentDark!85, line width=0.55pt] (axis cs:101.2, 8.75) -- (axis cs:102.4, 8.75) -- (axis cs:102.4, 11.25) -- (axis cs:101.2, 11.25);
+\node[anchor=west, font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cAgentDark, align=left] at (axis cs:102.8, 10.0) {Open-World\\Reasoning};
+
+\end{axis}
+
+% Pure TikZ percentage callouts drawn ON TOP of bars (after \end{axis})
+\newcommand{\barlbl}[3]{%
+  \pgfmathsetmacro{\rx}{#1/100.0}%
+  \pgfmathsetmacro{\ry}{(#2-0.38)/11.24}%
+  \path ($(ax.south west)!\rx!(ax.south east)$) coordinate (px);
+  \path ($(ax.south west)!\ry!(ax.north west)$) coordinate (py);
+  \node[font=\fontsize{4.9}{5.3}\selectfont\bfseries, text=white, inner sep=0pt] at (px |- py) {#3};%
+}
+\barlbl{50.0}{1}{100\% Native WAM}
+\barlbl{50.0}{2}{100\% Native WAM}
+\barlbl{52.5}{3}{95\% WAM}
+\barlbl{55.0}{4}{90\% WAM}
+
+\barlbl{13.4}{5}{27\%}
+\barlbl{63.4}{5}{73\% WAM}
+
+\barlbl{24.6}{6}{49\%}
+\barlbl{74.6}{6}{51\%}
+
+\barlbl{30.8}{7}{62\% Agent}
+\barlbl{80.8}{7}{38\%}
+
+\barlbl{37.5}{8}{75\% Agent}
+\barlbl{87.5}{8}{25\%}
+
+\barlbl{29.6}{9}{59\% Agent}
+\barlbl{79.6}{9}{41\%}
+
+\barlbl{32.0}{10}{64\% Agent}
+\barlbl{82.0}{10}{36\%}
+
+\barlbl{38.6}{11}{77\% Agent}
+\barlbl{88.6}{11}{23\%}
+\end{tikzpicture}
+\end{document}

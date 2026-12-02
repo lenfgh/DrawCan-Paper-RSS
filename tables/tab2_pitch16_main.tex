@@ -1,0 +1,32 @@
+\begin{table*}[t]
+  \centering
+  \scriptsize
+  \caption{Control-Law Ablations, Zero-Retraining 3D Surface Grounding, and Multimodal Agent Scaling on the 16-Episode Matched Diagnostic Suite ($7$ In-Distribution Native-Pass Anchors, $6$ Native Non-Open Failures, and $3$ Open-World Tasks; Strict \texttt{Pass@1}, Frozen DrawCan Adapter on 14B VPP-2).}
+  \label{tab:pitch16_main}
+  \setlength{\tabcolsep}{2.6pt}
+  \renewcommand{\arraystretch}{1.03}
+  \begin{tabular}{@{}lcc ccccc@{}}
+    \toprule
+    \textbf{Configuration / Agent Backbone} & \textbf{Velocity Fusion} & \textbf{3D Grounding} & \textbf{SR (\%)} & \textbf{Mean Score} & \textbf{In-Dist.\ (7)} & \textbf{Rescue (6)} & \textbf{Open Suite (3)} \\
+    \midrule
+    Native VPP-2 (14B Language Only) & Pure Native ($w\!=\!0$) & --- & 43.8 & 43.8 & 100.0 & 0.0 & 0.0 \\
+    \midrule
+    \multicolumn{8}{@{}l}{\emph{Part A: Velocity-Fusion \& 3D Grounding Ablations (Fixed Frozen 14B Adapter)}} \\
+    Discrete Contact Snapback (Gemini 4 Neon) & Hard Snapback & 2D Tabletop & 0.0 & 3.4 & 5.7 & 2.5 & 0.0 \\
+    Clamped High-VP Blending ($w_t \ge 0.50$) & Clamped ODE & 2D Tabletop & 6.7 & 8.3 & 15.7 & 3.0 & 0.0 \\
+    DrawCan w/ 2D Tabletop Plane (Gemini 4 Neon) & Unclamped ODE & 2D Tabletop & 25.0 & 30.3 & 60.0 & 7.5 & 6.7 \\
+    \textbf{DrawCan Full (Gemini 4 Neon)} & \textbf{Unclamped ODE} & \textbf{3D Surface-Ray} & \textbf{37.5} & \textbf{45.3} & 51.4 & \textbf{40.8} & \textbf{40.0} \\
+    \midrule
+    \multicolumn{8}{@{}l}{\emph{Part B: Plug-and-Play Multimodal Agent Scaling (Identical Frozen 14B Adapter \& 3D Surface-Ray)}} \\
+    RoboBrain2.5-8B-MT (Embodied 8B, Non-Thinking) & Unclamped ODE & 3D Surface-Ray & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+    DeepSeek-Flash (Fast Non-Thinking VLM) & Unclamped ODE & 3D Surface-Ray & 0.0 & 3.1 & 7.1 & 0.0 & 0.0 \\
+    Qwen3.8-27B (Open-Weight Thinking 27B) & Unclamped ODE & 3D Surface-Ray & 6.2 & 6.3 & 14.3 & 0.0 & 0.0 \\
+    Gemma-4-31B-it (Open-Weight Thinking 31B)$^\dagger$ & Unclamped ODE & 3D Surface-Ray & 6.7 & 6.7 & 14.3 & 0.0 & 0.0 \\
+    \textbf{Gemini 4 Neon (Frontier Multimodal Thinking)} & \textbf{Unclamped ODE} & \textbf{3D Surface-Ray} & \textbf{37.5} & \textbf{45.3} & 51.4 & \textbf{40.8} & \textbf{40.0} \\
+    \textbf{Gemini 4 Carbon (Frontier Multimodal Thinking)}$^\ddagger$ & \textbf{Unclamped ODE} & \textbf{3D Surface-Ray} & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1.0pt}
+  \parbox{\textwidth}{\scriptsize $^\dagger$\texttt{Gemma-4-31B-it} evaluated on $15/16$ episodes ($6.25\%$ conservatively at $N\!=\!16$); clamping ablation ran on $N\!=\!15$. $^\ddagger$On 2D Tabletop, Gemini~4 Carbon already reaches $\mathbf{43.8\%}$ SR and $\mathbf{48.1}$ Mean ($\mathbf{85.7}$ In-Dist.\ Pass, $28.3$ Failure Rescue), surpassing native VPP-2 overall.}
+\end{table*}
