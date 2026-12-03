@@ -22,11 +22,11 @@
     DeepSeek-Flash (Fast Non-Thinking VLM) & Unclamped ODE & 3D Surface-Ray & 0.0 & 3.1 & 7.1 & 0.0 & 0.0 \\
     Qwen3.8-27B (Open-Weight Thinking 27B) & Unclamped ODE & 3D Surface-Ray & 6.2 & 6.3 & 14.3 & 0.0 & 0.0 \\
     Gemma-4-31B-it (Open-Weight Thinking 31B)$^\dagger$ & Unclamped ODE & 3D Surface-Ray & 6.7 & 6.7 & 14.3 & 0.0 & 0.0 \\
+    \textbf{Gemini 4 Carbon (Frontier Multimodal Thinking)}$^\ddagger$ & \textbf{Unclamped ODE} & 2D Tabletop & \textbf{43.8} & \textbf{48.1} & \textbf{85.7} & 28.3 & 0.0 \\
     \textbf{Gemini 4 Neon (Frontier Multimodal Thinking)} & \textbf{Unclamped ODE} & \textbf{3D Surface-Ray} & \textbf{37.5} & \textbf{45.3} & 51.4 & \textbf{40.8} & \textbf{40.0} \\
-    \textbf{Gemini 4 Carbon (Frontier Multimodal Thinking)}$^\ddagger$ & \textbf{Unclamped ODE} & \textbf{3D Surface-Ray} & \tbd & \tbd & \tbd & \tbd & \tbd \\
     \bottomrule
   \end{tabular}
 
   \vspace{1.0pt}
-  \parbox{\textwidth}{\scriptsize $^\dagger$\texttt{Gemma-4-31B-it} evaluated on $15/16$ episodes ($6.25\%$ conservatively at $N\!=\!16$); clamping ablation ran on $N\!=\!15$. $^\ddagger$On 2D Tabletop, Gemini~4 Carbon already reaches $\mathbf{43.8\%}$ SR and $\mathbf{48.1}$ Mean ($\mathbf{85.7}$ In-Dist.\ Pass, $28.3$ Failure Rescue), surpassing native VPP-2 overall.}
+  \parbox{\textwidth}{\scriptsize $^\dagger$\texttt{Gemma-4-31B-it} evaluated on $15/16$ episodes ($6.25\%$ conservatively at $N\!=\!16$); clamping ablation ran on $N\!=\!15$. $^\ddagger$Gemini~4 Carbon evaluated on the 2D Tabletop bridge (surpassing native VPP-2 overall at $48.1$ vs.\ $43.8$); 3D Surface-Ray evaluation on Open-8 is reported in Table~\ref{tab:open40_main} ($13.00$ Mean, $9\text{W}/31\text{T}/0\text{L}$).}
 \end{table*}

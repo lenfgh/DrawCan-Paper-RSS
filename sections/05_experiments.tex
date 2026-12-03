@@ -8,7 +8,7 @@
 We evaluate closed-loop bimanual manipulation on RoboDojo ARX-X5 with a single frozen DrawCan checkpoint on 14B VPP-2~\cite{guo2026vpp2}, strict \texttt{Pass@1}, zero simulator/reward access, and $\|\Delta I\|_{\infty}=0$. While native VPP-2 reaches $70.0\%$ SR ($1.1$--$1.3$\,mm precision) on Seen-5 ($81.5\%$ on Other-27), we evaluate: (i) \textbf{Open-World Benchmark (Table~\ref{tab:open40_main})} across all $8$ official open tasks ($40$ paired episodes over $5$ frozen layouts/task, plus $160$-episode reference); and (ii) \textbf{Matched Ablation \& Agent-Scaling Suite (Table~\ref{tab:pitch16_main})} across $7$ in-distribution native-pass anchors, $6$ native non-open failures, and $3$ open tasks.
 
 \subsection{Open-World Manipulation vs.\ Native and RGB-Overlay Baselines}
-Table~\ref{tab:open40_main} shows native 14B VPP-2 collapses to $3.12\%$ SR across $160$ Open-8 episodes ($0\%$ on $6/8$ tasks) and $0.0\%$ SR ($0/40$, $0.50$ mean score) on the paired suite. \texttt{VPP-2 + RGB-Overlay VP} reaches only $2.5\%$ ($1/40$; $1.25\%$ on $160$), confirming in closed loop that RGB overlays and collinearity shortcuts fail to unlock open-world manipulation (\tbd\ paired DrawCan rows updated upon completion).
+Table~\ref{tab:open40_main} shows native 14B VPP-2 collapses to $3.12\%$ SR across $160$ Open-8 episodes ($0\%$ on $6/8$ tasks) and $0.0\%$ SR ($0/40$, $0.50$ mean) on the paired suite, while \texttt{VPP-2 + RGB-Overlay VP} reaches only $2.5\%$ ($1/40$). Over the identical frozen 14B WAM, \textbf{DrawCan} achieves statistically significant, \emph{zero-regression} gains with both frontier agents: Gemini~4 Neon reaches $\mathbf{17.5\%}$ SR ($7/40$; $100\%$ on \texttt{general\_pickup}) and $\mathbf{20.50}$ mean ($\mathbf{+20.00}$, $95\%$ CI $[+9.0,+32.5]$, $13\text{W}/27\text{T}/0\text{L}$), while Gemini~4 Carbon reaches $\mathbf{10.0\%}$ SR and $\mathbf{13.00}$ mean ($\mathbf{+12.50}$, $9\text{W}/31\text{T}/0\text{L}$), autonomously raising effective VP share above $62\%$ ($<4.2\%$ pure $w\!=\!0$).
 
 \subsection{Control-Law, 3D Grounding \& Agent-Scaling Analysis}
 Table~\ref{tab:pitch16_main} isolates three closed-loop design axes on frozen 14B VPP-2:
@@ -25,11 +25,9 @@ Under the identical frozen adapter, surface-ray bridge, and experience harness, 
 \subsection{Task-Adaptive Division of Labor Between Agent and WAM}
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.99\linewidth]{figures/fig3_phase_handoff.pdf}
-  \caption{Task-adaptive velocity division between Agent 4D steering ($w_t\,v_{\text{vp}}$, blue) and frozen VPP-2 WAM ($(1\!-\!w_t)\,v_{\text{lang}}$, teal) across three task families ($9{,}096$ steps). DrawCan delegates unambiguous contact skills to VPP-2 ($90$--$100\%$), shares control on multi-stage sorting ($25$--$73\%$ WAM), and lets the agent lead open-world reasoning ($59$--$77\%$) while retaining $23$--$41\%$ WAM share for terminal contact.}
+  \includegraphics[width=0.96\linewidth]{figures/fig3_phase_handoff.pdf}
+  \caption{Task-adaptive velocity division between Agent 4D steering ($w_t\,v_{\text{vp}}$, blue) and frozen VPP-2 WAM ($(1\!-\!w_t)\,v_{\text{lang}}$, teal) across three task families ($9{,}096$ steps): native WAM dominates unambiguous contact ($90$--$100\%$), shares multi-stage sorting ($25$--$73\%$), and handles terminal seating ($23$--$41\%$) after agent-led open routing ($59$--$77\%$).}
   \label{fig:phase_handoff}
 \end{figure}
-
-\input{tables/tab3_extension_charter}
 
 Figure~\ref{fig:phase_handoff} quantifies how DrawCan allocates authority across task families. On unambiguous contact skills (\texttt{put\_bottles}, \texttt{push\_T}, \texttt{build\_tower}), it delegates $90$--$100\%$ of velocity flux to frozen VPP-2 ($67.0\%$ non-open mean). Conversely, on open-world reasoning and ordered disambiguation (\texttt{solve\_equation}, \texttt{press\_by\_number}, \texttt{pour\_by\_language}), the agent supplies $59$--$77\%$ of velocity flux ($69.3\%$ open mean) to route past distractors, while annealing terminal contact ($18.5\%$ VP share at release/insertion) so VPP-2 executes millimeter seating.

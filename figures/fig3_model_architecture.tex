@@ -1,0 +1,304 @@
+\RequirePackage{fix-cm}
+\documentclass[border=2pt]{standalone}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,patterns}
+
+% AW-0 Image 2 Inspired Pastel Token & Expert Palette
+\definecolor{cInk}{HTML}{1E293B}
+\definecolor{cSub}{HTML}{475569}
+
+\definecolor{cSageBg}{HTML}{DCFCE7}
+\definecolor{cSageBd}{HTML}{86EFAC}
+\definecolor{cSageTx}{HTML}{166534}
+
+\definecolor{cSkyBg}{HTML}{DBEAFE}
+\definecolor{cSkyBd}{HTML}{93C5FD}
+\definecolor{cSkyTx}{HTML}{1E40AF}
+
+\definecolor{cLavBg}{HTML}{F3E8FF}
+\definecolor{cLavBd}{HTML}{D8B4FE}
+\definecolor{cLavTx}{HTML}{6B21A8}
+
+\definecolor{cAmbBg}{HTML}{FEF3C7}
+\definecolor{cAmbBd}{HTML}{FCD34D}
+\definecolor{cAmbTx}{HTML}{B45309}
+
+\definecolor{cMotBg}{HTML}{E2E8F0}
+\definecolor{cMotBd}{HTML}{94A3B8}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >= {Stealth[length=1.8mm, width=1.3mm]},
+    outerbox/.style={rounded corners=5pt, draw=cInk!75, line width=0.85pt, fill=white},
+    expert/.style={rounded corners=4pt, line width=0.75pt},
+    tok/.style={rounded corners=1.6pt, minimum width=0.42cm, minimum height=0.42cm, inner sep=0pt, line width=0.6pt},
+    pill/.style={rounded corners=2.6pt, line width=0.6pt}
+]
+
+% Double-Column Canvas: 24.00 cm x 7.75 cm (AW-0 Image 2 3-panel architecture layout!)
+\fill[white] (0,0) rectangle (24.00, 7.75);
+
+% =========================================================================
+% TOP FULL-WIDTH PANEL (y = 3.68 .. 7.52): DRAWCAN DUAL-STREAM FRAMEWORK
+% =========================================================================
+\draw[outerbox] (0.08, 3.68) rectangle (23.92, 7.52);
+% Centered Top-Border Interrupting Title (AW-0 Image 2 Signature!)
+\fill[white] (9.45, 7.36) rectangle (14.55, 7.68);
+\node[font=\fontsize{10.2}{11.0}\selectfont\bfseries, text=cInk] at (12.00, 7.52)
+  {DrawCan MoT Framework};
+
+% --- Left Expert: 4D Side-Channel Adapter (x = 0.36 .. 6.42) ---
+\draw[expert, draw=cSageBd!95, fill=cSageBg!85] (0.36, 5.26) rectangle (6.42, 6.66);
+\node[font=\fontsize{8.6}{9.4}\selectfont\bfseries, text=cInk] at (3.39, 6.40)
+  {4D Side-Channel ($0.92\%$)};
+\node[font=\fontsize{6.8}{7.4}\selectfont, text=cSageTx] at (3.39, 6.06)
+  {30$\times$52 Cross-Attn $\cdot$ Soft-Argmax $\cdot$ 4D $\Delta z$};
+
+% Output tokens above Left Expert
+\foreach \tx/\sym in {1.60/$\oplus$, 2.25/$\oplus$, 2.90/$\odot$, 3.55/$\odot$, 4.20/$\Delta$, 4.85/$\Delta$} {
+    \node[tok, draw=cSageTx!80, fill=cSageBg] at (\tx, 6.96) {\fontsize{6.4}{6.8}\selectfont\textcolor{cSageTx}{\sym}};
+}
+
+% Inputs below Left Expert: 4D Canvas + 2 Trapezoid Encoders
+\node[inner sep=0pt, draw=cSageTx!75, line width=0.5pt] at (1.52, 4.24)
+  {\includegraphics[width=2.10cm,height=1.02cm]{assets_fig1/canvas_s2.png}};
+
+\draw[fill=cSageBg, draw=cSageTx!65, line width=0.55pt]
+  (2.86, 4.18) -- (4.38, 4.18) -- (4.14, 4.68) -- (3.10, 4.68) -- cycle;
+\node[font=\fontsize{6.0}{6.6}\selectfont\bfseries, text=cSageTx, align=center] at (3.62, 4.42) {3D Conv\\$30\!\times\!52$};
+
+\draw[fill=cSageBg, draw=cSageTx!65, line width=0.55pt]
+  (4.62, 4.18) -- (6.26, 4.18) -- (6.02, 4.68) -- (4.86, 4.68) -- cycle;
+\node[font=\fontsize{6.0}{6.6}\selectfont\bfseries, text=cSageTx, align=center] at (5.44, 4.42) {Soft-Argmax\\$60\!\times\!76$};
+
+\node[font=\fontsize{5.9}{6.5}\selectfont, text=cSub] at (4.62, 3.92)
+  {Pure-Black Canvas $C_t$ ($\|\Delta I\|_\infty\!=\!0$)};
+
+\draw[->, cSageTx, line width=0.75pt] (2.58, 4.42) -- (2.96, 4.42);
+\draw[->, cSageTx, line width=0.75pt] (3.62, 4.68) -- (3.62, 5.26);
+\draw[->, cSageTx, line width=0.75pt] (5.44, 4.68) -- (5.44, 5.26);
+
+% --- Middle Expert: Frozen 14B Video Expert (x = 6.68 .. 13.08) ---
+\draw[expert, draw=cSkyBd!95, fill=cSkyBg!85] (6.68, 5.26) rectangle (13.08, 6.66);
+\node[font=\fontsize{8.6}{9.4}\selectfont\bfseries, text=cInk] at (9.88, 6.40)
+  {Frozen 14B Video Expert};
+\node[font=\fontsize{6.8}{7.4}\selectfont, text=cSkyTx] at (9.88, 6.06)
+  {Dual 1-Step KV Prefill ($\text{KV}_{\text{lang}} \parallel \text{KV}_{\text{vp}}$)};
+
+% Output tokens above Video Expert
+\foreach \tx in {7.95, 8.60} {
+    \node[tok, draw=cInk!45, fill=white] at (\tx, 6.96) {};
+}
+\foreach \tx in {9.55, 10.20, 10.85, 11.50} {
+    \node[tok, draw=cSkyTx!75, fill=cSkyBg, postaction={pattern=north east lines, pattern color=cSkyTx!35}] at (\tx, 6.96) {};
+}
+
+% Inputs below Video Expert: Clean RGB + VAE + UMT5
+\node[inner sep=0pt] at (7.76, 4.18) {\includegraphics[width=1.56cm,height=0.88cm]{assets_fig1/round_exec_0.png}};
+\node[inner sep=0pt] at (9.16, 4.18) {\includegraphics[width=1.08cm,height=0.88cm]{assets_fig1/grid_wrist_L.png}};
+
+\draw[fill=cSkyBg!65, draw=cSkyTx!60, line width=0.55pt]
+  (9.88, 4.18) -- (11.24, 4.18) -- (11.00, 4.68) -- (10.12, 4.68) -- cycle;
+\node[font=\fontsize{6.1}{6.6}\selectfont\bfseries, text=cSkyTx] at (10.56, 4.42) {Wan-VAE};
+
+\draw[fill=cMotBg, draw=cMotBd, line width=0.55pt]
+  (11.44, 4.18) -- (12.92, 4.18) -- (12.68, 4.68) -- (11.68, 4.68) -- cycle;
+\node[font=\fontsize{6.1}{6.6}\selectfont\bfseries, text=cInk] at (12.18, 4.42) {UMT5 Bank};
+\node[font=\fontsize{6.0}{6.6}\selectfont\itshape, text=cSub] at (12.18, 3.92) {\texttt{"pick"}, \texttt{"place"}};
+
+\draw[->, cSkyTx, line width=0.75pt] (10.56, 4.68) -- (10.56, 5.26);
+\draw[->, cInk!65, line width=0.75pt] (12.18, 4.68) -- (12.18, 5.26);
+
+% --- Right-Center Expert: Frozen 2B Action Expert (x = 13.34 .. 18.88) ---
+\draw[expert, draw=cLavBd!95, fill=cLavBg!85] (13.34, 5.26) rectangle (18.88, 6.66);
+\node[font=\fontsize{8.6}{9.4}\selectfont\bfseries, text=cInk] at (16.11, 6.40)
+  {Frozen 2B Action Expert};
+\node[font=\fontsize{6.8}{7.4}\selectfont, text=cLavTx] at (16.11, 6.06)
+  {32-Step 16-DoF Flow Velocity ($d\!=\!1024$)};
+
+% Output denoised action tokens + mini branching trajectory above Action Expert
+\foreach \tx in {14.25, 14.90, 15.55} {
+    \node[tok, draw=cLavTx!75, fill=cLavBg, postaction={pattern=north east lines, pattern color=cLavTx!35}] at (\tx, 6.96) {};
+}
+\draw[->, cInk!75, line width=0.65pt] (16.35, 6.76) -- (16.35, 7.28);
+\draw[->, cInk!75, line width=0.65pt] (16.35, 6.76) -- (18.65, 6.76);
+\draw[cSkyTx, line width=0.95pt] (16.42, 6.98) .. controls (17.15, 7.22) and (17.85, 7.18) .. (18.52, 7.20);
+\draw[cSageTx, line width=0.95pt] (16.42, 6.98) .. controls (17.15, 6.82) and (17.85, 6.92) .. (18.52, 6.86);
+
+% Inputs below Action Expert: Proprio q_t + Noisy Action Tokens + Token Legend
+\draw[cMotBd, fill=white, line width=0.6pt] (13.92, 4.86) circle[radius=0.19cm];
+\node[font=\fontsize{6.2}{6.8}\selectfont, text=cInk, align=center] at (13.92, 4.38) {Proprio\\$q_t$ (16D)};
+\draw[->, cInk!65, line width=0.7pt] (13.92, 5.05) -- (13.92, 5.26);
+
+\foreach \tx in {14.90, 15.44, 15.98} {
+    \node[tok, minimum width=0.38cm, minimum height=0.38cm, draw=cLavTx!75, fill=cLavBd!65] at (\tx, 4.86) {};
+}
+\node[pill, draw=cLavBd, fill=cLavBg, font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cLavTx, inner xsep=4pt, inner ysep=2pt] at (15.44, 4.34)
+  {Noisy Action $x_\tau$};
+
+% Compact Token Legend (bottom-right of center)
+\node[tok, minimum width=0.30cm, minimum height=0.30cm, draw=cAmbBd!95, fill=cAmbBg] at (16.82, 4.86) {};
+\node[anchor=west, font=\fontsize{5.9}{6.4}\selectfont, text=cInk] at (17.02, 4.86) {RGB/VAE};
+\node[tok, minimum width=0.30cm, minimum height=0.30cm, draw=cSageTx!80, fill=cSageBg] at (16.82, 4.42) {\fontsize{5.4}{5.8}\selectfont$\odot$};
+\node[anchor=west, font=\fontsize{5.9}{6.4}\selectfont, text=cInk] at (17.02, 4.42) {4D Sketch};
+\node[tok, minimum width=0.30cm, minimum height=0.30cm, draw=cLavTx!75, fill=cLavBd!65] at (16.82, 3.98) {};
+\node[anchor=west, font=\fontsize{5.9}{6.4}\selectfont, text=cInk] at (17.02, 3.98) {Flow State};
+
+% --- SPANNING SHARED CROSS-ATTENTION + GATEABLE LORA BAR ---
+\draw[rounded corners=3.5pt, draw=cMotBd, fill=cMotBg, line width=0.75pt] (0.26, 5.34) rectangle (18.98, 5.84);
+\node[font=\fontsize{8.4}{9.0}\selectfont\bfseries, text=cInk] at (9.62, 5.59)
+  {Multimodal Cross-Attention + Gateable Rank-32 LoRA ($\alpha\in\{0,1\}$: $\alpha\!=\!0 \Rightarrow$ Bit-Exact VPP-2)};
+
+% --- Far-Right inside Top Panel (x = 19.22 .. 23.76): Action Execution Modes (AW-0 Image 2 Right!) ---
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cInk] at (21.50, 7.22)
+  {Action Execution};
+
+% Mode 1: Pure WAM (w = 0)
+\node[font=\fontsize{6.8}{7.4}\selectfont\bfseries, text=cSub] at (21.50, 6.86) {Prior-Aligned ($w_t\!=\!0$)};
+\draw[pill, draw=cLavBd!95, fill=cLavBg] (19.66, 6.38) rectangle (23.34, 6.70);
+\node[font=\fontsize{6.6}{7.2}\selectfont\bfseries, text=cLavTx] at (21.50, 6.54) {Native WAM $v_{\text{lang}}$};
+\node[font=\fontsize{6.6}{7.2}\selectfont\bfseries, text=cInk] at (21.50, 6.06) {Robot ($1.1$\,mm)};
+\draw[->, cInk!75, line width=0.65pt] (21.50, 6.38) -- (21.50, 6.20);
+
+% Mode 2: Hybrid ODE (0 < w_t <= 1)
+\node[font=\fontsize{6.8}{7.4}\selectfont\bfseries, text=cSub] at (21.50, 5.66) {Open Hybrid ($w_t(\tau)$)};
+\draw[pill, draw=cSageBd!95, fill=cSageBg] (19.66, 5.18) rectangle (23.34, 5.50);
+\node[font=\fontsize{6.6}{7.2}\selectfont\bfseries, text=cSageTx] at (21.50, 5.34) {4D Surface Sketch $C_t$};
+
+\node[diamond, aspect=2.3, draw=cInk!65, fill=white, inner sep=1.2pt, font=\fontsize{6.0}{6.4}\selectfont\bfseries] (phaseq) at (21.50, 4.74) {Phase?};
+\draw[->, cInk!70, line width=0.6pt] (21.50, 5.18) -- (phaseq.north);
+
+\draw[pill, draw=cSageBd!95, fill=cSageBg] (19.34, 3.92) rectangle (21.34, 4.30);
+\node[font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cSageTx] at (20.34, 4.11) {Route ($v_{\text{vp}}$)};
+
+\draw[pill, draw=cLavBd!95, fill=cLavBg] (21.66, 3.92) rectangle (23.66, 4.30);
+\node[font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cLavTx] at (22.66, 4.11) {Seat ($v_{\text{lang}}$)};
+
+\draw[->, cSageTx, line width=0.6pt] (phaseq.west) -| (20.34, 4.30);
+\draw[->, cLavTx, line width=0.6pt] (phaseq.east) -| (22.66, 4.30);
+
+% =========================================================================
+% BOTTOM-LEFT PANEL (x = 0.08 .. 11.76, y = 0.08 .. 3.36): 10-STEP ODE STEP
+% =========================================================================
+\draw[outerbox] (0.08, 0.08) rectangle (11.76, 3.36);
+\fill[white] (3.40, 3.20) rectangle (8.44, 3.52);
+\node[font=\fontsize{9.4}{10.2}\selectfont\bfseries, text=cInk] at (5.92, 3.36)
+  {Intra-Chunk Velocity Step ($\tau_i$)};
+
+% Three input boxes: 4D Context, Dual Video KV, Action State
+\draw[pill, draw=cSageBd!95, fill=white] (0.34, 2.10) rectangle (3.88, 3.04);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (2.11, 2.84) {4D Side-Channel};
+\node[font=\fontsize{6.4}{7.0}\selectfont, text=cSageTx] at (2.11, 2.58) {Cross-Attn $\cdot$ Soft-Argmax};
+\foreach \tx/\sym in {1.05/$\oplus$, 1.60/$\oplus$, 2.15/$\odot$, 2.70/$\odot$, 3.25/$\Delta$} {
+    \node[tok, minimum width=0.34cm, minimum height=0.34cm, draw=cSageTx!80, fill=cSageBg] at (\tx, 2.28) {\fontsize{5.6}{6.0}\selectfont\sym};
+}
+
+\draw[pill, draw=cSkyBd!95, fill=white] (4.14, 2.10) rectangle (7.70, 3.04);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (5.92, 2.84) {Dual Video KV};
+\node[font=\fontsize{6.4}{7.0}\selectfont, text=cSkyTx] at (5.92, 2.58) {Single-Step Cached ($\alpha\!=\!0,1$)};
+\foreach \tx in {4.92, 5.48} {
+    \node[tok, minimum width=0.34cm, minimum height=0.34cm, draw=cInk!45, fill=white] at (\tx, 2.28) {};
+}
+\foreach \tx in {6.36, 6.92} {
+    \node[tok, minimum width=0.34cm, minimum height=0.34cm, draw=cSkyTx!80, fill=cSkyBg] at (\tx, 2.28) {};
+}
+
+\draw[pill, draw=cLavBd!95, fill=white] (7.96, 2.10) rectangle (11.50, 3.04);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (9.73, 2.84) {Action State};
+\node[font=\fontsize{6.4}{7.0}\selectfont, text=cLavTx] at (9.73, 2.58) {Continuous $\cdot\;\tau_i \in [1\to 0]$};
+\foreach \tx in {9.15, 9.73, 10.31} {
+    \node[tok, minimum width=0.34cm, minimum height=0.34cm, draw=cLavTx!75, fill=cLavBd!65] at (\tx, 2.28) {};
+}
+
+% Middle gray bar: Dual ActionDiT Forward + Cosine Weight Schedule
+\draw[rounded corners=3pt, draw=cMotBd, fill=cMotBg, line width=0.7pt] (0.34, 1.36) rectangle (11.50, 1.90);
+\node[anchor=west, font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cInk] at (0.56, 1.63)
+  {Dual ActionDiT Eval \& Cosine Blend:};
+\node[anchor=east, font=\fontsize{7.4}{8.0}\selectfont, text=cInk] at (11.32, 1.63)
+  {$v_t(\tau_i) = (1\!-\!w_t)\textcolor{cSkyTx}{\mathbf{v_{\text{lang}}}} + w_t(\tau_i)\textcolor{cSageTx}{\mathbf{v_{\text{vp}}}}$};
+
+% Bottom output boxes
+\draw[pill, draw=cSageBd!95, fill=cSageBg] (0.54, 0.72) rectangle (3.68, 1.12);
+\node[font=\fontsize{6.9}{7.5}\selectfont\bfseries, text=cSageTx] at (2.11, 0.92) {4D Velocity $v_{\text{vp}}(\alpha\!=\!1)$};
+
+\draw[pill, draw=cSkyBd!95, fill=cSkyBg] (4.34, 0.72) rectangle (7.50, 1.12);
+\node[font=\fontsize{6.9}{7.5}\selectfont\bfseries, text=cSkyTx] at (5.92, 0.92) {Native Velocity $v_{\text{lang}}(\alpha\!=\!0)$};
+
+\draw[pill, draw=cLavBd!95, fill=cLavBg] (8.16, 0.72) rectangle (11.30, 1.12);
+\node[font=\fontsize{6.9}{7.5}\selectfont\bfseries, text=cLavTx] at (9.73, 0.92) {Euler Step $x_{\tau_{i+1}}$};
+
+\node[font=\fontsize{6.4}{7.0}\selectfont, text=cSub] at (5.92, 0.34)
+  {10 Euler steps ($i\!=\!0\dots 9$, $\approx\!1.8$\,s/chunk on 1$\times$ RTX 5090; single pass when $w_t\!\in\!\{0,1\}$)};
+
+\draw[->, cSageTx, line width=0.7pt] (2.11, 1.36) -- (2.11, 1.12);
+\draw[->, cSkyTx, line width=0.7pt] (5.92, 1.36) -- (5.92, 1.12);
+\draw[->, cLavTx, line width=0.7pt] (9.73, 1.36) -- (9.73, 1.12);
+
+% =========================================================================
+% BOTTOM-RIGHT PANEL (x = 12.06 .. 23.92, y = 0.08 .. 3.36): SAME-STATE CF FLOW
+% =========================================================================
+\draw[outerbox] (12.06, 0.08) rectangle (23.92, 3.36);
+\fill[white] (14.55, 3.20) rectangle (21.45, 3.52);
+\node[font=\fontsize{9.4}{10.2}\selectfont\bfseries, text=cInk] at (18.00, 3.36)
+  {Same-State Counterfactual Flow};
+
+% Vertical dashed divider separating (a) Shared Noisy State vs (b) Counterfactual Braking & Swap
+\draw[cMotBd, densely dashed, line width=0.7pt] (17.56, 0.24) -- (17.56, 3.06);
+
+% Left Half (a): Shared State Construction
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cInk] at (14.82, 2.92)
+  {(a) Shared State $x_t^{\text{shared}}$};
+\node[font=\fontsize{6.5}{7.1}\selectfont, text=cSub] at (14.82, 2.58)
+  {$\sigma_{\text{cf}}\!\sim\!\mathcal{U}(0.75,1.0)$ (\textbf{0 bits} of $a_{\text{cf}}$)};
+
+\foreach \tx in {13.42, 14.00, 14.58, 15.16, 15.74, 16.32} {
+    \node[tok, minimum width=0.38cm, minimum height=0.38cm, draw=cAmbBd!95, fill=cAmbBg] at (\tx, 2.12) {\fontsize{5.6}{6.0}\selectfont$\eta$};
+}
+\draw[->, cInk!75, line width=0.75pt] (14.87, 1.88) -- (14.87, 1.48);
+
+\draw[pill, draw=cSageBd!95, fill=cSageBg] (12.66, 0.98) rectangle (17.08, 1.46);
+\node[font=\fontsize{7.0}{7.6}\selectfont\bfseries, text=cSageTx] at (14.87, 1.22)
+  {Paired $(C_t, a_t)$ vs.\ $(C_{\text{cf}}, a_{\text{cf}})$};
+
+\node[font=\fontsize{6.4}{7.1}\selectfont, text=cInk, align=center] at (14.87, 0.52)
+  {Same RGB $o_t$ $\Rightarrow$ breaks shortcut\\
+   \textcolor{cSageTx}{\textbf{Goal-Swap: $4.5\%\!\to\!91.1\%$}}};
+
+% Right Half (b): Counterfactual Curriculum & Post-Brake Lock (AW-0 Padlock Homage!)
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cInk] at (20.74, 2.92)
+  {(b) CF Curriculum \& Brake Lock};
+\node[font=\fontsize{6.5}{7.1}\selectfont, text=cSub] at (20.74, 2.58)
+  {$40\%$ Full $\cdot$ $38\%$ $\Delta t$-Stop $\cdot$ $12\%$ Swap $\cdot$ $10\%$ Hold};
+
+% Active trajectory tokens -> Locked rest tokens after dt_stop!
+\node[font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cInk, anchor=east] at (18.42, 2.12) {$f_{9:12}$};
+\foreach \tx in {18.78, 19.34, 19.90} {
+    \node[tok, minimum width=0.38cm, minimum height=0.38cm, draw=cSageTx!80, fill=cSageBg] at (\tx, 2.12) {$\to$};
+}
+\foreach \tx in {20.66, 21.22, 21.78} {
+    \node[tok, minimum width=0.38cm, minimum height=0.38cm, draw=cAmbTx!85, fill=cAmbBg] at (\tx, 2.12) {\fontsize{6.0}{6.4}\selectfont\textbf{0}};
+}
+\node[font=\fontsize{6.0}{6.6}\selectfont\bfseries, text=cAmbTx, anchor=west] at (22.08, 2.12) {$\Delta t_{\text{stop}}$};
+
+% Padlock icons & dashed rest-lock arrows down to L_CF
+\foreach \tx in {20.66, 21.22, 21.78} {
+    \draw[->, cAmbTx, densely dashed, line width=0.7pt] (\tx, 1.88) -- (\tx, 1.12);
+    \draw[rounded corners=1pt, fill=white, draw=cAmbTx, line width=0.55pt] (\tx-0.14, 1.38) rectangle (\tx+0.14, 1.62);
+    \draw[cAmbTx, line width=0.55pt] (\tx-0.08, 1.62) arc[start angle=180, end angle=0, radius=0.08cm];
+}
+\node[font=\fontsize{6.1}{6.7}\selectfont\bfseries, text=cAmbTx, align=right] at (19.45, 1.50)
+  {Post-stop\\zero-vel ($4\times$)};
+
+\draw[pill, draw=cAmbBd!95, fill=cAmbBg!65] (17.92, 0.28) rectangle (23.56, 1.06);
+\node[font=\fontsize{6.8}{7.5}\selectfont, text=cInk, align=center] at (20.74, 0.67)
+  {$\mathcal{L}_{\text{CF}} = \mathcal{L}_{\text{FM}} + \lambda_{\text{cos}}\mathcal{L}_{\text{cos}}^{\text{XYZ}} + \lambda_{\text{brk}}\mathcal{L}_{\text{brake}}$\\
+   \textcolor{cAmbTx}{\textbf{Brake-Stop: $83.4\%$ $\cdot$ Hold-Still: $98.2\%$}}};
+
+\end{tikzpicture}
+\end{document}

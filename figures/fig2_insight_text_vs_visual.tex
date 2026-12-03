@@ -1,0 +1,148 @@
+\RequirePackage{fix-cm}
+\documentclass[border=2pt]{standalone}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% Soft AW-0 inspired academic palette
+\definecolor{cInk}{HTML}{1E293B}
+\definecolor{cSub}{HTML}{475569}
+\definecolor{cRedBg}{HTML}{FEF2F2}
+\definecolor{cRedBd}{HTML}{F87171}
+\definecolor{cRedTx}{HTML}{B91C1C}
+
+\definecolor{cAmbBg}{HTML}{FFFBEB}
+\definecolor{cAmbBd}{HTML}{FBBF24}
+\definecolor{cAmbTx}{HTML}{B45309}
+
+\definecolor{cGrnBg}{HTML}{ECFDF5}
+\definecolor{cGrnBd}{HTML}{34D399}
+\definecolor{cGrnTx}{HTML}{047857}
+
+\definecolor{cBluBg}{HTML}{EFF6FF}
+\definecolor{cBluBd}{HTML}{60A5FA}
+\definecolor{cBluTx}{HTML}{1D4ED8}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >= {Stealth[length=1.8mm, width=1.3mm]},
+    colcard/.style={rounded corners=4pt, line width=0.8pt},
+    pill/.style={rounded corners=2.6pt, line width=0.55pt, inner sep=0pt}
+]
+
+% Canvas: 13.50 cm x 7.15 cm (scales cleanly to 8.85 cm x 4.68 cm in single column!)
+\fill[white] (0,0) rectangle (13.50, 7.15);
+
+% Top Centered Title Banner
+\draw[rounded corners=3pt, draw=black!18, fill=black!3, line width=0.5pt] (0.08, 6.56) rectangle (13.42, 7.08);
+\node[font=\fontsize{7.8}{8.6}\selectfont\bfseries, text=cInk] at (6.75, 6.82)
+  {Same Task ($\text{[?]}\div 4 = 0$): Why Text \& Raw-RGB Prompts Fail vs.\ 4D DrawCan};
+
+% =========================================================================
+% (a) TEXT PROMPT: Agent -> Text -> WAM (TEXT NOT)
+% =========================================================================
+\draw[colcard, draw=cRedBd, fill=cRedBg!55] (0.08, 0.08) rectangle (4.38, 6.42);
+\fill[cRedBd!22, rounded corners=3.5pt] (0.12, 5.88) rectangle (4.34, 6.38);
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cRedTx] at (2.23, 6.13)
+  {(a) Text Prompt};
+
+% Prompt pill
+\draw[pill, draw=cRedBd!80, fill=white] (0.24, 5.12) rectangle (4.22, 5.76);
+\node[font=\fontsize{6.6}{7.4}\selectfont, text=cInk, align=center] at (2.23, 5.44)
+  {Agent $\to$ \texttt{"pick '0' ring"}\\
+   \textcolor{cRedTx}{\textbf{No 3D pose $\cdot$ Unseen symbol}}};
+
+% Image
+\node[inner sep=0pt] at (2.23, 3.66)
+  {\includegraphics[width=3.86cm,height=2.62cm]{assets_fig1/insight_a_text_fail.png}};
+\draw[->, cRedTx, line width=0.8pt] (2.23, 5.12) -- (2.23, 4.98);
+
+% Verdict + Quantitative Pills
+\node[font=\fontsize{7.1}{7.8}\selectfont\bfseries, text=cRedTx] at (2.23, 2.04)
+  {$\times$~Drifts to Distractor `7'};
+
+\draw[pill, draw=cRedBd!80, fill=white] (0.24, 1.06) rectangle (4.22, 1.76);
+\node[font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=cInk, align=center] at (2.23, 1.41)
+  {Goal-Swap: \textcolor{cRedTx}{0.0\%}\\
+   \normalfont\fontsize{6.2}{6.8}\selectfont Open Gain: $+0.0$\,pp ($5/152$)};
+
+\draw[pill, draw=cRedBd!65, fill=cRedBd!15] (0.24, 0.22) rectangle (4.22, 0.92);
+\node[font=\fontsize{6.4}{7.1}\selectfont\bfseries, text=cRedTx, align=center] at (2.23, 0.57)
+  {WAM Cannot Follow Text\\
+   \normalfont\fontsize{6.0}{6.6}\selectfont\textcolor{cSub}{Low 3D bandwidth \& OOV}};
+
+% =========================================================================
+% (b) RAW-RGB VISUAL OVERLAY: 2D Graffiti
+% =========================================================================
+\draw[colcard, draw=cAmbBd!95, fill=cAmbBg!65] (4.60, 0.08) rectangle (8.90, 6.42);
+\fill[cAmbBd!28, rounded corners=3.5pt] (4.64, 5.88) rectangle (8.86, 6.38);
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cAmbTx] at (6.75, 6.13)
+  {(b) Raw-RGB Visual};
+
+% Prompt pill
+\draw[pill, draw=cAmbBd!90, fill=white] (4.76, 5.12) rectangle (8.74, 5.76);
+\node[font=\fontsize{6.6}{7.4}\selectfont, text=cInk, align=center] at (6.75, 5.44)
+  {2D Box / Line on Raw RGB\\
+   \textcolor{cAmbTx}{\textbf{$\|\Delta I\|_\infty\!>\!0$ $\cdot$ 2D Parallax}}};
+
+% Image
+\node[inner sep=0pt] at (6.75, 3.66)
+  {\includegraphics[width=3.86cm,height=2.62cm]{assets_fig1/insight_b_rgb_graffiti.png}};
+\draw[->, cAmbTx, line width=0.8pt] (6.75, 5.12) -- (6.75, 4.98);
+
+% Verdict + Quantitative Pills
+\node[font=\fontsize{7.1}{7.8}\selectfont\bfseries, text=cAmbTx] at (6.75, 2.04)
+  {$\times$~Ignores Mark / Misses Rim};
+
+\draw[pill, draw=cAmbBd!90, fill=white] (4.76, 1.06) rectangle (8.74, 1.76);
+\node[font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=cInk, align=center] at (6.75, 1.41)
+  {Demo FT Swap: \textcolor{cAmbTx}{4.5\%}\\
+   \normalfont\fontsize{6.2}{6.8}\selectfont Zero-Shot SR: $93.8\%\!\to\!50.0\%$};
+
+\draw[pill, draw=cAmbBd!75, fill=cAmbBd!20] (4.76, 0.22) rectangle (8.74, 0.92);
+\node[font=\fontsize{6.4}{7.1}\selectfont\bfseries, text=cAmbTx, align=center] at (6.75, 0.57)
+  {Shortcut \& Encoder Shift\\
+   \normalfont\fontsize{6.0}{6.6}\selectfont\textcolor{cSub}{Collinearity + no $\Delta t_{\text{stop}}$}};
+
+% =========================================================================
+% (c) DRAWCAN 4D SIDE-CHANNEL (VISUAL CAN!)
+% =========================================================================
+\draw[colcard, draw=cGrnBd!95, fill=cGrnBg!60, line width=1.0pt] (9.12, 0.08) rectangle (13.42, 6.42);
+\fill[cGrnBd!28, rounded corners=3.5pt] (9.16, 5.88) rectangle (13.38, 6.38);
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cGrnTx] at (11.27, 6.13)
+  {(c) DrawCan 4D (Ours)};
+
+% Prompt pill with mini 4D canvas inset
+\draw[pill, draw=cBluBd!90, fill=white] (9.28, 5.12) rectangle (13.26, 5.76);
+\node[inner sep=0pt, draw=cBluBd, line width=0.4pt] at (9.96, 5.44)
+  {\includegraphics[width=1.08cm,height=0.52cm]{assets_fig1/canvas_s2.png}};
+\node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont, text=cInk, align=left] at (10.58, 5.44)
+  {\textbf{3D Ray 4D Sketch}\\
+   \textcolor{cBluTx}{\textbf{$\|\Delta I\|_\infty\!=\!0$ + $w_t\!\searrow\!0$}}};
+
+% Image
+\node[inner sep=0pt] at (11.27, 3.66)
+  {\includegraphics[width=3.86cm,height=2.62cm]{assets_fig1/insight_c_drawcan_win.png}};
+\draw[->, cGrnTx, line width=0.8pt] (11.27, 5.12) -- (11.27, 4.98);
+
+% Verdict + Quantitative Pills
+\node[font=\fontsize{7.1}{7.8}\selectfont\bfseries, text=cGrnTx] at (11.27, 2.04)
+  {$\checkmark$~Routes `0' \& Seats $1.1$\,mm};
+
+\draw[pill, draw=cGrnBd!90, fill=white] (9.28, 1.06) rectangle (13.26, 1.76);
+\node[font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=cInk, align=center] at (11.27, 1.41)
+  {Goal-Swap: \textcolor{cGrnTx}{91.1\%}\\
+   \normalfont\fontsize{6.2}{6.8}\selectfont Brake: \textbf{83.4\%} $\cdot$ WAM: \textbf{100\% kept}};
+
+\draw[pill, draw=cGrnBd!85, fill=cGrnBd!22] (9.28, 0.22) rectangle (13.26, 0.92);
+\node[font=\fontsize{6.4}{7.1}\selectfont\bfseries, text=cGrnTx, align=center] at (11.27, 0.57)
+  {4D Visual Can + ODE Hand-Off\\
+   \normalfont\fontsize{6.0}{6.6}\selectfont\textcolor{cSub}{CF flow + native wrist contact}};
+
+\end{tikzpicture}
+\end{document}

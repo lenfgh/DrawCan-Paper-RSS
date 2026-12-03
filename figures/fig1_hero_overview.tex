@@ -1,456 +1,319 @@
 \RequirePackage{fix-cm}
 \documentclass[border=2pt]{standalone}
-\usepackage{newtxtext,newtxmath}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
 
-% Clean academic publication palette (pure white ground, dual semantic accents)
-\definecolor{cInk}{HTML}{0F172A}
+% AW-0 Inspired Clean Flagship Pastel Palette
+\definecolor{cInk}{HTML}{1E293B}
 \definecolor{cSub}{HTML}{475569}
-\definecolor{cLine}{HTML}{CBD5E1}
-\definecolor{cAgent}{HTML}{1D4ED8}
-\definecolor{cAgentDark}{HTML}{1E3A8A}
-\definecolor{cAgentBg}{HTML}{F8FAFF}
-\definecolor{cWam}{HTML}{0F766E}
-\definecolor{cWamDark}{HTML}{134E4A}
-\definecolor{cWamBg}{HTML}{F6FEFC}
-\definecolor{cHarnessBg}{HTML}{F8FAFC}
-\definecolor{cExp}{HTML}{B45309}
-\definecolor{cExpBg}{HTML}{FFFBEB}
-\definecolor{cErr}{HTML}{DC2626}
-\definecolor{cGold}{HTML}{D97706}
-\definecolor{cPlane}{HTML}{E2E8F0}
-\definecolor{cPlaneEdge}{HTML}{94A3B8}
+
+% Left Pillar (Blue: Frozen WAM Priors)
+\definecolor{cLeftBd}{HTML}{3B82F6}
+\definecolor{cLeftBg}{HTML}{EFF6FF}
+\definecolor{cLeftTx}{HTML}{1E40AF}
+
+% Center-Top Experts (Sage Green = 4D Side-Channel, Sky Blue = Video Expert, Lavender = Action Expert)
+\definecolor{cTopBd}{HTML}{3F6212}
+\definecolor{cSageBg}{HTML}{DCFCE7}
+\definecolor{cSageBd}{HTML}{86EFAC}
+\definecolor{cSageTx}{HTML}{166534}
+
+\definecolor{cSkyBg}{HTML}{DBEAFE}
+\definecolor{cSkyBd}{HTML}{93C5FD}
+\definecolor{cSkyTx}{HTML}{1E3A8A}
+
+\definecolor{cLavBg}{HTML}{F3E8FF}
+\definecolor{cLavBd}{HTML}{D8B4FE}
+\definecolor{cLavTx}{HTML}{6B21A8}
+
+\definecolor{cMotBg}{HTML}{E2E8F0}
+\definecolor{cMotBd}{HTML}{94A3B8}
+
+% Center-Bottom (Warm Amber: Agentic Harness & Experience Playbook)
+\definecolor{cHarBd}{HTML}{B45309}
+\definecolor{cHarBg}{HTML}{FFFBEB}
+\definecolor{cHarTx}{HTML}{92400E}
+
+% Right Pillar (Purple: Open-World Generalization)
+\definecolor{cRightBd}{HTML}{7E22CE}
+\definecolor{cRightBg}{HTML}{FAF5FF}
+\definecolor{cRightTx}{HTML}{581C87}
 
 \begin{document}
 \begin{tikzpicture}[
     x=1cm, y=1cm,
-    >= {Stealth[length=2.0mm, width=1.4mm]},
-    hdr/.style={font=\fontsize{9.0}{10.2}\selectfont\bfseries, text=cInk, anchor=west},
-    imgframe/.style={draw=cLine, line width=0.55pt, inner sep=0pt},
-    velpill/.style={rounded corners=2pt, inner xsep=3.5pt, inner ysep=2pt, line width=0.65pt, font=\fontsize{8.0}{9.0}\selectfont\bfseries}
+    >= {Stealth[length=1.9mm, width=1.35mm]},
+    panel/.style={rounded corners=5pt, line width=0.95pt, fill=white},
+    subpill/.style={rounded corners=3pt, line width=0.55pt},
+    expert/.style={rounded corners=4pt, line width=0.7pt}
 ]
 
-% Pure white canvas: 24.00 cm x 10.20 cm
-\fill[white] (0,0) rectangle (24.00, 10.22);
+% Full Double-Column Panorama: 24.00 cm x 8.90 cm (Direct AW-0 Image 1 3-column proportion!)
+\fill[white] (0,0) rectangle (24.00, 8.90);
 
 % =========================================================================
-% DECK I (TOP, y = 3.24 .. 10.12): END-TO-END CLOSED-LOOP WORKFLOW
+% LEFT PILLAR (x = 0.08 .. 4.46): FROZEN WAM PRIORS
 % =========================================================================
+\draw[panel, draw=cLeftBd!85] (0.08, 0.08) rectangle (4.46, 8.82);
+\node[font=\fontsize{10.2}{11.0}\selectfont\bfseries, text=cLeftTx] at (2.27, 8.48)
+  {Frozen WAM Priors};
 
-% Top Column Headers & Accent Bars
-\draw[cAgent, line width=2.0pt] (0.06, 10.08) -- (6.10, 10.08);
-\node[hdr] at (0.06, 9.78) {\textcolor{cAgent}{(a)}~Agent Planning \& 3D Grounding};
+% Sub-header 1: Contact-Rich Bimanual Skills
+\draw[subpill, draw=cLeftBd!45, fill=cLeftBg] (0.24, 7.82) rectangle (4.30, 8.18);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (2.27, 8.00)
+  {Bimanual Contact Skills};
 
-\draw[cAgent, line width=2.0pt] (6.82, 10.08) -- (10.30, 10.08);
-\draw[cWam,   line width=2.0pt] (10.30, 10.08) -- (13.78, 10.08);
-\node[hdr] at (6.82, 9.78) {\textcolor{cAgentDark}{(b)}~Disentangled Dual-Stream WAM};
+% 2x2 Rounded Task Photo Grid
+\node[inner sep=0pt] at (1.24, 7.06) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_indist_stack.png}};
+\node[inner sep=0pt] at (3.30, 7.06) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_indist_bottles.png}};
+\node[inner sep=0pt] at (1.24, 5.62) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_indist_L0.png}};
+\node[inner sep=0pt] at (3.30, 5.62) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_indist_classify.png}};
 
-\draw[cAgent, line width=2.0pt] (14.86, 10.08) -- (17.21, 10.08);
-\draw[cWam,   line width=2.0pt] (17.21, 10.08) -- (19.56, 10.08);
-\node[hdr] at (14.86, 9.78) {\textcolor{cInk}{(c)}~ODE Velocity Fusion};
+% Sub-header 2: Multi-View Wrist Cameras
+\draw[subpill, draw=orange!45, fill=orange!8] (0.24, 4.44) rectangle (4.30, 4.80);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (2.27, 4.62)
+  {Multi-View Wrist Contact};
 
-\draw[cWam, line width=2.0pt] (20.22, 10.08) -- (23.94, 10.08);
-\node[hdr] at (20.22, 9.78) {\textcolor{cWam}{(d)}~Bimanual Rollout};
+\node[inner sep=0pt] at (1.24, 3.66) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_wrist_L.png}};
+\node[inner sep=0pt] at (3.30, 3.66) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_wrist_R.png}};
 
+% Bottom 3 Feature Pills (AW-0 Left-Bottom Style)
+\draw[subpill, draw=cLeftBd!40, fill=cLeftBg] (0.24, 2.08) rectangle (4.30, 2.84);
+\fill[cLeftBd, rounded corners=2pt] (0.38, 2.24) rectangle (0.86, 2.68);
+\node[font=\fontsize{7.2}{7.6}\selectfont\bfseries, text=white] at (0.62, 2.46) {14B};
+\node[anchor=west, font=\fontsize{7.6}{8.4}\selectfont\bfseries, text=cInk, align=left] at (1.02, 2.46)
+  {Frozen VPP-2 WAM\\
+   \normalfont\fontsize{6.6}{7.2}\selectfont\textcolor{cSub}{100\% Untouched Weights}};
 
-% -------------------------------------------------------------------------
-% COLUMN (a): 3D RAY GROUNDING (TOP) + AGENT (MID) + SCENE (BOT)
-% -------------------------------------------------------------------------
-% --- a-Top (y = 7.00 .. 9.48): 3D Surface Ray Unprojection ---
-\draw[draw=cLine, fill=white, rounded corners=2.5pt, line width=0.55pt]
-    (0.06, 7.00) rectangle (6.10, 9.48);
-\node[anchor=west, font=\fontsize{7.4}{8.4}\selectfont\bfseries, text=cInk] at (0.20, 9.25)
-    {3D Surface Ray Unprojection};
-\node[anchor=east, font=\fontsize{6.2}{7.0}\selectfont, text=cSub] at (5.96, 9.25)
-    {Zero Depth Parallax};
+\draw[subpill, draw=cLeftBd!40, fill=cLeftBg] (0.24, 1.16) rectangle (4.30, 1.92);
+\fill[cLeftTx, rounded corners=2pt] (0.38, 1.32) rectangle (0.86, 1.76);
+\node[font=\fontsize{6.8}{7.2}\selectfont\bfseries, text=white] at (0.62, 1.54) {1mm};
+\node[anchor=west, font=\fontsize{7.6}{8.4}\selectfont\bfseries, text=cInk, align=left] at (1.02, 1.54)
+  {$1.1$\,mm Compliance\\
+   \normalfont\fontsize{6.6}{7.2}\selectfont\textcolor{cSub}{Preserved Wrist Dexterity}};
 
-\fill[cPlane!52] (0.40, 7.52) -- (1.62, 8.38) -- (5.76, 8.38) -- (4.56, 7.45) -- cycle;
-\draw[cPlaneEdge, line width=0.5pt] (0.40, 7.52) -- (1.62, 8.38) -- (5.76, 8.38) -- (4.56, 7.45) -- cycle;
-\draw[cPlaneEdge!45, line width=0.35pt] (1.46, 7.50) -- (2.66, 8.38);
-\draw[cPlaneEdge!45, line width=0.35pt] (2.52, 7.48) -- (3.70, 8.38);
-\draw[cPlaneEdge!45, line width=0.35pt] (3.56, 7.46) -- (4.74, 8.38);
-
-% Elevated 3D Tile Prism
-\fill[cGold!24!yellow!46, draw=cGold!85!black, line width=0.55pt]
-    (2.20, 7.78) rectangle (2.94, 8.16);
-\fill[yellow!25, draw=cGold!85!black, line width=0.55pt]
-    (2.20, 8.16) -- (2.44, 8.34) -- (3.18, 8.34) -- (2.94, 8.16) -- cycle;
-\fill[cGold!36, draw=cGold!85!black, line width=0.55pt]
-    (2.94, 7.78) -- (3.18, 7.96) -- (3.18, 8.34) -- (2.94, 8.16) -- cycle;
-\node[font=\fontsize{6.3}{7.0}\selectfont\bfseries, text=cGold!65!black] at (2.69, 8.25) {0};
-\draw[<->, >=stealth, cInk!75, line width=0.45pt] (2.06, 7.78) -- (2.06, 8.16);
-\node[anchor=east, font=\fontsize{6.2}{7.0}\selectfont, text=cInk] at (2.03, 7.97) {$h_{\text{surf}}$};
-
-\draw[cWam, line width=0.75pt, fill=cWam!12] (4.86, 7.94) ellipse (0.33cm and 0.12cm);
-\node[font=\fontsize{6.0}{6.8}\selectfont\bfseries, text=cWamDark] at (4.86, 7.66) {Slot ($0^\circ$)};
-
-\fill[cInk] (0.50, 8.74) rectangle (0.82, 8.92);
-\fill[cAgent!75] (0.82, 8.83) -- (0.98, 8.91) -- (0.98, 8.75) -- cycle;
-\node[anchor=west, font=\fontsize{6.2}{7.0}\selectfont\bfseries, text=cInk] at (1.04, 8.84) {Cam $(K,T_{cw})$};
-
-\draw[cAgent, line width=1.05pt] (0.96, 8.82) -- (2.69, 8.25);
-\draw[cErr, densely dashed, line width=0.8pt] (2.69, 8.25) -- (3.72, 7.90);
-\fill[cErr] (3.72, 7.90) circle (1.5pt);
-\node[anchor=north, font=\fontsize{5.9}{6.6}\selectfont\bfseries, text=cErr] at (3.72, 7.85) {Parallax ($\times$)};
-
-\fill[cAgent, draw=white, line width=0.45pt] (2.69, 8.25) circle (1.9pt);
-\draw[cAgent!80!cyan, line width=0.8pt] (2.69, 7.82) -- (2.69, 8.62);
-\draw[cWam, line width=0.9pt] (2.69, 8.62) ellipse (0.20cm and 0.08cm);
-\draw[->, cAgent, densely dashed, line width=0.9pt]
-    (2.91, 8.64) .. controls (3.78, 8.92) and (4.48, 8.56) .. (4.82, 8.08);
-
-\node[font=\fontsize{6.4}{7.2}\selectfont, text=cInk] at (3.08, 7.20)
-    {$z = z_{\text{table}} + h_{\text{surf}} \;\longrightarrow\;$ Zero-Shift 3D Sketch $\mathcal{G}_t$};
-
-% --- a-Mid (y = 5.36 .. 6.76): Multimodal Agent Node (Zoomed in Deck II below!) ---
-\draw[draw=cAgent!55, fill=cAgentBg, rounded corners=2.5pt, line width=0.75pt]
-    (0.06, 5.36) rectangle (6.10, 6.76);
-\node[anchor=west, font=\fontsize{7.4}{8.3}\selectfont\bfseries, text=cAgentDark] (agentTitle) at (0.20, 6.53)
-    {Multimodal Agent $\pi_{\text{agent}}$};
-\node[anchor=east, font=\fontsize{5.9}{6.6}\selectfont\bfseries, text=cAgent] at (5.96, 6.53)
-    {See Harness in (e) $\downarrow$};
-\draw[cAgent!24, line width=0.4pt] (0.20, 6.36) -- (5.96, 6.36);
-
-\node[anchor=west, font=\fontsize{6.2}{7.2}\selectfont, text=cInk] at (0.20, 6.13)
-    {\textcolor{cAgentDark}{\textbf{3D Target \& Gate:}} $(u,v,h_{\text{surf}}),\,\theta_{\text{jaw}},\,\Delta t_{\text{stop}},\; w_t(\tau)$};
-\node[anchor=west, font=\fontsize{6.2}{7.2}\selectfont, text=cWamDark] at (0.20, 5.84)
-    {\textcolor{cWamDark}{\textbf{Atomic Skill $\mathcal{I}_{\text{skill}}$:}} \texttt{"pick"}, \texttt{"place"} (de-modified)};
-\node[anchor=west, font=\fontsize{6.0}{6.9}\selectfont, text=cSub] at (0.20, 5.55)
-    {Resolves $[?]\!\div\!4\!=\!0 \Rightarrow \text{`0'}$, arm role \& subgoal state};
-
-\draw[->, cAgent, line width=0.9pt] (3.08, 6.76) -- (3.08, 6.99);
-
-% --- a-Bot (y = 3.74 .. 5.12): Multi-View Open-World Scene Observation ---
-\node[imgframe, anchor=south west] at (0.06, 3.74)
-    {\includegraphics[width=3.58cm, height=1.38cm]{assets_fig1/obs_head_math.png}};
-\fill[cInk, opacity=0.78] (0.10, 4.84) rectangle (2.68, 5.08);
-\node[anchor=west, font=\fontsize{6.0}{6.8}\selectfont\bfseries, text=white] at (0.16, 4.96)
-    {Overhead RGB: $[?]\div 4 = 0$};
-
-\node[imgframe, anchor=south west] at (3.74, 4.46)
-    {\includegraphics[width=2.36cm, height=0.66cm]{assets_fig1/open_sort.png}};
-\fill[cInk, opacity=0.76] (3.78, 4.90) rectangle (5.16, 5.09);
-\node[anchor=west, font=\fontsize{5.4}{6.0}\selectfont\bfseries, text=white] at (3.83, 4.995) {Open Sort};
-
-\node[imgframe, anchor=south west] at (3.74, 3.74)
-    {\includegraphics[width=1.14cm, height=0.66cm]{assets_fig1/obs_wrist_L.png}};
-\node[imgframe, anchor=south west] at (4.96, 3.74)
-    {\includegraphics[width=1.14cm, height=0.66cm]{assets_fig1/obs_wrist_R.png}};
-\fill[cInk, opacity=0.76] (3.78, 4.19) rectangle (4.62, 4.37);
-\node[anchor=west, font=\fontsize{5.2}{5.8}\selectfont\bfseries, text=white] at (3.82, 4.28) {L-Wrist};
-\fill[cInk, opacity=0.76] (5.00, 4.19) rectangle (5.86, 4.37);
-\node[anchor=west, font=\fontsize{5.2}{5.8}\selectfont\bfseries, text=white] at (5.04, 4.28) {R-Wrist};
-
-\draw[->, cInk!78, line width=0.9pt] (3.08, 5.12) -- (3.08, 5.35);
-
-
-% -------------------------------------------------------------------------
-% PARALLEL HORIZONTAL ARROWS: COL (a) -> COL (b) (Zero Crossings!)
-% -------------------------------------------------------------------------
-\draw[->, cAgent, line width=1.15pt] (6.10, 8.12) -- (6.80, 8.12);
-\node[font=\fontsize{7.0}{7.8}\selectfont\bfseries, text=cAgent] at (6.45, 8.36) {$\mathcal{G}_t$};
-
-\draw[->, cWam, line width=1.15pt] (6.10, 4.95) -- (6.80, 4.95);
-\node[font=\fontsize{6.6}{7.4}\selectfont\bfseries, text=cWamDark] at (6.45, 5.20) {$o_t, \mathcal{I}_{\text{skill}}$};
-
-
-% -------------------------------------------------------------------------
-% COLUMN (b): DISENTANGLED DUAL-STREAM WORLD-ACTION INTERFACE
-% -------------------------------------------------------------------------
-% --- b-Upper (y = 6.72 .. 9.48): 4D Kinematic Side-Channel ---
-\draw[draw=cAgent!45, fill=cAgentBg, rounded corners=3pt, line width=0.7pt]
-    (6.82, 6.72) rectangle (13.78, 9.48);
-\node[anchor=west, font=\fontsize{7.6}{8.5}\selectfont\bfseries, text=cAgentDark] at (7.00, 9.24)
-    {4D Kinematic Side-Channel};
-\node[anchor=east, font=\fontsize{6.4}{7.2}\selectfont\bfseries, text=cAgent] at (13.62, 9.24)
-    {$<\!1\%$ Params $\cdot$ $\|\Delta I\|_\infty\!=\!0$};
-
-\node[draw=cPlaneEdge, line width=0.55pt, inner sep=0pt, anchor=south west] at (6.98, 7.56)
-    {\includegraphics[width=2.16cm, height=1.16cm]{assets_fig1/canvas_s0.png}};
-\node[draw=cyan!75!blue, line width=0.65pt, inner sep=0pt, anchor=south west] at (7.50, 7.69)
-    {\includegraphics[width=2.16cm, height=1.16cm]{assets_fig1/canvas_s1.png}};
-\node[draw=cGold!90!yellow, line width=0.8pt, inner sep=0pt, anchor=south west] at (8.02, 7.82)
-    {\includegraphics[width=2.16cm, height=1.16cm]{assets_fig1/canvas_s2.png}};
-\node[anchor=north, font=\fontsize{5.3}{6.0}\selectfont\bfseries, text=yellow!80!white] at (9.00, 8.95) {$f\!=\!16$};
-\node[font=\fontsize{6.2}{7.0}\selectfont\bfseries, text=cAgentDark] at (8.58, 7.36)
-    {17-Frame Pure-Black 4D Canvas $C_t$};
-
-\draw[->, cAgent, line width=0.95pt] (10.26, 8.28) -- (10.80, 8.28);
-
-\draw[draw=cAgent!38, fill=white, rounded corners=2.5pt, line width=0.55pt]
-    (10.84, 7.46) rectangle (13.62, 8.98);
-\fill[cAgent!14, draw=cAgent!55, line width=0.5pt]
-    (11.04, 7.82) -- (11.32, 8.68) -- (12.12, 8.68) -- (11.84, 7.82) -- cycle;
-\fill[cAgent!22, draw=cAgent!70, line width=0.5pt]
-    (11.26, 7.78) -- (11.54, 8.64) -- (12.34, 8.64) -- (12.06, 7.78) -- cycle;
-\fill[cAgent!32, draw=cAgentDark, line width=0.6pt]
-    (11.48, 7.74) -- (11.76, 8.60) -- (12.56, 8.60) -- (12.28, 7.74) -- cycle;
-\draw[white, line width=0.4pt] (11.62, 8.17) -- (12.42, 8.17);
-\draw[white, line width=0.4pt] (12.02, 7.74) -- (12.02, 8.60);
-\fill[cGold!25!yellow, draw=cAgentDark, line width=0.55pt] (12.10, 8.25) circle (2.2pt);
-\node[align=left, anchor=west, font=\fontsize{6.2}{7.1}\selectfont, text=cInk] at (12.64, 8.26)
-    {\textbf{Spatial}\\\textbf{Soft-}\\\textbf{Argmax}};
-\node[font=\fontsize{6.0}{6.8}\selectfont\bfseries, text=cAgentDark] at (12.23, 7.60)
-    {Sub-Pixel $(x,y)$ + LoRA};
-
-\draw[draw=cAgent!30, fill=white, rounded corners=2pt, line width=0.45pt]
-    (6.98, 6.82) rectangle (13.62, 7.20);
-\fill[cInk] (7.20, 7.01) circle (1.4pt);
-\node[anchor=west, font=\fontsize{6.0}{6.8}\selectfont, text=cInk] at (7.26, 7.01) {$x_\tau^{\text{shared}}$};
-\draw[->, gray!75, densely dashed, line width=0.65pt] (7.94, 7.04) .. controls (8.22, 7.14) .. (8.52, 7.11);
-\draw[->, cAgent, line width=0.85pt] (7.94, 6.98) .. controls (8.22, 6.88) .. (8.52, 6.91);
-\node[anchor=west, font=\fontsize{5.95}{6.7}\selectfont, text=cInk] at (8.58, 7.01)
-    {\textbf{CF Flow $\mathcal{L}_{\text{CF}}$:} $4.5\%\!\to\!\mathbf{91.1\%}$ Swap, $\mathbf{83.4\%}$ Brake};
-
-% --- b-Lower (y = 3.74 .. 6.50): Frozen 14B VPP-2 Backbone ---
-\draw[draw=cWam!48, fill=cWamBg, rounded corners=3pt, line width=0.7pt]
-    (6.82, 3.74) rectangle (13.78, 6.50);
-\node[anchor=west, font=\fontsize{7.6}{8.5}\selectfont\bfseries, text=cWamDark] at (7.00, 6.26)
-    {Frozen 14B VPP-2};
-\node[anchor=east, font=\fontsize{6.4}{7.2}\selectfont\bfseries, text=cWam] at (13.62, 6.26)
-    {100\% Frozen $\cdot$ 1.1\,mm Contact};
-
-\node[imgframe, anchor=south west] at (6.98, 4.98)
-    {\includegraphics[width=2.06cm, height=1.02cm]{assets_fig1/obs_head_math.png}};
-\node[imgframe, anchor=south west] at (6.98, 4.34)
-    {\includegraphics[width=0.99cm, height=0.58cm]{assets_fig1/obs_wrist_L.png}};
-\node[imgframe, anchor=south west] at (8.05, 4.34)
-    {\includegraphics[width=0.99cm, height=0.58cm]{assets_fig1/obs_wrist_R.png}};
-\node[font=\fontsize{6.1}{6.8}\selectfont\bfseries, text=cWamDark] at (8.01, 4.14)
-    {Untouched RGB $o_t$};
-
-\draw[->, cWam, line width=0.95pt] (9.12, 5.16) -- (9.54, 5.16);
-
-\draw[draw=cWam!40, fill=white, rounded corners=2.5pt, line width=0.55pt]
-    (9.58, 4.14) rectangle (13.62, 6.02);
-\draw[draw=cWam!48, fill=cWam!8, rounded corners=2pt, line width=0.5pt]
-    (9.72, 5.16) rectangle (12.42, 5.88);
-\node[anchor=west, font=\fontsize{6.5}{7.3}\selectfont\bfseries, text=cWamDark] at (9.80, 5.66)
-    {Video Dynamics DiT};
-\node[anchor=west, font=\fontsize{5.8}{6.5}\selectfont, text=cSub] at (9.80, 5.34)
-    {World Physics (14B)};
-\node[imgframe, anchor=south west] at (12.52, 5.20)
-    {\includegraphics[width=0.98cm, height=0.66cm]{assets_fig1/exec_1_contact.png}};
-\node[font=\fontsize{5.2}{5.8}\selectfont, text=cSub] at (13.01, 5.06) {Pred.\ Video};
-
-\foreach \xx in {10.35, 11.07, 11.79} {
-    \draw[<->, >=stealth, cWam!75, line width=0.5pt] (\xx, 4.92) -- (\xx, 5.15);
-}
-
-\draw[draw=cWam!55, fill=cWam!14, rounded corners=2pt, line width=0.55pt]
-    (9.72, 4.24) rectangle (13.48, 4.91);
-\node[anchor=west, font=\fontsize{6.5}{7.3}\selectfont\bfseries, text=cWamDark] at (9.80, 4.70)
-    {16-DoF Action Flow Expert};
-\node[anchor=west, font=\fontsize{5.8}{6.5}\selectfont, text=cWamDark] at (9.80, 4.40)
-    {Multi-View Wrist Contact Priors};
-
-\node[font=\fontsize{6.1}{6.9}\selectfont, text=cInk] at (10.30, 3.92)
-    {Dual Single-Step KV Prefill + 10-Step ActionDiT ($\approx\!1.8$\,s/chunk)};
-
-
-% -------------------------------------------------------------------------
-% UNCLIPPED VELOCITY BADGES: COL (b) -> COL (c)
-% -------------------------------------------------------------------------
-\draw[->, cAgent, line width=1.3pt] (13.78, 8.12) -- (14.84, 8.12);
-\node[velpill, draw=cAgent!65, fill=cAgentBg, text=cAgentDark] at (14.30, 8.54) {$v_{\text{vp}}$};
-\node[font=\fontsize{5.5}{6.1}\selectfont\bfseries, text=cAgent] at (14.30, 7.82) {4D Macro};
-
-\draw[->, cWam, line width=1.3pt] (13.78, 4.95) -- (14.84, 4.95);
-\node[velpill, draw=cWam!65, fill=cWamBg, text=cWamDark] at (14.30, 5.37) {$v_{\text{lang}}$};
-\node[font=\fontsize{5.5}{6.1}\selectfont\bfseries, text=cWam] at (14.30, 4.65) {WAM Prior};
-
-
-% -------------------------------------------------------------------------
-% COLUMN (c): ODE VELOCITY FUSION (LEFT OF EXECUTION)
-% -------------------------------------------------------------------------
-\draw[draw=cLine, fill=white, rounded corners=3pt, line width=0.6pt]
-    (14.86, 3.74) rectangle (19.56, 9.48);
-
-\node[anchor=west, font=\fontsize{7.2}{8.1}\selectfont\bfseries, text=cInk] at (15.02, 9.24)
-    {10-Step Euler ODE Hand-Off};
-
-\fill[cAgent!10] (15.10, 7.12) rectangle (17.22, 8.98);
-\fill[cWam!11]   (17.22, 7.12) rectangle (19.34, 8.98);
-\draw[cPlaneEdge!65, densely dashed, line width=0.5pt] (17.22, 7.12) -- (17.22, 8.98);
-\draw[cInk!80, line width=0.6pt] (15.10, 7.12) -- (19.34, 7.12);
-\draw[cInk!80, line width=0.6pt] (15.10, 7.12) -- (15.10, 8.98);
-
-\node[font=\fontsize{6.0}{6.8}\selectfont\bfseries, text=cAgentDark] at (16.16, 8.78) {Agent Routing};
-\node[font=\fontsize{6.0}{6.8}\selectfont\bfseries, text=cWamDark]   at (18.28, 8.78) {WAM Contact};
-
-\draw[gray!78, densely dashed, line width=0.75pt]
-    (15.20, 7.64) .. controls (16.30, 7.60) and (17.75, 7.58) .. (19.22, 7.56);
-\node[anchor=south east, font=\fontsize{5.6}{6.3}\selectfont, text=gray!68!black] at (19.26, 7.58)
-    {$v_{\text{lang}}$ alone};
-
-\draw[cAgent, line width=1.2pt]
-    (15.20, 8.52) .. controls (16.25, 8.46) and (17.05, 7.26) .. (19.22, 7.19);
-\node[anchor=north east, font=\fontsize{6.0}{6.7}\selectfont\bfseries, text=cAgent] at (17.16, 7.52)
-    {$w_t(\tau)\!\searrow\!0$};
-
-\draw[->, cWamDark, line width=1.45pt]
-    (15.20, 7.80) .. controls (16.25, 8.42) and (17.65, 8.20) .. (19.22, 8.12);
-\fill[cWam, draw=white, line width=0.45pt] (19.22, 8.12) circle (2.1pt);
-\node[anchor=south east, font=\fontsize{5.9}{6.6}\selectfont\bfseries, text=cWamDark] at (19.18, 8.18)
-    {1.1\,mm Slot};
-
-\node[anchor=west, font=\fontsize{5.8}{6.5}\selectfont, text=cSub] at (15.10, 6.94) {$\tau\!=\!1$ (Noise)};
-\node[anchor=east, font=\fontsize{5.8}{6.5}\selectfont, text=cSub] at (19.34, 6.94) {$\tau\!=\!0$ (Chunk)};
-
-\draw[draw=cInk!25, fill=cHarnessBg, rounded corners=2pt, line width=0.5pt]
-    (15.04, 5.86) rectangle (19.38, 6.72);
-\node[font=\fontsize{5.9}{6.6}\selectfont\bfseries, text=cSub] at (17.21, 6.53)
-    {Unclamped Velocity Composition:};
-\node[font=\fontsize{7.6}{8.6}\selectfont, text=cInk] at (17.21, 6.12)
-    {$v_t(\tau) = {\color{cWam}(1\!-\!w_t)\,v_{\text{lang}}} + {\color{cAgent}w_t\,v_{\text{vp}}}$};
-
-\draw[draw=cLine, fill=white, rounded corners=2pt, line width=0.45pt]
-    (15.04, 3.90) rectangle (19.38, 5.70);
-\node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont\bfseries, text=cInk] at (15.16, 5.48)
-    {Dynamic Authority Regimes $w_t(\tau)$};
-\draw[cLine!80, line width=0.4pt] (15.16, 5.32) -- (19.26, 5.32);
-
-\node[align=left, anchor=west, font=\fontsize{5.9}{6.9}\selectfont, text=cInk] at (15.16, 4.98)
-    {\textcolor{cAgent}{\textbf{$\bullet$~Open Routing:}} $w_t\!: 0.85\!\searrow\!0.15$\\{\color{cSub}Steers past distractors \& rims}};
-\node[align=left, anchor=west, font=\fontsize{5.9}{6.9}\selectfont, text=cInk] at (15.16, 4.44)
-    {\textcolor{cWam}{\textbf{$\bullet$~Terminal Contact:}} $w_t\!\to\!0$ (wrist prior)};
-\node[align=left, anchor=west, font=\fontsize{5.9}{6.9}\selectfont, text=cInk] at (15.16, 4.08)
-    {\textcolor{cWamDark}{\textbf{$\bullet$~Prior-Aligned Skill:}} $w_t\!\equiv\!0$ (native 14B)};
-
-
-% -------------------------------------------------------------------------
-% STRAIGHT HORIZONTAL ARROW: COL (c) -> COL (d)
-% -------------------------------------------------------------------------
-\draw[->, cInk, line width=1.2pt] (19.56, 6.29) -- (20.20, 6.29);
-\node[align=center, font=\fontsize{5.8}{6.6}\selectfont\bfseries, text=cInk] at (19.88, 6.76)
-    {16-DoF\\Chunk};
-
-
-% -------------------------------------------------------------------------
-% COLUMN (d): PHYSICAL BIMANUAL ROLLOUT (RIGHTMOST)
-% -------------------------------------------------------------------------
-\draw[draw=cLine, fill=white, rounded corners=3pt, line width=0.6pt]
-    (20.22, 3.74) rectangle (23.94, 9.48);
-
-\node[imgframe, anchor=south west] at (20.40, 7.78)
-    {\includegraphics[width=3.36cm, height=1.50cm]{assets_fig1/exec_0_route.png}};
-\draw[->, cAgent!85!cyan, line width=1.1pt] (21.14, 8.30) .. controls (21.44, 8.76) .. (21.86, 8.64);
-\node[font=\fontsize{6.1}{6.8}\selectfont\bfseries, text=cAgentDark] at (22.08, 7.57)
-    {1.~4D Route ($w\!\approx\!0.85$)};
-
-\node[imgframe, anchor=south west] at (20.40, 5.86)
-    {\includegraphics[width=3.36cm, height=1.50cm]{assets_fig1/exec_1_contact.png}};
-\node[font=\fontsize{6.1}{6.8}\selectfont\bfseries, text=cWamDark] at (22.08, 5.65)
-    {2.~WAM Contact ($w\!\to\!0$)};
-
-\node[imgframe, anchor=south west] at (20.40, 3.94)
-    {\includegraphics[width=3.36cm, height=1.50cm]{assets_fig1/exec_2_done.png}};
-\node[font=\fontsize{6.1}{6.8}\selectfont\bfseries, text=cWam] at (22.08, 3.83)
-    {3.~Solved ($[0]\!\div\!4\!=\!0$)};
-
-
-% -------------------------------------------------------------------------
-% WORKFLOW CLOSED-LOOP FEEDBACK RETURN LINE (BELONGS TO TOP WORKFLOW!)
-% -------------------------------------------------------------------------
-\draw[->, cInk!78, line width=0.9pt, rounded corners=2pt]
-    (22.08, 3.74) -- (22.08, 3.32) -- (3.08, 3.32) -- (3.08, 3.73);
-\node[fill=white, inner xsep=5pt, inner ysep=1pt, font=\fontsize{6.3}{7.1}\selectfont\bfseries, text=cInk]
-    at (12.58, 3.32)
-    {Closed-Loop Workflow Feedback (Every $H\!=\!24$ Steps): Rollout Video $V_{t:t+H}$ + Multi-View RGB $o_{t+H}$ + 16-DoF State $q_{t+H}$};
-
+\draw[subpill, draw=cLeftBd!40, fill=cLeftBg] (0.24, 0.24) rectangle (4.30, 1.00);
+\fill[cSageTx, rounded corners=2pt] (0.38, 0.40) rectangle (0.86, 0.84);
+\node[font=\fontsize{6.8}{7.2}\selectfont\bfseries, text=white] at (0.62, 0.62) {0.9\%};
+\node[anchor=west, font=\fontsize{7.6}{8.4}\selectfont\bfseries, text=cInk, align=left] at (1.02, 0.62)
+  {Zero RGB Shift\\
+   \normalfont\fontsize{6.6}{7.2}\selectfont\textcolor{cSub}{$\|\Delta I\|_\infty\!=\!0$ Side Adapter}};
 
 % =========================================================================
-% DECK II (BOTTOM, y = 0.08 .. 2.96): AGENT HARNESS & EXPERIENCE DESIGN
-% Zoom-in callout showing HOW the Multimodal Agent Harness is structured
+% CENTER-TOP (x = 4.66 .. 19.34, y = 4.54 .. 8.82): DRAWCAN MODEL
 % =========================================================================
-% Subtle dashed zoom callout lines from Agent box in (a) to Deck II
-\draw[cAgent!55, densely dashed, line width=0.6pt] (0.18, 5.36) -- (0.18, 2.96);
+\draw[panel, draw=cSageTx!75] (4.66, 4.54) rectangle (19.34, 8.82);
+\node[font=\fontsize{10.4}{11.2}\selectfont\bfseries, text=cSageTx] at (12.00, 8.48)
+  {DrawCan Dual-Stream Steering};
 
-\draw[draw=cAgentDark!45, fill=cHarnessBg, rounded corners=3pt, line width=0.7pt]
-    (0.06, 0.08) rectangle (23.94, 2.96);
+% Top-Left: Grounded 3D Sketch Spec Card (like AW-0 "Generated code")
+\draw[subpill, draw=cSageBd!90, fill=cSageBg!35] (4.86, 6.46) rectangle (8.72, 8.20);
+\node[anchor=north west, font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cSageTx] at (4.96, 8.14)
+  {3D Surface Sketch};
+\node[anchor=north east, font=\fontsize{5.2}{5.8}\selectfont, text=cSub] at (8.62, 8.12)
+  {GROUNDING};
+\node[anchor=north west, font=\fontsize{6.3}{7.4}\selectfont\ttfamily, text=cInk, align=left] at (4.96, 7.86)
+  {X\_3d = ray\_surf(\\
+   ~~u, v, h\_surf)\\
+   jaw\_yaw = 0.0\\
+   skill = "pick"\\
+   w\_t: 0.85 -> 0.15};
 
-% Header of Deck II
-\node[anchor=west, font=\fontsize{8.2}{9.2}\selectfont\bfseries, text=cAgentDark] at (0.24, 2.70)
-    {(e)~Multimodal Agent Harness Design: Multi-Stage Control Architecture \& Offline Experience Summarization};
-\draw[cLine, line width=0.45pt] (0.24, 2.50) -- (23.76, 2.50);
+% Mini 4D Canvas + Trapezoid Stem
+\node[inner sep=0pt, draw=cSageTx!70, line width=0.55pt] at (10.16, 7.56)
+  {\includegraphics[width=2.24cm,height=1.18cm]{assets_fig1/canvas_s2.png}};
+\draw[fill=cSageBg, draw=cSageBd!95, line width=0.6pt]
+  (9.38, 6.46) -- (10.94, 6.46) -- (10.68, 6.86) -- (9.64, 6.86) -- cycle;
+\node[font=\fontsize{6.6}{7.2}\selectfont\bfseries, text=cSageTx] at (10.16, 6.65) {4D Stem};
 
-% -------------------------------------------------------------------------
-% LEFT SUB-PANEL OF (e) (x = 0.24 .. 14.56): 3-Stage Runtime Harness Architecture
-% -------------------------------------------------------------------------
-\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=cInk] at (0.28, 2.30)
-    {Task-Invariant Three-Stage Runtime Harness (\texttt{Core SOP} --- Shared Across All VLM Backbones):};
+% Center Staggered Clean Multi-View Video Stack
+\node[inner sep=0pt] at (12.92, 7.16)
+  {\includegraphics[width=1.84cm,height=1.22cm]{assets_fig1/round_exec_0.png}};
+\node[inner sep=0pt] at (13.32, 7.00)
+  {\includegraphics[width=1.84cm,height=1.22cm]{assets_fig1/round_exec_1.png}};
 
-% Stage I: Turn-0 Pre-Flight Plan & Kinematic Linter
-\draw[draw=cAgent!45, fill=white, rounded corners=2pt, line width=0.55pt]
-    (0.24, 0.24) rectangle (4.72, 2.10);
-\fill[cAgent!12] (0.25, 1.72) rectangle (4.71, 2.09);
-\node[anchor=west, font=\fontsize{6.3}{7.1}\selectfont\bfseries, text=cAgentDark] at (0.34, 1.90)
-    {Stage 1: Turn-0 Plan \& Audit};
-\node[align=left, anchor=north west, font=\fontsize{5.8}{6.85}\selectfont, text=cInk] at (0.34, 1.66)
-    {$\bullet$~Decomposes $K$-segment \texttt{plan.json}\\$\phantom{\bullet}$~($\le\!0.85\,T_{\max}$ + reset reserve)\\$\bullet$~\textbf{Kinematic Linter:} verifies arm\\$\phantom{\bullet}$~reachability \& primitive syntax\\$\bullet$~Zero simulator steps consumed};
+% Right: Hybrid ODE Velocity Execution (like AW-0 Hybrid Execution -> Robot!)
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (17.16, 8.12)
+  {Hybrid ODE Execution};
+\draw[subpill, draw=cInk!55, fill=cMotBg!55, line width=0.7pt] (16.36, 7.46) rectangle (18.06, 7.90);
+\node[font=\fontsize{7.6}{8.2}\selectfont\bfseries, text=cInk] at (17.21, 7.68) {Robot};
 
-\draw[->, cAgent, line width=0.9pt] (4.72, 1.17) -- (5.08, 1.17);
+% Green steering arrow from 4D Sketch -> Robot
+\draw[->, cSageTx, line width=1.0pt] (11.34, 7.68) -- node[above, font=\fontsize{6.4}{7.0}\selectfont\bfseries, text=cSageTx] {4D Macro Route ($w_t\,v_{\text{vp}}$)} (16.36, 7.68);
 
-% Stage II: 4-Phase Grounding & Schedule Synthesis
-\draw[draw=cAgent!45, fill=white, rounded corners=2pt, line width=0.55pt]
-    (5.10, 0.24) rectangle (9.68, 2.10);
-\fill[cAgent!12] (5.11, 1.72) rectangle (9.67, 2.09);
-\node[anchor=west, font=\fontsize{6.3}{7.1}\selectfont\bfseries, text=cAgentDark] at (5.20, 1.90)
-    {Stage 2: 4-Phase Grounding};
-\node[align=left, anchor=north west, font=\fontsize{5.8}{6.85}\selectfont, text=cInk] at (5.20, 1.66)
-    {$\bullet$~Clicks visible surface $(u,v,h_{\text{surf}})$,\\$\phantom{\bullet}$~jaw yaw $\theta_{\text{jaw}}$, stop $\Delta t_{\text{stop}}$\\$\bullet$~Schedules $w_t(\tau)$ over 4 phases:\\$\phantom{\bullet}$~\emph{Select $\to$ Pinch $\to$ Carry $\to$ Settle}\\$\bullet$~Strips distractors from $\mathcal{I}_{\text{skill}}$};
+% Mini velocity annealing curve under Robot
+\draw[->, cInk!75, line width=0.65pt] (16.08, 6.50) -- (16.08, 7.28);
+\draw[->, cInk!75, line width=0.65pt] (16.08, 6.50) -- (18.96, 6.50);
+\draw[cSageTx, line width=1.1pt] (16.16, 7.18) .. controls (17.00, 7.14) and (17.70, 6.62) .. (18.84, 6.58);
+\draw[cLavTx, line width=1.1pt] (16.16, 6.58) .. controls (17.00, 6.62) and (17.70, 7.14) .. (18.84, 7.18);
+\node[anchor=east, font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cLavTx, align=right] at (16.02, 6.88)
+  {Annealed\\WAM $v_{\text{lang}}$};
+\draw[->, cLavTx, line width=0.9pt] (17.21, 7.18) -- (17.21, 7.46);
 
-\draw[->, cAgent, line width=0.9pt] (9.68, 1.17) -- (10.04, 1.17);
+% THREE EXPERT COLUMNS + SPANNING MIXTURE-OF-TRANSFORMERS BAR (AW-0 Signature!)
+\draw[expert, draw=cSageBd!95, fill=cSageBg] (4.86, 4.70) rectangle (9.52, 6.32);
+\node[font=\fontsize{8.6}{9.4}\selectfont\bfseries, text=cInk] at (7.19, 6.02)
+  {4D Side-Channel};
+\node[font=\fontsize{6.8}{7.4}\selectfont, text=cSageTx] at (7.19, 4.94)
+  {CF-Trained 3D Sketch ($0.92\%$)};
 
-% Stage III: Video-Proprio Reflex & Ledger Update
-\draw[draw=cWam!50, fill=white, rounded corners=2pt, line width=0.55pt]
-    (10.06, 0.24) rectangle (14.56, 2.10);
-\fill[cWam!12] (10.07, 1.72) rectangle (14.55, 2.09);
-\node[anchor=west, font=\fontsize{6.3}{7.1}\selectfont\bfseries, text=cWamDark] at (10.16, 1.90)
-    {Stage 3: Video Reflex \& Ledger};
-\node[align=left, anchor=north west, font=\fontsize{5.8}{6.85}\selectfont, text=cInk] at (10.16, 1.66)
-    {$\bullet$~Audits chunk video $V_{t-H:t}$ + wrists\\$\bullet$~Updates persistent \texttt{memory\_ledger}\\$\bullet$~\textbf{Closed-Loop Reflexes:} drops $w_t$\\$\phantom{\bullet}$~on hover stall; raises $w_t$ on prior\\$\phantom{\bullet}$~drift; reopens empty-air pinch};
+\draw[expert, draw=cSkyBd!95, fill=cSkyBg] (9.68, 4.70) rectangle (14.32, 6.32);
+\node[font=\fontsize{8.6}{9.4}\selectfont\bfseries, text=cInk] at (12.00, 6.02)
+  {14B Video Expert};
+\node[font=\fontsize{6.8}{7.4}\selectfont, text=cSkyTx] at (12.00, 4.94)
+  {Frozen World Dynamics (KV)};
 
-% Vertical divider between Runtime Stages and Offline Experience Summarization
-\draw[cLine, line width=0.55pt, densely dashed] (14.80, 0.22) -- (14.80, 2.44);
+\draw[expert, draw=cLavBd!95, fill=cLavBg] (14.48, 4.70) rectangle (19.14, 6.32);
+\node[font=\fontsize{8.6}{9.4}\selectfont\bfseries, text=cInk] at (16.81, 6.02)
+  {2B Action Expert};
+\node[font=\fontsize{6.8}{7.4}\selectfont, text=cLavTx] at (16.81, 4.94)
+  {10-Step Velocity Fusion};
 
-% -------------------------------------------------------------------------
-% RIGHT SUB-PANEL OF (e) (x = 15.02 .. 23.76): Experience Summarization Pipeline
-% -------------------------------------------------------------------------
-\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=cExp] at (15.04, 2.30)
-    {Offline Experience Summarization \& Playbook Distillation (Task-Name-Free):};
+% Spanning Backbone Bar right across all three experts!
+\draw[rounded corners=3.5pt, draw=cMotBd, fill=cMotBg, line width=0.75pt] (4.76, 5.20) rectangle (19.24, 5.74);
+\node[font=\fontsize{8.6}{9.4}\selectfont\bfseries, text=cInk] at (12.00, 5.47)
+  {Mixture-of-Transformers Flow Backbone (Dual KV Prefill + LoRA $\alpha$)};
 
-% Step A: Diagnostic Rollout Forensics
-\draw[draw=cExp!45, fill=cExpBg, rounded corners=2pt, line width=0.5pt]
-    (15.04, 0.20) rectangle (17.64, 2.10);
-\node[anchor=west, font=\fontsize{6.1}{6.9}\selectfont\bfseries, text=cExp] at (15.14, 1.90)
-    {1.~Rollout Forensics};
-\node[align=left, anchor=north west, font=\fontsize{5.55}{6.45}\selectfont, text=cInk] at (15.14, 1.66)
-    {Inspects diagnostic\\videos \& failure modes:\\$\bullet$~Prior tug-of-war\\$\bullet$~Rim parallax\\$\bullet$~Contact stiffness\\$\bullet$~Skewed grasp yaw};
+% =========================================================================
+% CENTER-BOTTOM (x = 4.66 .. 19.34, y = 0.08 .. 4.34): AGENTIC HARNESS
+% =========================================================================
+\draw[panel, draw=cHarBd!80] (4.66, 0.08) rectangle (19.34, 4.34);
+\node[font=\fontsize{10.4}{11.2}\selectfont\bfseries, text=cHarTx] at (12.00, 4.00)
+  {Closed-Loop Agentic Harness \& Experience Playbook};
 
-\draw[->, cExp, line width=0.85pt] (17.64, 1.15) -- (17.98, 1.15);
+% Left: Live Rollout Video + 4-Phase Primitives
+\node[font=\fontsize{7.2}{7.8}\selectfont\bfseries, text=cInk] at (6.08, 3.62) {Rollout Views};
+\node[inner sep=0pt] at (5.98, 2.78) {\includegraphics[width=2.12cm,height=1.34cm]{assets_fig1/grid_open_math.png}};
+\node[font=\fontsize{6.8}{7.5}\selectfont\itshape, text=cInk, align=center] at (6.08, 1.80)
+  {``Solve $[?]\div 4 = 0$''};
 
-% Step B: Cross-Task Failure Abstraction
-\draw[draw=cExp!45, fill=cExpBg, rounded corners=2pt, line width=0.5pt]
-    (18.00, 0.20) rectangle (20.48, 2.10);
-\node[anchor=west, font=\fontsize{6.1}{6.9}\selectfont\bfseries, text=cExp] at (18.10, 1.90)
-    {2.~Abstraction};
-\node[align=left, anchor=north west, font=\fontsize{5.55}{6.45}\selectfont, text=cInk] at (18.10, 1.66)
-    {Strips all benchmark\\task IDs \& colors into\\universal physical\\interaction rules\\(zero grading or\\task-script leakage)};
+\draw[subpill, draw=cMotBd, fill=cMotBg!75] (4.86, 0.24) rectangle (7.30, 1.46);
+\node[font=\fontsize{7.0}{7.6}\selectfont\bfseries, text=cInk] at (6.08, 1.24) {4-Phase Schema};
+\node[font=\fontsize{6.4}{7.3}\selectfont\ttfamily, text=cInk, align=left] at (6.08, 0.68)
+  {select ~~pinch\\
+   carry ~~~settle\\
+   brake\_dt ~w\_t(tau)};
 
-\draw[->, cExp, line width=0.85pt] (20.48, 1.15) -- (20.82, 1.15);
+% Center Circular Agent <-> Forensic Experience Loop (AW-0 Coding Agent <-> Coordinator Style!)
+\node[font=\fontsize{6.8}{7.4}\selectfont\itshape, text=cSkyTx] at (9.02, 3.54) {Plan \& Sketch};
+\node[font=\fontsize{6.8}{7.4}\selectfont\itshape, text=cHarTx] at (9.02, 0.36) {Distill Rules};
 
-% Step C: Reusable Physical Experience Playbook -> Injected into Harness
-\draw[draw=cExp!70, fill=white, rounded corners=2pt, line width=0.6pt]
-    (20.84, 0.20) rectangle (23.76, 2.10);
-\fill[cExp!14] (20.85, 1.72) rectangle (23.75, 2.09);
-\node[anchor=west, font=\fontsize{6.1}{6.9}\selectfont\bfseries, text=cExp] at (20.94, 1.90)
-    {3.~Experience Playbook};
-\node[align=left, anchor=north west, font=\fontsize{5.55}{6.45}\selectfont, text=cInk] at (20.94, 1.66)
-    {$\bullet$~\textbf{Prior-Alignment Law}\\$\bullet$~\textbf{4-Phase Hand-Off}\\$\bullet$~\textbf{Un-Skew \& COM Shift}\\$\bullet$~\textbf{Sunk-Cost Pivot}\\{\color{cExp}\textbf{$\Leftarrow$ Frozen into Stages 1--3}}};
+% Circular arcs
+\draw[->, cMotBd!95, line width=1.0pt] (8.16, 1.56) arc[start angle=205, end angle=155, radius=1.65cm];
+\draw[->, cMotBd!95, line width=1.0pt] (9.88, 2.34) arc[start angle=25, end angle=-25, radius=1.65cm];
+\draw[cMotBd!85, line width=0.9pt] (9.02, 1.95) circle[radius=1.22cm];
+\fill[white] (7.92, 1.15) rectangle (10.12, 2.75);
+
+% Sparkle / Agent icon + Text
+\fill[cLeftBd] (9.02, 2.98) -- (9.14, 2.74) -- (9.38, 2.62) -- (9.14, 2.50) -- (9.02, 2.26) -- (8.90, 2.50) -- (8.66, 2.62) -- (8.90, 2.74) -- cycle;
+\node[font=\fontsize{7.6}{8.2}\selectfont\bfseries, text=cInk, align=center] at (9.02, 1.98)
+  {Multimodal\\Agent};
+\node[font=\fontsize{7.2}{7.8}\selectfont\bfseries, text=cHarTx] at (9.02, 1.24)
+  {Video Reflex};
+\fill[cHarBd!85] (9.02, 0.84) circle[radius=0.14cm];
+
+\draw[->, cInk!75, line width=0.8pt] (7.32, 2.20) -- (7.86, 2.20);
+\draw[->, cInk!75, line width=0.8pt] (10.18, 2.20) -- (10.66, 2.20);
+
+% Middle-Right: Experience Playbook Card (like AW-0 "Skill Library")
+\draw[subpill, draw=cSageBd!95, fill=cSageBg!45] (10.68, 0.24) rectangle (13.98, 3.60);
+\fill[cSageBg, rounded corners=2.5pt] (10.72, 3.16) rectangle (13.94, 3.56);
+\node[font=\fontsize{7.6}{8.2}\selectfont\bfseries, text=cSageTx] at (12.33, 3.36)
+  {Experience Playbook};
+
+\node[inner sep=0pt] at (11.54, 2.48) {\includegraphics[width=1.44cm,height=0.98cm]{assets_fig1/round_exec_0.png}};
+\node[inner sep=0pt] at (13.12, 2.48) {\includegraphics[width=1.44cm,height=0.98cm]{assets_fig1/round_exec_2.png}};
+
+\node[anchor=north west, font=\fontsize{6.3}{7.5}\selectfont\ttfamily, text=cInk, align=left] at (10.80, 1.84)
+  {prior\_release(w->0)\\
+   anneal\_contact()\\
+   unskew\_jaw\_yaw()\\
+   hover\_stall\_reflex()\\
+   \normalfont\fontsize{6.0}{6.6}\selectfont\textcolor{cSageTx}{\textbf{Task-ID-Free Rules}}};
+
+\draw[->, cInk!75, line width=0.8pt] (13.98, 2.20) -- (14.42, 2.20);
+
+% Far-Right of Center-Bottom: Aligned Closed-Loop Rollout (like AW-0 "Aligned Program")
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (16.88, 3.62)
+  {Aligned Phase Rollout};
+
+% 3 Keyframe chips + aligned color-coded phase strips
+\node[inner sep=0pt] at (15.16, 2.90) {\includegraphics[width=1.34cm,height=0.92cm]{assets_fig1/round_exec_0.png}};
+\fill[cSkyBg, rounded corners=2pt] (14.48, 2.12) rectangle (15.84, 2.40);
+\node[font=\fontsize{5.8}{6.4}\selectfont, text=cSkyTx] at (15.16, 2.26) {\texttt{t=0..24}};
+
+\node[inner sep=0pt] at (15.16, 1.48) {\includegraphics[width=1.34cm,height=0.92cm]{assets_fig1/round_exec_1.png}};
+\fill[cSageBg, rounded corners=2pt] (14.48, 0.70) rectangle (15.84, 0.98);
+\node[font=\fontsize{5.8}{6.4}\selectfont, text=cSageTx] at (15.16, 0.84) {\texttt{t=24..48}};
+
+\fill[cLavBg, rounded corners=2pt] (14.48, 0.26) rectangle (15.84, 0.56);
+\node[font=\fontsize{5.8}{6.4}\selectfont, text=cLavTx] at (15.16, 0.41) {\texttt{t=48..72}};
+
+% Aligned right-side phase code bands
+\fill[cSkyBg!70, rounded corners=2pt] (15.96, 2.32) rectangle (19.16, 3.38);
+\node[anchor=west, font=\fontsize{6.2}{7.2}\selectfont\ttfamily, text=cInk, align=left] at (16.06, 2.85)
+  {\# 1. Macro 4D Route\\
+   sketch('0', w=0.85)\\
+   skill = "pick"};
+
+\fill[cSageBg!75, rounded corners=2pt] (15.96, 1.26) rectangle (19.16, 2.24);
+\node[anchor=west, font=\fontsize{6.2}{7.2}\selectfont\ttfamily, text=cInk, align=left] at (16.06, 1.75)
+  {\# 2. ODE Hand-Off\\
+   anneal(w: 0.85->0.0)\\
+   wrist\_seat(1.1mm)};
+
+\fill[cLavBg!75, rounded corners=2pt] (15.96, 0.24) rectangle (19.16, 1.18);
+\node[anchor=west, font=\fontsize{6.2}{7.2}\selectfont\ttfamily, text=cInk, align=left] at (16.06, 0.71)
+  {\# 3. Video Verified\\
+   ledger.mark\_done()\\
+   Solved: [0]/4 = 0};
+
+% =========================================================================
+% RIGHT PILLAR (x = 19.54 .. 23.92): OPEN-WORLD TASKS
+% =========================================================================
+\draw[panel, draw=cRightBd!80] (19.54, 0.08) rectangle (23.92, 8.82);
+\node[font=\fontsize{10.2}{11.0}\selectfont\bfseries, text=cRightTx] at (21.73, 8.48)
+  {Open-World Tasks};
+
+% Sub-header 1: Symbolic & Language Tasks
+\draw[subpill, draw=cLeftBd!45, fill=cLeftBg] (19.70, 7.82) rectangle (23.76, 8.18);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (21.73, 8.00)
+  {Symbolic \& Unseen Goals};
+
+\node[inner sep=0pt] at (20.70, 7.06) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_open_math.png}};
+\node[inner sep=0pt] at (22.76, 7.06) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_open_pour.png}};
+
+% Sub-header 2: Multi-Stage Disambiguation
+\draw[subpill, draw=orange!45, fill=orange!8] (19.70, 5.88) rectangle (23.76, 6.24);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (21.73, 6.06)
+  {Ordered Disambiguation};
+
+\node[inner sep=0pt] at (20.70, 5.10) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_open_sort.png}};
+\node[inner sep=0pt] at (22.76, 5.10) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/grid_open_press.png}};
+
+\node[inner sep=0pt] at (20.70, 3.66) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/round_exec_1.png}};
+\node[inner sep=0pt] at (22.76, 3.66) {\includegraphics[width=1.92cm,height=1.32cm]{assets_fig1/round_exec_2.png}};
+
+% Bottom 3 Lavender Capability Pills (AW-0 Right-Bottom Style!)
+\draw[subpill, draw=cRightBd!35, fill=cLavBg!75] (19.70, 2.08) rectangle (23.76, 2.84);
+\node[font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cRightTx, align=center] at (21.73, 2.46)
+  {Symbolic Reasoning\\
+   \normalfont\fontsize{6.5}{7.1}\selectfont\textcolor{cSub}{Math, Counting \& Labels}};
+
+\draw[subpill, draw=cRightBd!35, fill=cLavBg!75] (19.70, 1.16) rectangle (23.76, 1.92);
+\node[font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cRightTx, align=center] at (21.73, 1.54)
+  {3D Surface Grounding\\
+   \normalfont\fontsize{6.5}{7.1}\selectfont\textcolor{cSub}{Zero Rim Parallax}};
+
+\draw[subpill, draw=cRightBd!35, fill=cLavBg!75] (19.70, 0.24) rectangle (23.76, 1.00);
+\node[font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cRightTx, align=center] at (21.73, 0.62)
+  {Hybrid Action\\
+   \normalfont\fontsize{6.5}{7.1}\selectfont\textcolor{cSub}{via 4D Visual Prompting}};
 
 \end{tikzpicture}
 \end{document}

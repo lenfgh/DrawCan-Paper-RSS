@@ -11,10 +11,18 @@ _tmp/
 *.synctex.gz
 *.toc
 
-# Local rendered PNG previews & figure helper scripts
+# Local rendered PNG previews, unused figure drafts & figure helper scripts
 figures/fig1_hero_overview.png
+figures/fig2_insight_text_vs_visual.png
+figures/fig3_model_architecture.png
+figures/fig4_agent_harness.png
 figures/fig3_phase_handoff.png
 figures/fig_quant_diagnostics.png
+figures/fig2_arch_opt1_singlecol.*
+figures/fig2_arch_opt2_doublecol.*
+figures/fig1_main_new.*
+figures/fig2_insight_new.*
+figures/assets_new/
 figures/*.py
 
 # Local slides, lock files, starter kit & internal notes (remain safely on local disk)
@@ -22,6 +30,6 @@ figures/*.py
 ~$*
 template_orig/
 PAPER_AUDIT_MEMO.md
-SYNC_FROM_VP_WAM_20261201.md
+SYNC_*.md
 README.md
 build.ps1

@@ -1,47 +1,55 @@
-% Target budget: ~1.00 page (100% reproducible mathematical formulation)
+% Target budget: ~0.76 page + Figure 3 (Model) + Figure 4 (Harness) + Table II (Open-8)
 \section{Methodology: DrawCan}
 \label{sec:method}
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig3_model_architecture.pdf}
+  \caption{\textbf{DrawCan Neural Architecture and Counterfactual Flow-Matching.} Pure-black 4D sketches $C_t$ feed three zero-initialized side stems ($30\!\times\!52$ Cross-Attention, $60\!\times\!76$ Soft-Argmax, and blank-subtracted 4D VAE $\Delta z$) plus gateable rank-32 LoRA ($\alpha\!\in\!\{0,1\}$) alongside frozen 14B Video and 2B Action Experts (\emph{top}), driving 10-step ODE velocity blending (\emph{bottom-left}) and same-state counterfactual flow with post-brake locks (\emph{bottom-right}).}
+  \label{fig:model_arch}
+\end{figure*}
+
 \input{tables/tab2_open40_main}
 
-\subsection{Disentangled 4D Kinematic Canvas and Surface-Ray Grounding}
+\subsection{Disentangled 4D Canvas and Surface-Ray Grounding}
 \label{sec:method_arch}
-Given agent tuple $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, DrawCan leaves RGB observations untouched ($\|\Delta I\|_{\infty}=0$) and renders $\mathcal{G}_t$ into a pure-black 17-frame 4D canvas $C_t = (C_{t,0},\dots,C_{t,16}) \in [0,1]^{17\times 240\times 416\times 3}$ matching VPP-2's video-action layout ($304\times 240$ overhead view plus $112\times 240$ wrist-aperture panel; Fig.~\ref{fig:teaser}). Past frames $C_{t,0:8}$ render live 16-DoF forward-kinematics (FK) calipers, tabletop plumb stems, jaw angles, and apertures; future frames $C_{t,9:16}$ (steps $4,8,\dots,32$) render minimum-jerk 3D interpolations to $\mathcal{G}_t$, locking brake rings onto frames $f \ge 8 + \lceil \Delta t_{\text{stop}}/4 \rceil$ when early stopping $\Delta t_{\text{stop}}$ is requested.
+Given $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, DrawCan leaves RGB untouched ($\|\Delta I\|_{\infty}\!=\!0$) and renders $\mathcal{G}_t$ into a pure-black 17-frame canvas $C_t \in [0,1]^{17\times 240\times 416\times 3}$ ($304\!\times\!240$ overhead view plus $112\!\times\!240$ wrist bars; Fig.~\ref{fig:model_arch}): $C_{t,0:8}$ draw live 16-DoF FK calipers and plumb stems, while $C_{t,9:16}$ draw minimum-jerk 3D paths to $\mathcal{G}_t$ with brake rings on frames $f \ge 8 + \lceil \Delta t_{\text{stop}}/4 \rceil$.
 
-\noindent\textbf{Surface-Consistent 3D Ray-Plane Unprojection.}
-Under a pitched overhead camera ($\approx 30^\circ$) with calibrated intrinsics $K$ and extrinsics $T_{cw}=(R_{cw}, o_{\text{cam}})$, projecting an elevated object or container-rim click $p_{\text{img}}=[u,v]$ onto $Z_{\text{table}}$ before lifting induces severe parallax drift~\cite{hwang2026hamster3d}. We instead intersect viewing ray $d = R_{cw} K^{-1}[\tilde{u}, \tilde{v}, 1]^\top$ directly with surface plane $Z = Z_{\text{table}} + h_{\text{surf}}$:
+\noindent\textbf{Surface-Consistent 3D Ray Unprojection.}
+Under a $\approx\!30^\circ$ pitched camera $(K, R_{cw}, o_{\text{cam}})$, projecting elevated clicks $p_{\text{img}}=[u,v]$ onto $Z_{\text{table}}$ induces severe parallax~\cite{hwang2026hamster3d}. Intersecting viewing ray $d = R_{cw} K^{-1}[\tilde{u}, \tilde{v}, 1]^\top$ directly with $Z = Z_{\text{table}} + h_{\text{surf}}$ gives:
 \begin{equation}
   X_{\text{surf}} = o_{\text{cam}} + \frac{Z_{\text{table}} + h_{\text{surf}} - o_{\text{cam},z}}{d_z}\,d,
   \label{eq:ray_unproj}
 \end{equation}
-reprojecting $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$ as the 3D caliper center and $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$ as its plumb foot ($\le 1.40$\,px FK consistency; exact $0.0$\,px grasp drift when $h_{\text{tcp}}=h_{\text{surf}}$). The canvas explicitly encodes 1-DoF planar jaw yaw $\theta_{\text{jaw}}\in[-90^\circ,90^\circ)$ (plus pouring tilt trajectories) while delegating fine 2-DoF wrist pitch/roll compliance to VPP-2 as $w_t(\tau)\to 0$, and supports lifted-hold termination and bimanual receptacle holding at live FK elevation.
+reprojecting $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$ and plumb foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$ ($\le 1.40$\,px FK error; $0.0$\,px grasp drift at $h_{\text{tcp}}\!=\!h_{\text{surf}}$), encoding 1-DoF jaw yaw $\theta_{\text{jaw}}$ while delegating 2-DoF wrist roll/pitch compliance to VPP-2.
 
 \noindent\textbf{Lightweight 4D Side-Channel Adapter.}
-We freeze all 14B VPP-2 weights and attach $178.8\text{M}$ trainable parameters ($0.92\%$ of total): (i) $30\times 52$ Spatial Cross-Attention (zero-initialized 3D residual and activity-masked positional embeddings giving exact zero context on all-black frames) paired with a $60\times 76$ Differentiable 2D Spatial Soft-Argmax stem~\cite{finn2016spatial} ($\tau_{\text{sa}}=0.1$, overhead slice) extracting sub-pixel centroids, velocities, and brake confidences across all 32 steps; and (ii) rank-$32$ dual-expert LoRA with a cached micro-skill UMT5 bank ($\alpha\!=\!0$ recovers bit-exact VPP-2).
+Freezing all 14B VPP-2 weights, we attach $178.8\text{M}$ parameters ($0.92\%$; Fig.~\ref{fig:model_arch}): (i) blank-subtracted 4D VAE residual $(z_C - z_{\text{blank}})$ into VideoDiT; (ii) $30\!\times\!52$ Spatial Cross-Attention ($1.6$\,cm cell, activity-masked SinCos) and overhead-sliced $60\!\times\!76$ Spatial Soft-Argmax~\cite{finn2016spatial} ($\tau_{\text{sa}}\!=\!0.1$, zero global pooling) injecting 32 step-aligned coordinate/brake tokens into ActionDiT; and (iii) gateable rank-$32$ LoRA with a 0-VRAM cached UMT5 bank ($\alpha\!=\!0$ recovers bit-exact VPP-2).
 
 \subsection{Same-State Counterfactual Flow Matching}
 \label{sec:method_cf}
-We build a shortcut-free curriculum solely from $5{,}830$ real bimanual trajectories: full execution ($40\%$), physical $\Delta t$-truncation with $4.0\times$ brake supervision ($38\%$, $4\le\Delta t_{\text{stop}}\le 26$), cross-object retargeting ($12\%$), and Hold-Still ($10\%$), with $2.5\times$ contact weighting. Counterfactual canvas $C_{\text{cf}}$ and primary canvas $C_t$ share an identical state $x_t^{\text{shared}}$ at $\sigma_{\text{cf}}\sim\mathcal{U}(0.75,1.0)$ (pure Gaussian noise or current-state hold) containing \emph{zero bits} of $a_{\text{cf}}$:
+From $5{,}830$ real bimanual trajectories, we build a shortcut-free curriculum: full demos ($40\%$, $2.5\times$ contact weight), $\Delta t$-truncation ($38\%$, $4.0\times$ brake loss on $4\le\Delta t_{\text{stop}}\le 26$), Goal-Swap ($12\%$), and Hold-Still ($10\%$). Pairing $C_{\text{cf}}$ and $C_t$ on shared state $x_t^{\text{shared}}$ ($\sigma_{\text{cf}}\!\sim\!\mathcal{U}(0.75,1.0)$, \emph{zero bits} of $a_{\text{cf}}$) optimizes:
 \begin{equation}
 \begin{aligned}
   \mathcal{L}_{\text{CF}} &= \mathbb{E}\!\left[\left\|v_{\theta}(x_t^{\text{shared}}, \sigma_{\text{cf}}, C_{\text{cf}}) - \tfrac{x_t^{\text{shared}} - a_{\text{cf}}}{\sigma_{\text{cf}}}\right\|_2^2\right] \\
-  &\quad + \lambda_{\text{cos}}\mathcal{L}_{\text{cos}}^{\text{XYZ}}(\hat{x}_0^{\text{cf}}, a_{\text{cf}}) + \lambda_{\text{brk}}\mathcal{L}_{\text{brake}}(\hat{x}_0^{\text{cf}}),
+  &\quad + \lambda_{\text{cos}}\mathcal{L}_{\text{cos}}^{\text{XYZ}} + \lambda_{\text{brk}}\mathcal{L}_{\text{brake}},
 \end{aligned}
   \label{eq:cf_loss}
 \end{equation}
-where $\hat{x}_0^{\text{cf}} = x_t^{\text{shared}} - \sigma_{\text{cf}}v_\theta$, $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ aligns signed 3D displacement vectors, and $\mathcal{L}_{\text{brake}} = \sum_{k\ge k_{\text{stop}}}\|\hat{x}_{0,k}^{\text{XYZ}}-\hat{x}_{0,k-1}^{\text{XYZ}}\|_2^2$ enforces post-stop rest.
+aligning signed 3D displacements via $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ and locking post-stop rest $\mathcal{L}_{\text{brake}} = \sum_{k\ge k_{\text{stop}}}\|\hat{x}_{0,k}^{\text{XYZ}}-\hat{x}_{0,k-1}^{\text{XYZ}}\|_2^2$ on $\hat{x}_0^{\text{cf}} = x_t^{\text{shared}} - \sigma_{\text{cf}}v_\theta$.
 
-\subsection{Intra-Chunk Flow-Matching Velocity Composition}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\linewidth]{figures/fig4_agent_harness.pdf}
+  \caption{\textbf{Agentic Harness and Offline Experience Distillation.} Diagnostic rollout forensics are abstracted into a task-ID-free physical playbook frozen across all nine VLM backbones (\emph{top/middle}), governing the three-stage closed-loop runtime harness (\emph{bottom}).}
+  \label{fig:harness}
+\end{figure}
+
+\subsection{ODE Velocity Hand-Off and Agentic Harness}
 \label{sec:method_blending}
-At inference, clean RGB video is encoded once by the VAE/CLIP stem. For hybrid chunks ($0 < w_t < 1$), DrawCan runs two single-step VideoDiT KV prefills---native $v_{\text{lang}}$ ($\alpha=0$, conditioned on atomic skill prompt $\mathcal{I}_{\text{skill}}$) and 4D-guided $v_{\text{vp}}$ ($\alpha=1$, conditioned on $C_t$, Soft-Argmax step residuals, and cached near-field/null skill embeddings)---and composes lightweight ActionDiT velocities across 10 Euler steps $i\in\{0,\dots,9\}$ ($\approx 1.8$\,s/chunk on one RTX~5090; single pass when $w_t\in\{0,1\}$):
+At inference, RGB is encoded once; two single-step VideoDiT KV prefills ($\alpha\!=\!0$ on $\mathcal{I}_{\text{skill}}$; $\alpha\!=\!1$ on $C_t$) feed 10-step ActionDiT Euler integration ($\approx 1.8$\,s/chunk on one RTX~5090):
 \begin{equation}
   v_t(x_t, \tau_i) = \bigl(1 - w_t(\tau_i)\bigr)\,v_{\text{lang}}(x_t, \tau_i) + w_t(\tau_i)\,v_{\text{vp}}(x_t, \tau_i),
   \label{eq:flow_blend}
 \end{equation}
-using flat $w_t(\tau_i)\equiv w$ or intra-chunk cosine annealing from macro routing ($\tau\to 1$) to wrist contact ($\tau\to 0$):
-\begin{equation}
-  w_t(\tau_i) = w_{\text{low}} + (w_{\text{high}} - w_{\text{low}})\,\frac{1 + \cos(\pi i / 9)}{2}.
-  \label{eq:cosine_ode}
-\end{equation}
-\noindent\textbf{Multimodal Agent Harness and Experience Distillation.}
-As detailed in Fig.~\ref{fig:teaser}e, $\pi_{\text{agent}}$ operates inside a task-invariant three-stage harness: \emph{Stage~1} ($t\!=\!0$, zero simulator steps) decomposes a step-budgeted \texttt{plan.json} validated by a kinematic reachability and syntax linter; \emph{Stage~2} synthesizes surface-consistent 3D sketches and schedules $w_t(\tau)$ across four physical phases (\emph{select, pinch, carry, settle}); and \emph{Stage~3} audits rollout video $V_{t-H:t}$ and wrist views to update a persistent \texttt{memory\_ledger} and trigger closed-loop reflexes (dropping $w_t$ on hover stiffness, raising $w_t$ on prior drift, or reopening empty-air pinches). Offline, failure forensics from diagnostic rollouts are abstracted into a task-name-free physical experience playbook (prior-alignment release $w_t\!\to\!0$, contact annealing, un-skew yaw, and eccentric-grasp offset) frozen identically across all evaluated VLM backbones.
+using flat $w_t\equiv w$ or cosine annealing $w_t(\tau_i) = w_{\text{low}} + (w_{\text{high}} - w_{\text{low}})\frac{1 + \cos(\pi i / 9)}{2}$ from routing ($\tau\!\to\!1$) to contact ($\tau\!\to\!0$). Inside our three-stage harness (Fig.~\ref{fig:harness}), $\pi_{\text{agent}}$ runs Turn-0 \texttt{plan.json} + kinematic linting ($0$ sim steps), 4-phase 3D sketching (\emph{select, pinch, carry, settle}), and video/wrist reflex auditing of \texttt{memory\_ledger}, governed by four offline-distilled task-free laws (prior-alignment release $w_t\!\to\!0$, contact annealing, surface-ray unprojection, and un-skew COM offset).

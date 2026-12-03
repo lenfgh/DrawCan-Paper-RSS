@@ -1,9 +1,9 @@
 \begin{table*}[t]
   \centering
   \scriptsize
-  \caption{Primary Open-World Manipulation Benchmark Across All $8$ Official RoboDojo Open Tasks ($5$ Frozen Layouts/Task = $40$ Strictly Paired Episodes, \texttt{Pass@1}, Frozen DrawCan Adapter on 14B VPP-2). Rightmost column reports completed $160$-episode full-suite reference ($20$ layouts/task).}
+  \caption{Primary Open-World Manipulation Benchmark Across All $8$ Official RoboDojo Open Tasks ($5$ Frozen Layouts/Task = $40$ Strictly Paired Episodes, \texttt{Pass@1}, Frozen DrawCan Adapter on 14B VPP-2; Per-Task Cells Report $\text{SR}\%\,/\,\text{Mean Score}$). Rightmost column reports $160$-episode baseline reference.}
   \label{tab:open40_main}
-  \setlength{\tabcolsep}{2.1pt}
+  \setlength{\tabcolsep}{1.40pt}
   \renewcommand{\arraystretch}{1.04}
   \begin{tabular}{@{}lc cccccccc cc c@{}}
     \toprule
@@ -11,8 +11,11 @@
     \midrule
     VPP-2 (14B Native Text) & 40 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 4.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0.0\% (0/40) & 0.50 & 3.12\% (5/160) \\
     VPP-2 + RGB-Overlay VP & 40 & 0\% / --- & 0\% / --- & 0\% / --- & 20\% / --- & 0\% / --- & 0\% / --- & 0\% / --- & 0\% / --- & 2.5\% (1/40) & --- & 1.25\% (2/160) \\
-    \textbf{DrawCan (Gemini 4 Carbon)} & \textbf{40} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & --- \\
-    \textbf{DrawCan (Gemini 4 Neon)} & \textbf{40} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & --- \\
+    \textbf{DrawCan (Gemini 4 Carbon)} & \textbf{40} & \textbf{60\% / 60.0} & \textbf{20\% / 20.0} & 0\% / \textbf{8.0} & 0\% / \textbf{16.0} & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & \textbf{10.0\% (4/40)} & \textbf{13.00}$^\dagger$ & --- \\
+    \textbf{DrawCan (Gemini 4 Neon)} & \textbf{40} & \textbf{100\% / 100.0} & \textbf{20\% / 20.0} & 0\% / \textbf{16.0} & \textbf{20\% / 28.0} & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & \textbf{17.5\% (7/40)} & \textbf{20.50}$^\dagger$ & --- \\
     \bottomrule
   \end{tabular}
+
+  \vspace{1.0pt}
+  \parbox{\textwidth}{\scriptsize $^\dagger$Zero-loss paired improvements over Native VPP-2 ($95\%$ bootstrap CI strictly $>0$): Gemini~4 Neon $\mathbf{+20.00}$ $[+9.0,+32.5]$ ($13\text{W}/27\text{T}/0\text{L}$, $62.0\%$ effective VP share); Gemini~4 Carbon $\mathbf{+12.50}$ $[+4.0,+22.8]$ ($9\text{W}/31\text{T}/0\text{L}$, $63.6\%$ effective VP share).}
 \end{table*}
