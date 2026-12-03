@@ -4,8 +4,8 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.95\textwidth]{figures/fig3_model_architecture.pdf}
-  \caption{\textbf{DrawCan Neural Architecture and Counterfactual Flow-Matching.} Pure-black 4D sketches $C_t$ feed three zero-initialized side stems ($30\!\times\!52$ Cross-Attention, $60\!\times\!76$ Soft-Argmax, and blank-subtracted 4D VAE $\Delta z$) plus gateable rank-32 LoRA ($\alpha\!\in\!\{0,1\}$) alongside frozen 14B Video and 2B Action Experts (\emph{top}), driving 10-step ODE velocity blending (\emph{bottom-left}) and same-state counterfactual flow with post-brake locks (\emph{bottom-right}).}
+  \includegraphics[width=0.92\textwidth]{figures/fig3_model_architecture.pdf}
+  \caption{\textbf{DrawCan Neural Architecture and Counterfactual Flow-Matching.} Pure-black sketches $C_t$ feed three zero-initialized side stems ($30\!\times\!52$ Cross-Attention, $60\!\times\!76$ Soft-Argmax, and blank-subtracted 4D VAE $\Delta z$) plus gateable rank-32 LoRA ($\alpha\!\in\!\{0,1\}$) alongside frozen 14B Video and 2B Action Experts (\emph{top}), driving 10-step ODE velocity blending (\emph{bottom-left}) and same-state counterfactual flow (\emph{bottom-right}).}
   \label{fig:model_arch}
 \end{figure*}
 
@@ -24,7 +24,7 @@ Under a $\approx\!30^\circ$ pitched camera $(K, R_{cw}, o_{\text{cam}})$, projec
 reprojecting $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$ and plumb foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$ ($\le 1.40$\,px FK error; $0.0$\,px grasp drift at $h_{\text{tcp}}\!=\!h_{\text{surf}}$), encoding 1-DoF jaw yaw $\theta_{\text{jaw}}$ while delegating 2-DoF wrist roll/pitch compliance to VPP-2.
 
 \noindent\textbf{Lightweight 4D Side-Channel Adapter.}
-Freezing all 14B VPP-2 weights, we attach $178.8\text{M}$ parameters ($0.92\%$; Fig.~\ref{fig:model_arch}): (i) blank-subtracted 4D VAE residual $(z_C - z_{\text{blank}})$ into VideoDiT; (ii) $30\!\times\!52$ Spatial Cross-Attention ($1.6$\,cm cell, activity-masked SinCos) and overhead-sliced $60\!\times\!76$ Spatial Soft-Argmax~\cite{finn2016spatial} ($\tau_{\text{sa}}\!=\!0.1$, zero global pooling) injecting 32 step-aligned coordinate/brake tokens into ActionDiT; and (iii) gateable rank-$32$ LoRA with a 0-VRAM cached UMT5 bank ($\alpha\!=\!0$ recovers bit-exact VPP-2).
+Freezing all 14B VPP-2 weights, we attach $178.8\text{M}$ parameters ($0.92\%$; Fig.~\ref{fig:model_arch}): (i) blank-subtracted 4D VAE residual $(z_C - z_{\text{blank}})$ into VideoDiT; (ii) $30\!\times\!52$ Spatial Cross-Attention ($1.6$\,cm cell, activity-masked SinCos) and overhead-sliced $60\!\times\!76$ Spatial Soft-Argmax ($\tau_{\text{sa}}\!=\!0.1$, zero global pooling) injecting 32 step-aligned coordinate/brake tokens into ActionDiT; and (iii) gateable rank-$32$ LoRA with a 0-VRAM cached UMT5 bank ($\alpha\!=\!0$ recovers bit-exact VPP-2).
 
 \subsection{Same-State Counterfactual Flow Matching}
 \label{sec:method_cf}
@@ -40,7 +40,7 @@ aligning signed 3D displacements via $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ and
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.94\linewidth]{figures/fig4_agent_harness.pdf}
+  \includegraphics[width=0.90\linewidth]{figures/fig4_agent_harness.pdf}
   \caption{\textbf{Agentic Harness and Offline Experience Distillation.} Diagnostic rollout forensics are abstracted into a task-ID-free physical playbook frozen across all nine VLM backbones (\emph{top/middle}), governing the three-stage closed-loop runtime harness (\emph{bottom}).}
   \label{fig:harness}
 \end{figure}
