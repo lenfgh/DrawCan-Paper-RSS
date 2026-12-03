@@ -1,28 +1,27 @@
 \begin{table*}[t]
   \centering
   \scriptsize
-  \caption{Offline Counterfactual Controllability and In-Distribution Dexterity Ablations on 14B VPP-2. Probes evaluate same-state target redirection (\emph{Goal-Swap}), zero-motion obedience (\emph{Hold-Still}), mid-chunk braking at $\Delta t_{\text{stop}}$ (\emph{Brake-Stop}), and multi-stage completion (\emph{In-Dist.\ SR}) across raw-RGB overlays (Part~A) and pure-black side channels (Part~B).}
+  \caption{Offline Prompt-Following Ablations on 14B VPP-2 Across Spatial Redirection (\emph{Goal-Swap}), Relative Travel Toward the Commanded Goal (\emph{Target Shift}), Hand Selection (\emph{Arm-Swap}), and Mid-Chunk Stopping (\emph{Brake-Stop}).}
   \label{tab:offline_diagnosis}
-  \setlength{\tabcolsep}{5.2pt}
-  \renewcommand{\arraystretch}{1.04}
-  \begin{tabular}{@{}lcccccc@{}}
+  \setlength{\tabcolsep}{5.0pt}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{@{}lcccccccc@{}}
     \toprule
-    \textbf{Method / Ablation Setting} & \textbf{WAM Backbone} & \textbf{Zero RGB Mod.} & \textbf{Goal-Swap} & \textbf{Hold-Still} & \textbf{Brake-Stop} & \textbf{In-Dist.\ SR} \\
+    \textbf{Variant} & \textbf{Prompt Channel} & \textbf{Frames} & \textbf{Supervision} & \textbf{Spatial Head} & \textbf{Goal-Swap} $\uparrow$ & \textbf{Target Shift} $\uparrow$ & \textbf{Arm-Swap} $\uparrow$ & \textbf{Brake-Stop} $\uparrow$ \\
     \midrule
-    \multicolumn{7}{@{}l}{\emph{Part A: Drawing 2D Visual Marks Directly on Raw RGB Observations ($8$ tasks, $178$ held-out windows)}} \\
-    Native VPP-2 (Clean RGB, Text Only) & Frozen 14B & Yes & $0.0\%$ & $0.0\%$ & N/A (text) & $93.8\%$ \\
-    RGB-Overlay (Zero-Shot, Untrained) & Frozen 14B & No & $4.5\%$ & $0.0\%$ & N/A (2D)$^\dagger$ & $50.0\%$ \\
-    RGB-Overlay (Demonstration Fine-Tuning) & LoRA 14B & No & $4.5\%$ & $6.7\%$ & N/A (2D)$^\dagger$ & $81.3\%$ \\
-    RGB-Overlay (Synthetic-Spline Counterfactual) & LoRA 14B & No & $56.2\%$ & $62.9\%$ & N/A (2D)$^\dagger$ & $18.8\%$ \\
+    \multicolumn{9}{@{}l}{\emph{Part A: Raw-RGB Overlay Probes ($8$ tasks, $178$ held-out windows)}} \\
+    Native VPP-2 & None (Text) & --- & Pretrained & --- & $0.0\%$ & $0.0\%$ & $40.3\%$ & --- \\
+    Zero-Shot Overlay & Raw RGB & $1$ & None & --- & $4.5\%$ & $0.5\%$ & $38.7\%$ & --- \\
+    Demo-FT Overlay & Raw RGB & $1$ & Marked Demos & --- & $4.5\%$ & $1.4\%$ & $40.3\%$ & --- \\
+    Counterf.\ Overlay & Raw RGB & $1$ & Synth.\ Counterf. & --- & $56.2\%$ & $24.1\%$ & $41.9\%$ & --- \\
     \midrule
-    \multicolumn{7}{@{}l}{\emph{Part B: Disentangled Pure-Black Side-Channel Ablations Under Real-Trajectory Counterfactuals ($35$ tasks, $544$ windows)}} \\
-    Standalone Small Policy (Trained from Scratch) & Scratch 1.3B & Yes & $94.0\%$ & $100.0\%$ & $68.8\%$ & $0.0\%$ ($0/50$) \\
-    Frozen VPP-2 + Static 2D Side-Channel (1-Frame) & Frozen 14B & Yes & $20.7\%$ & $99.6\%$ & $0.0\%$ & $70.0\%$ ($35/50$) \\
-    Frozen VPP-2 + Pooled 4D Side-Channel (17-Frame, AvgPool) & Frozen 14B & Yes & $46.5\%$ & $83.8\%$ & $40.1\%$ & $70.0\%$ ($35/50$) \\
-    \textbf{DrawCan (Frozen VPP-2 + 4D Side-Channel + Soft-Argmax)} & \textbf{Frozen 14B} & \textbf{Yes} & \textbf{91.1\%} & \textbf{98.2\%} & \textbf{83.4\%} & \textbf{70.0\% ($35/50$)} \\
+    \multicolumn{9}{@{}l}{\emph{Part B: Disentangled Side-Channel Probes ($35$ tasks, $544$ held-out windows)}} \\
+    Static Side-Channel & Side Canvas & $1$ & Real Counterf. & AvgPool & $20.7\%$ & $7.1\%$ & $69.8\%$ & $0.0\%$ \\
+    Pooled Side-Channel & Side Canvas & $17$ & Real Counterf. & AvgPool & $46.5\%$ & $19.4\%$ & $93.3\%$ & $40.1\%$ \\
+    \textbf{DrawCan (Ours)} & \textbf{Side Canvas} & \textbf{17} & \textbf{Real Counterf.} & \textbf{Soft-Argmax} & \textbf{91.1\%} & \textbf{74.0\%} & \textbf{100.0\%} & \textbf{83.4\%} \\
     \bottomrule
   \end{tabular}
 
   \vspace{1.0pt}
-  \parbox{\textwidth}{\scriptsize \textbf{Settings:} Part~A overlays 2D marks onto raw RGB with zero training (\emph{Zero-Shot}), marked-demo LoRA (\emph{Demonstration Fine-Tuning}), or analytic 3D cubic-spline supervision (\emph{Synthetic-Spline}); $^\dagger$1-frame 2D overlays lack $\Delta t_{\text{stop}}$. Part~B renders marks onto a zero-contamination pure-black canvas trained on real truncated/retargeted counterfactuals: a 1.3B policy from scratch vs.\ frozen 14B VPP-2 side channels (1-frame \emph{Static 2D}, 17-frame spatially average-pooled \emph{Pooled 4D}, and coordinate-preserving \textbf{DrawCan}). \emph{In-Dist.\ SR}: multi-stage chain completion (Part~A) and closed-loop completion across $5$ in-distribution tasks ($N\!=\!50$, Part~B).}
+  \parbox{\textwidth}{\scriptsize \textbf{Setup:} \emph{Target Shift} measures directed single-chunk travel as a percentage of the commanded cross-table target shift ($\Delta u_{\text{pred}}/\Delta u_{\text{cmd}}$). Part~A draws 1-frame 2D marks on raw RGB (1-frame marks lack $\Delta t_{\text{stop}}$); Part~B renders sketches onto a pure-black side canvas (zero RGB change) under real counterfactuals.}
 \end{table*}
