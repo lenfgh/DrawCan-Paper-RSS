@@ -22,6 +22,7 @@ figures/fig2_arch_opt1_singlecol.*
 figures/fig2_arch_opt2_doublecol.*
 figures/fig1_main_new.*
 figures/fig2_insight_new.*
+figures/fig*_r[0-9].*
 figures/assets_new/
 figures/*.py
 
