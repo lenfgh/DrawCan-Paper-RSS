@@ -4,8 +4,8 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/fig3_model_architecture.pdf}
-  \caption{\textbf{DrawCan Neural Architecture and Counterfactual Flow-Matching.} Pure-black sketches $C_t$ feed three zero-initialized side stems ($30\!\times\!52$ Cross-Attention, $60\!\times\!76$ Soft-Argmax, and blank-subtracted 4D VAE $\Delta z$) plus gateable rank-32 LoRA ($\alpha\!\in\!\{0,1\}$) alongside frozen 14B Video and 2B Action Experts (\emph{top}), driving 10-step ODE velocity blending (\emph{bottom-left}) and same-state counterfactual flow (\emph{bottom-right}).}
+  \includegraphics[width=0.90\textwidth]{figures/fig3_model_architecture.pdf}
+  \caption{\textbf{DrawCan Neural Architecture and Counterfactual Flow-Matching.} Pure-black sketches $C_t$ feed three zero-initialized side stems ($30\!\times\!52$ Cross-Attention, $60\!\times\!76$ Soft-Argmax, and blank-subtracted VAE $\Delta z$) plus gateable rank-32 LoRA ($\alpha\!\in\!\{0,1\}$) alongside frozen 14B Video and 2B Action Experts (\emph{top}), driving 10-step ODE velocity blending (\emph{bottom-left}) and same-state counterfactual flow (\emph{bottom-right}).}
   \label{fig:model_arch}
 \end{figure*}
 
@@ -40,8 +40,8 @@ aligning signed 3D displacements via $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ and
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.90\linewidth]{figures/fig4_agent_harness.pdf}
-  \caption{\textbf{Agentic Harness and Offline Experience Distillation.} Diagnostic rollout forensics are abstracted into a task-ID-free physical playbook frozen across all nine VLM backbones (\emph{top/middle}), governing the three-stage closed-loop runtime harness (\emph{bottom}).}
+  \includegraphics[width=0.88\linewidth]{figures/fig4_agent_harness.pdf}
+  \caption{\textbf{Agentic Harness and Experience Distillation.} Failure forensics are abstracted into a task-ID-free playbook frozen across all nine VLMs (\emph{top/middle}), governing the closed-loop runtime harness (\emph{bottom}).}
   \label{fig:harness}
 \end{figure}
 
@@ -52,4 +52,4 @@ At inference, RGB is encoded once; two single-step VideoDiT KV prefills ($\alpha
   v_t(x_t, \tau_i) = \bigl(1 - w_t(\tau_i)\bigr)\,v_{\text{lang}}(x_t, \tau_i) + w_t(\tau_i)\,v_{\text{vp}}(x_t, \tau_i),
   \label{eq:flow_blend}
 \end{equation}
-using flat $w_t\equiv w$ or cosine annealing $w_t(\tau_i) = w_{\text{low}} + (w_{\text{high}} - w_{\text{low}})\frac{1 + \cos(\pi i / 9)}{2}$ from routing ($\tau\!\to\!1$) to contact ($\tau\!\to\!0$). Inside our three-stage harness (Fig.~\ref{fig:harness}), $\pi_{\text{agent}}$ runs Turn-0 \texttt{plan.json} + kinematic linting ($0$ sim steps), 4-phase 3D sketching (\emph{select, pinch, carry, settle}), and video/wrist reflex auditing of \texttt{memory\_ledger}, governed by four offline-distilled task-free laws (prior-alignment release $w_t\!\to\!0$, contact annealing, surface-ray unprojection, and un-skew COM offset).
+using flat $w_t\equiv w$ or cosine annealing $w_t(\tau_i) = w_{\text{low}} + (w_{\text{high}} - w_{\text{low}})\frac{1 + \cos(\pi i / 9)}{2}$ from routing ($\tau\!\to\!1$) to contact ($\tau\!\to\!0$). Inside our harness (Fig.~\ref{fig:harness}), $\pi_{\text{agent}}$ runs Turn-0 \texttt{plan.json} linting ($0$ steps), 4-phase 3D sketching (\emph{select, pinch, carry, settle}), and video reflex auditing of \texttt{memory\_ledger}, governed by four task-free physical laws (prior release $w_t\!\to\!0$, contact annealing, surface-ray unprojection, and un-skew COM offset).

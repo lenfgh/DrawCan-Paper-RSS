@@ -1,9 +1,9 @@
-% Target budget: ~0.24 page (Page 5 bottom — grounded in controlled v7.1r3 8-episode probe)
+% Target budget: ~0.20 page (Page 5 bottom — grounded in controlled v7.1r3 8-episode probe)
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
 
 \noindent\textbf{Limitations.}
-A controlled $8$-episode boundary probe on the four zero-score Open-8 tasks isolates four physical limits alongside dense-clutter occlusion ($19.2\%$ source swap): (i) sketching 1-DoF planar yaw $\theta_{\text{jaw}}$ conflicts with 3D wrist roll during rim pouring unless $w_t\!\to\!0$; (ii) flat high $w_t$ stalls above $<\!10$\,mm tabletop bars (\texttt{align\_blocks}); (iii) $24$-step open-loop chunks lag moving belts ($+63$\,px/chunk in \texttt{conveyor}) alongside VLM turn latency; and (iv) $\sim\!5$\,mm recessed toolbox cutouts exceed single-overhead 2D landing tolerance.
+An $8$-episode boundary probe on the four zero-score Open-8 tasks isolates four physical limits alongside dense-clutter occlusion ($19.2\%$ source swap): (i) 1-DoF planar yaw $\theta_{\text{jaw}}$ conflicts with 3D wrist roll during rim pouring unless $w_t\!\to\!0$; (ii) flat high $w_t$ stalls above $<\!10$\,mm bars (\texttt{align\_blocks}); (iii) $24$-step chunks lag moving belts ($+63$\,px/chunk in \texttt{conveyor}) alongside VLM latency; and (iv) $\sim\!5$\,mm recessed toolbox cutouts exceed single-overhead landing tolerance.
 
 \noindent\textbf{Conclusion.}
-We presented \textbf{DrawCan}, uniting a multimodal agent's open-world planning and closed-loop verification with frozen 14B VPP-2's contact dexterity via surface-consistent 4D sketching, same-state counterfactual flow ($91.1\%$ goal-swap, $<\!1\%$ trainable parameters), and intra-chunk ODE velocity hand-off across nine VLM backbones.
+We introduced \textbf{DrawCan}, coupling a closed-loop agent's open-world planning with a pretrained WAM's fine-grained manipulation via decoupled trajectory sketching, counterfactual training ($91.1\%$ goal-swap, $<\!1\%$ trainable parameters), and dynamic velocity hand-off across nine multimodal backbones.
