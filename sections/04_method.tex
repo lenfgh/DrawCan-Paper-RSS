@@ -9,8 +9,6 @@
   \label{fig:model_arch}
 \end{figure*}
 
-\input{tables/tab2_open40_main}
-
 \subsection{Disentangled Trajectory Canvas and Surface Grounding}
 \label{sec:method_arch}
 Given agent command $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, DrawCan leaves multi-view RGB untouched ($\|\Delta I\|_{\infty}\!=\!0$) and renders $\mathcal{G}_t$ onto a separate pure-black 17-frame trajectory canvas $C_t$ aligned with VPP-2's video-action horizon (Fig.~\ref{fig:model_arch}): historical frames $C_{t,0:8}$ project live 16-DoF gripper calipers and vertical plumb stems for visual-proprioceptive grounding, while future frames $C_{t,9:16}$ render minimum-jerk 3D paths toward $\mathcal{G}_t$ with stop markers from frame $8 + \lceil \Delta t_{\text{stop}}/4 \rceil$.

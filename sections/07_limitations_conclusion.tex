@@ -1,9 +1,9 @@
-% Target budget: ~0.20 page (Page 5 bottom — grounded in controlled v7.1r3 8-episode probe)
+% Open-Only Branch Section VII: Controlled Physical Boundaries & Conclusion
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
 
 \noindent\textbf{Limitations.}
-An $8$-episode boundary probe on the four zero-score Open-8 tasks isolates four physical limits alongside dense-clutter occlusion ($19.2\%$ source swap): (i) 1-DoF planar yaw $\theta_{\text{jaw}}$ conflicts with 3D wrist roll during rim pouring unless $w_t\!\to\!0$; (ii) flat high $w_t$ stalls above $<\!10$\,mm bars (\texttt{align\_blocks}); (iii) $24$-step chunks lag moving belts ($+63$\,px/chunk in \texttt{conveyor}) alongside VLM latency; and (iv) $\sim\!5$\,mm recessed toolbox cutouts exceed single-overhead landing tolerance.
+A controlled $8$-episode probe across the four zero-score open-world tasks (Table~\ref{tab:open40_main}) isolates four clear physical boundaries: (i) \emph{1-DoF Planar Orientation}: because $C_t$ encodes only planar jaw yaw $\theta_{\text{jaw}}$, keeping $w_t > 0$ at a cup rim conflicts with 3D wrist roll in \texttt{pour\_by\_language} (whereas releasing $w_t\!\to\!0$ restores $90^\circ$--$120^\circ$ pouring roll); (ii) \emph{Thin Tabletop Contact Floor}: flat high $w_t$ under-tracks $<\!10$\,mm straightedges in \texttt{align\_blocks} unless tapered; (iii) \emph{Chunk Latency vs.\ Moving Targets}: $24$-step open-loop chunks lag fast conveyor belts ($+63$\,px travel/chunk in \texttt{pick\_from\_conveyor\_by\_image}) alongside VLM replanning latency; and (iv) \emph{Sub-Centimeter Cutouts}: $\sim\!5$\,mm recessed pockets in \texttt{store\_tools\_in\_toolbox} exceed single-overhead landing tolerance ($\pm 1$--$2$\,cm).
 
 \noindent\textbf{Conclusion.}
-We introduced \textbf{DrawCan}, coupling a closed-loop agent's open-world planning with a pretrained WAM's fine-grained manipulation via decoupled trajectory sketching, counterfactual training ($91.1\%$ goal-swap, $<\!1\%$ trainable parameters), and dynamic velocity hand-off across nine multimodal backbones.
+We introduced \textbf{DrawCan}, shifting agent-policy communication from low-bandwidth text (\emph{SayCan}) to decoupled multi-frame trajectory sketching over frozen World-Action Models. Combining a zero-contamination trajectory side-canvas, same-state counterfactual flow training ($91.1\%$ goal-swap, $<\!1\%$ trainable parameters), and dynamic velocity hand-off unlocks statistically significant, zero-regression open-world manipulation while preserving pretrained contact compliance.
