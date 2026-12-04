@@ -4,14 +4,14 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.72\textwidth]{figures/fig3_model_r9.pdf}
+  \includegraphics[width=0.72\textwidth]{figures/fig3_model_r10.pdf}
   \caption{\textbf{DrawCan Architecture, Gated Denoising, and Counterfactual Training.} \textbf{Top:} Pure-black 4D canvases $C_t$ feed spatial grid ($+$), keypoint ($\bullet$), and residual $\Delta z_C$ tokens gated by $\alpha\!\in\!\{0,1\}$ into frozen Video/Action Experts. \textbf{Bottom-left:} $\alpha$-gated joint denoising ($\alpha\!=\!0$ recovers native WAM). \textbf{Bottom-right:} (a) Same-state pairing on $x_t^{\text{shared}}$ prevents RGB shortcuts ($v_{\text{vp}}^A \neq v_{\text{vp}}^B$); (b) $\mathcal{L}_{\text{brake}}$ locks post-stop rest.}
   \label{fig:model_arch}
 \end{figure*}
 
 \subsection{Disentangled Trajectory Canvas and Surface Grounding}
 \label{sec:method_arch}
-Rather than generating video pixels, $\pi_{\text{agent}}$ emits compact structured parameters $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, where $\mathcal{G}_t$ specifies the active arm, overhead 2D surface click $p_{\text{img}}=[u,v]$, heights $(h_{\text{surf}}, h_{\text{tcp}})$, planar jaw yaw $\theta_{\text{jaw}}$, and optional stop step $\Delta t_{\text{stop}}$ alongside skill $\mathcal{I}_{\text{skill}}$ and schedule $w_t(\tau)\in[0,1]$ (Fig.~\ref{fig:prompt_build}). Leaving multi-view RGB untouched ($\|\Delta I\|_{\infty}\!=\!0$), a deterministic renderer maps $\mathcal{G}_t$ onto a pure-black 17-frame spatiotemporal (\textbf{4D}: 3D geometry across time) canvas $C_t$ aligned with VPP-2's horizon: history frames $C_{t,0:8}$ project live 16-DoF color-coded left/right jaw calipers and vertical height stems ($\Delta z$), while future frames $C_{t,9:16}$ render minimum-jerk 3D paths from $q_t$ toward $\mathcal{G}_t$ with stop-ring markers from frame $8 + \lceil \Delta t_{\text{stop}}/4 \rceil$.
+Rather than generating video pixels, $\pi_{\text{agent}}$ emits compact structured parameters $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, where $\mathcal{G}_t$ specifies the active arm, overhead 2D surface click $p_{\text{img}}=[u,v]$, heights $(h_{\text{surf}}, h_{\text{tcp}})$, planar jaw yaw $\theta_{\text{jaw}}$, and optional stop step $\Delta t_{\text{stop}}$ alongside skill $\mathcal{I}_{\text{skill}}$ and schedule $w_t(\tau)\in[0,1]$ (Fig.~\ref{fig:prompt_build}). Leaving multi-view RGB untouched, a deterministic renderer maps $\mathcal{G}_t$ onto a pure-black 17-frame spatiotemporal (\textbf{4D}: 3D geometry across time) canvas $C_t$ aligned with VPP-2's horizon: history frames $C_{t,0:8}$ project live 16-DoF color-coded left/right jaw calipers and vertical height stems ($\Delta z$), while future frames $C_{t,9:16}$ render minimum-jerk 3D paths from $q_t$ toward $\mathcal{G}_t$ with stop-ring markers from frame $8 + \lceil \Delta t_{\text{stop}}/4 \rceil$.
 
 \begin{figure}[t]
   \centering
@@ -29,7 +29,7 @@ Under an angled overhead camera $(K, R_{cw}, o_{\text{cam}})$, projecting 2D cli
 from which we reproject clearance $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$, tabletop foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$, and planar jaw yaw $\theta_{\text{jaw}}$ onto $C_t$, leaving wrist roll/pitch compliance to VPP-2.
 
 \noindent\textbf{Coordinate-Preserving Side-Channel Adapter.}
-Freezing all VPP-2 weights, we attach $178.8\text{M}$ ($0.92\%$) zero-initialized parameters~\cite{li2025controlvla} (Fig.~\ref{fig:model_arch}): (i) a blank-subtracted latent residual $\Delta z_C = z_C - z_{\text{blank}}$ into the Video Expert; (ii) \textbf{4D tokens} combining a 3D Conv spatial grid with 2D Spatial Soft-Argmax keypoints (zero global pooling, extracting continuous 32-step coordinates, velocities, and stop flags) for the Action Expert; and (iii) modality-wise causal and gated attention with LoRA gate $\alpha\!\in\!\{0,1\}$, where $\alpha\!=\!0$ recovers bit-exact native VPP-2.
+Freezing the entire VPP-2 pipeline, we attach $178.8\text{M}$ zero-initialized adapter parameters~\cite{li2025controlvla} ($0.92\%$ of the full $19.4\text{B}$ model including frozen encoders; Fig.~\ref{fig:model_arch}): (i) a blank-subtracted latent residual $\Delta z_C = z_C - z_{\text{blank}}$ into the Video Expert; (ii) \textbf{4D tokens} combining a 3D Conv spatial grid with 2D Spatial Soft-Argmax keypoints (zero global pooling, extracting continuous 32-step coordinates, velocities, and stop flags) for the Action Expert; and (iii) modality-wise causal and gated attention with LoRA gate $\alpha\!\in\!\{0,1\}$, where $\alpha\!=\!0$ recovers bit-exact native VPP-2.
 
 \subsection{Same-State Counterfactual Flow Matching}
 \label{sec:method_cf}
@@ -54,7 +54,7 @@ where $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ aligns 3D directions and \textbf{b
 
 \subsection{Dynamic Velocity Hand-Off and Agentic Harness}
 \label{sec:method_blending}
-At inference, RGB views are encoded once per chunk (Fig.~\ref{fig:model_arch}, \emph{top-right}). Unambiguous skills run one prior-aligned pass ($\alpha\!=\!0, w_t\!=\!0$), whereas open-world steps run two single-pass video KV prefills---native $v_{\text{wam}}$ ($\alpha\!=\!0$ on $\mathcal{I}_{\text{skill}}$) and steered $v_{\text{vp}}$ ($\alpha\!=\!1$ on $C_t$)---into 10-step Euler integration ($\approx 1.8$\,s/chunk on one RTX~5090):
+At inference, RGB views are encoded once per chunk (Fig.~\ref{fig:model_arch}, \emph{top-right}). Unambiguous skills run one prior-aligned pass ($\alpha\!=\!0, w_t\!=\!0$), whereas open-world steps run two single-pass video KV prefills---native $v_{\text{wam}}$ ($\alpha\!=\!0$ on $\mathcal{I}_{\text{skill}}$) and steered $v_{\text{vp}}$ ($\alpha\!=\!1$ on $C_t$)---into 10-step Euler integration:
 \begin{equation}
   v_t(x_t, \tau_i) = w_t(\tau_i)\,v_{\text{vp}}(x_t, \tau_i) + \bigl(1 - w_t(\tau_i)\bigr)\,v_{\text{wam}}(x_t, \tau_i),
   \label{eq:flow_blend}

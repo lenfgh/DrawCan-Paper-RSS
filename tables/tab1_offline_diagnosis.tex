@@ -1,7 +1,7 @@
 \begin{table*}[t]
   \centering
   \scriptsize
-  \caption{Offline Prompt-Following Controllability on Released RoboDojo VPP-2 Across Text Steering, Naive Raw-RGB Visual Prompting, and DrawCan. Best metric in each column is shown in \textbf{bold}.}
+  \caption{Offline Prompt-Following Controllability on Released RoboDojo VPP-2.}
   \label{tab:offline_diagnosis}
   \renewcommand{\arraystretch}{1.05}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcccc@{}}
@@ -24,5 +24,5 @@
   \end{tabular*}
 
   \vspace{1.0pt}
-  \parbox{\textwidth}{\scriptsize \textbf{Metrics:} \emph{Goal-Swap}: spatial redirection rate across the table; \emph{Target Shift}: single-chunk travel as a percentage of the commanded shift ($\Delta u_{\text{pred}}/\Delta u_{\text{cmd}}$); \emph{Arm-Swap}: bimanual obedience when switching commanded left vs.\ right arm; \emph{Brake-Stop}: mid-chunk stopping obedience at $\Delta t_{\text{stop}}$ ($0.0\%$ when single-frame/static prompts cannot distinguish $\Delta t_{\text{stop}}$).}
+  \parbox{\textwidth}{\scriptsize \textbf{Metrics:} \emph{Goal-Swap}: spatial target-redirection rate; \emph{Target Shift}: single-chunk progress toward the redirected target; \emph{Arm-Swap}: left/right arm-selection obedience; \emph{Brake-Stop}: mid-chunk stopping obedience at $\Delta t_{\text{stop}}$.}
 \end{table*}

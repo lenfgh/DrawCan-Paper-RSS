@@ -35,10 +35,14 @@ figures/fig*_r[0-9]*.tex
 !figures/fig2_insight_r4.tex
 !figures/fig3_model_r9.pdf
 !figures/fig3_model_r9.tex
+!figures/fig3_model_r10.pdf
+!figures/fig3_model_r10.tex
 !figures/fig4_harness_r5.pdf
 !figures/fig4_harness_r5.tex
 !figures/fig5_open_share_r1.pdf
 !figures/fig5_open_share_r1.tex
+!figures/fig5_open_share_r2.pdf
+!figures/fig5_open_share_r2.tex
 !figures/fig_prompt_build_r3.pdf
 !figures/fig_prompt_build_r3.tex
 figures/assets_new/
