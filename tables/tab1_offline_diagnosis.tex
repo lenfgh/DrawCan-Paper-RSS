@@ -4,25 +4,25 @@
   \caption{Offline Prompt-Following Controllability on 14B VPP-2 Across Text Prompts, Raw-RGB Visual Marks, and DrawCan. Best metric in each column is shown in \textbf{bold}.}
   \label{tab:offline_diagnosis}
   \renewcommand{\arraystretch}{1.05}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllccc@{}}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcccc@{}}
     \toprule
-    \textbf{Prompting Method} & \textbf{Prompt Modality} & \textbf{Training Supervision} & \textbf{Goal-Swap} $\uparrow$ & \textbf{Target Shift} $\uparrow$ & \textbf{Arm-Swap} $\uparrow$ \\
+    \textbf{Prompting Method} & \textbf{Prompt Modality} & \textbf{Training Supervision} & \textbf{Goal-Swap} $\uparrow$ & \textbf{Target Shift} $\uparrow$ & \textbf{Arm-Swap} $\uparrow$ & \textbf{Brake-Stop} $\uparrow$ \\
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Part A: Text-Prompt Steering}} \\
-    Native VPP-2 & Task Instruction & Pretrained Only & $0.0\%$ & $0.0\%$ & $40.3\%$ \\
-    Zero-Shot Subgoal Text & Stage Subgoal Text & Pretrained Only & \tbd & \tbd & \tbd \\
-    Fine-Tuned Subgoal Text & Stage Subgoal Text & Subgoal Demonstrations & \tbd & \tbd & $35.5\%$ \\
+    \multicolumn{7}{@{}l}{\emph{Part A: Text-Prompt Steering}} \\
+    Native VPP-2 & Task Instruction & Pretrained Only & $0.0\%$ & $0.0\%$ & $40.3\%$ & $0.0\%$ \\
+    Zero-Shot Subgoal Text & Stage Subgoal Text & Pretrained Only & \tbd & \tbd & \tbd & \tbd \\
+    Fine-Tuned Subgoal Text & Stage Subgoal Text & Subgoal Demonstrations & \tbd & \tbd & $35.5\%$ & \tbd \\
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Part B: Drawing 2D Visual Marks on Raw RGB Images}} \\
-    Zero-Shot RGB Marks & 2D Marks on Raw RGB & Pretrained Only & $4.5\%$ & $0.5\%$ & $38.7\%$ \\
-    Fine-Tuned RGB Marks & 2D Marks on Raw RGB & Marked Demonstrations & $4.5\%$ & $1.4\%$ & $40.3\%$ \\
-    Counterfactual RGB Marks & 2D Marks on Raw RGB & Synthetic Counterfactuals & $56.2\%$ & $24.1\%$ & $41.9\%$ \\
+    \multicolumn{7}{@{}l}{\emph{Part B: Drawing 2D Visual Marks on Raw RGB Images}} \\
+    Zero-Shot RGB Marks & 2D Marks on Raw RGB & Pretrained Only & $4.5\%$ & $0.5\%$ & $38.7\%$ & $0.0\%$ \\
+    Fine-Tuned RGB Marks & 2D Marks on Raw RGB & Marked Demonstrations & $4.5\%$ & $1.4\%$ & $40.3\%$ & $0.0\%$ \\
+    Counterfactual RGB Marks & 2D Marks on Raw RGB & Synthetic Counterfactuals & $56.2\%$ & $24.1\%$ & $41.9\%$ & $0.0\%$ \\
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Part C: Decoupled Multi-Frame Trajectory Prompting}} \\
-    DrawCan (Ours) & Trajectory Side-Canvas & Counterfactual Trajectories & \textbf{91.1\%} & \textbf{74.0\%} & \textbf{100.0\%} \\
+    \multicolumn{7}{@{}l}{\emph{Part C: Decoupled Multi-Frame Trajectory Prompting}} \\
+    DrawCan (Ours) & Trajectory Side-Canvas & Counterfactual Trajectories & \textbf{91.1\%} & \textbf{74.0\%} & \textbf{100.0\%} & \textbf{83.4\%} \\
     \bottomrule
   \end{tabular*}
 
   \vspace{1.0pt}
-  \parbox{\textwidth}{\scriptsize \textbf{Metrics:} \emph{Goal-Swap} measures spatial redirection rate when moving the target prompt across the table; \emph{Target Shift} measures single-chunk directed travel as a percentage of the commanded target shift ($\Delta u_{\text{pred}}/\Delta u_{\text{cmd}}$); \emph{Arm-Swap} measures bimanual obedience when switching commanded left vs.\ right arm on central objects.}
+  \parbox{\textwidth}{\scriptsize \textbf{Metrics:} \emph{Goal-Swap}: spatial redirection rate across the table; \emph{Target Shift}: single-chunk travel as a percentage of the commanded shift ($\Delta u_{\text{pred}}/\Delta u_{\text{cmd}}$); \emph{Arm-Swap}: bimanual obedience when switching commanded left vs.\ right arm; \emph{Brake-Stop}: mid-chunk stopping obedience at $\Delta t_{\text{stop}}$ ($0.0\%$ when single-frame/static prompts cannot distinguish $\Delta t_{\text{stop}}$).}
 \end{table*}
