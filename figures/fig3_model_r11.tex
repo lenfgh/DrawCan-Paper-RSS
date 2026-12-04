@@ -1,0 +1,671 @@
+\RequirePackage{fix-cm}
+\documentclass[border=2pt]{standalone}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,shadows,shapes.geometric}
+
+% =========================================================================
+% Unified Refined AW-0 Academic Palette (Identical to fig1_main_r10 & fig4_harness_r5)
+% =========================================================================
+\definecolor{cInk}{HTML}{14171A}      % Pure crisp dark ink
+\definecolor{cSub}{HTML}{4A525D}      % Clean dark subtitle slate
+
+% 1. Botanical Sage Green (4D Modality & v_vp)
+\definecolor{cSageBg}{HTML}{E2F0DC}
+\definecolor{cSageBd}{HTML}{82B373}
+\definecolor{cSageTx}{HTML}{356130}
+
+% 2. Periwinkle Slate Blue (Video Modality)
+\definecolor{cSkyBg}{HTML}{E3EDF9}
+\definecolor{cSkyBd}{HTML}{789ECB}
+\definecolor{cSkyTx}{HTML}{335E90}
+
+% 3. Wisteria Violet (Action Modality & v_wam)
+\definecolor{cLavBg}{HTML}{ECE2F8}
+\definecolor{cLavBd}{HTML}{A286C7}
+\definecolor{cLavTx}{HTML}{5E4187}
+
+% 4. Warm Golden Ochre (RGB Latent Token & Brake Accent)
+\definecolor{cGoldBg}{HTML}{FBF0D4}
+\definecolor{cGoldBd}{HTML}{D4A74A}
+\definecolor{cGoldTx}{HTML}{8F6414}
+
+% Clean Neutral Bar & Language Token
+\definecolor{cBarBg}{HTML}{ECEEF1}
+\definecolor{cBarBd}{HTML}{9AA3AE}
+
+% High-Legibility Accents
+\definecolor{cAgyBlue}{HTML}{2B5B94}
+\definecolor{cCurveGreen}{HTML}{2E7D32}
+\definecolor{cCurveBlue}{HTML}{2B6299}
+\definecolor{cCurveGold}{HTML}{C97A16}
+\definecolor{cCurveRed}{HTML}{C2492B}
+\definecolor{cCurveViolet}{HTML}{6A3E9C}
+\definecolor{cIce}{HTML}{326996}
+\definecolor{cFire}{HTML}{C2492B}
+\definecolor{cCanvasBg}{HTML}{0D1117}
+
+% Official Multicolor Google Antigravity Logo
+\newcommand{\antigravitylogo}[3]{%
+  \node[inner sep=0pt] at (#1,#2) {\includegraphics[height=#3cm]{assets_new/antigravity_logo.png}};%
+}
+
+% Crisp Snowflake Icon (Frozen)
+\newcommand{\snowflake}[3]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \foreach \ang in {0,60,120,180,240,300} {
+      \draw[cIce, line width=0.60pt, line cap=round] (0,0) -- (\ang:1.0);
+      \draw[cIce, line width=0.45pt, line cap=round] (\ang:0.58) -- +({\ang+38}:0.32);
+      \draw[cIce, line width=0.45pt, line cap=round] (\ang:0.58) -- +({\ang-38}:0.32);
+    }
+  \end{scope}%
+}
+
+% Clean Monotone Flame Icon (Trainable)
+\newcommand{\flameicon}[3]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \fill[cFire]
+      (0,-0.92) .. controls (0.74,-0.92) and (0.90,-0.16) .. (0.44,0.44)
+                .. controls (0.30,0.18) and (0.16,0.14) .. (0.20,0.50)
+                .. controls (0.22,0.76) and (0.02,0.96) .. (-0.06,1.02)
+                .. controls (-0.12,0.66) and (-0.42,0.46) .. (-0.56,0.12)
+                .. controls (-0.84,-0.30) and (-0.66,-0.92) .. (0,-0.92) -- cycle;
+    \fill[white!25!cGoldBg]
+      (0,-0.78) .. controls (0.32,-0.78) and (0.36,-0.32) .. (0.10,0.06)
+                .. controls (-0.04,-0.12) and (-0.16,-0.08) .. (-0.20,0.14)
+                .. controls (-0.36,-0.24) and (-0.30,-0.78) .. (0,-0.78) -- cycle;
+  \end{scope}%
+}
+
+% Canonical Multiplicative Gate Node (#1=x, #2=y, #3=radius)
+\newcommand{\multgate}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \filldraw[fill=white, draw=cSageTx, line width=0.85pt] (0,0) circle[radius=#3cm];
+    \draw[cSageTx, line width=0.75pt] ({-0.68*#3},{-0.68*#3}) -- ({0.68*#3},{0.68*#3});
+    \draw[cSageTx, line width=0.75pt] ({-0.68*#3},{0.68*#3}) -- ({0.68*#3},{-0.68*#3});
+  \end{scope}%
+}
+
+% Crisp Padlock Icon (#1=x_center, #2=y_center, #3=col)
+\newcommand{\padlock}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[#3, fill=white, line width=0.7pt, rounded corners=0.8pt] (-0.14,-0.16) rectangle (0.14,0.06);
+    \draw[#3, line width=0.7pt] (-0.08,0.06) arc[start angle=180, end angle=0, radius=0.08cm];
+    \fill[#3] (0,-0.05) circle[radius=0.03cm];
+  \end{scope}%
+}
+
+% Trapezoid Encoder Macro
+\newcommand{\trapezoid}[7]{%
+  \filldraw[draw=#6, fill=#7, line width=0.75pt, rounded corners=1.0pt]
+    ({#1-#3}, #2) -- ({#1+#3}, #2) -- ({#1+#4}, {#2+#5}) -- ({#1-#4}, {#2+#5}) -- cycle;%
+}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >= {Stealth[length=1.60mm, width=1.18mm]},
+    framebox/.style={rounded corners=5pt, line width=0.95pt, draw=cInk!80, fill=white},
+    expert/.style={rounded corners=4pt, line width=0.8pt},
+    tok/.style={rounded corners=1.8pt, line width=0.65pt},
+    subpill/.style={rounded corners=2.6pt, line width=0.68pt}
+]
+
+% Tight AW-0 3-Panel Canvas: 18.80 cm x 13.60 cm
+\fill[white] (0,0) rectangle (18.80, 13.60);
+
+% =========================================================================
+% PANEL 1 (TOP FULL-WIDTH, y = 5.80 .. 13.30): DRAWCAN FRAMEWORK
+% =========================================================================
+\draw[framebox] (0.10, 5.80) rectangle (18.70, 13.30);
+\fill[white] (7.00, 13.08) rectangle (11.80, 13.52);
+\node[font=\fontsize{10.6}{11.2}\selectfont\bfseries, text=cInk] at (9.40, 13.30)
+  {DrawCan Framework};
+
+% -------------------------------------------------------------------------
+% 1A. UPPER CONDITIONING & PREDICTION ROW (y = 10.60 .. 13.02)
+% -------------------------------------------------------------------------
+
+% Top-Left: Actual 3-Frame Progressive 4D Canvas Stack (canvas_s0 -> s1 -> s2) + 4D Token Definitions!
+\draw[rounded corners=3.5pt, draw=cSageBd, fill=white, line width=0.75pt] (0.34, 11.20) rectangle (5.20, 13.02);
+\fill[cSageBg!80, rounded corners=3pt] (0.37, 12.66) rectangle (5.17, 12.99);
+\node[font=\fontsize{6.1}{6.5}\selectfont\bfseries, text=cSageTx] at (2.77, 12.82)
+  {4D Canvas $C_t \to$ 4D Tokens};
+
+% Actual Progressive 4D Canvas Sequence (canvas_s0 -> canvas_s1 -> canvas_s2 on top!)
+\node[inner sep=0pt] at (1.46, 12.04)
+  {\includegraphics[width=2.04cm,height=1.10cm]{assets_new/canvas_s0.png}};
+\draw[white!28!cCanvasBg, line width=0.40pt] (0.44, 11.49) rectangle (2.48, 12.59);
+
+\node[inner sep=0pt] at (1.57, 11.94)
+  {\includegraphics[width=2.04cm,height=1.10cm]{assets_new/canvas_s1.png}};
+\draw[white!34!cCanvasBg, line width=0.40pt] (0.55, 11.39) rectangle (2.59, 12.49);
+
+\definecolor{cHullAzure}{HTML}{2088FF}
+\definecolor{cPourCrimson}{HTML}{FF3030}
+\definecolor{cHorizonCyan}{HTML}{00D8FF}
+\node[inner sep=0pt] at (1.64, 11.84)
+  {\includegraphics[width=1.98cm,height=1.10cm]{assets_new/canvas_s2.png}};
+\draw[cSageBd!85, line width=0.50pt] (0.65, 11.29) rectangle (2.63, 12.39);
+% Omni-VP v7.2 Hull + Pour-Roll Dial on Front Canvas Slice
+\begin{scope}[shift={(1.076, 11.774)}, rotate=18]
+  \draw[cHullAzure, line width=0.45pt] (-0.11, -0.06) rectangle (0.11, 0.06);
+\end{scope}
+\begin{scope}[shift={(2.357, 12.198)}]
+  \draw[cHorizonCyan, line width=0.42pt] (0,0) circle[radius=0.105cm];
+  \draw[cPourCrimson, line width=0.78pt] (0, 0.084) arc[start angle=90, end angle=-18, radius=0.084cm];
+  \draw[cPourCrimson, line width=0.50pt] (0,0) -- (-18:0.098);
+  \fill[white] (0,0) circle[radius=0.015cm];
+\end{scope}
+
+% Right Half of Card: Explicit Definition of the Two 4D Prompt Token Types (v7.2: includes \phi_roll!)
+\draw[tok, draw=cSageBd, fill=cSageBg] (2.71, 12.06) rectangle (3.03, 12.40);
+\node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cSageTx] at (2.87, 12.23) {$+$};
+\node[anchor=west, font=\fontsize{5.7}{6.1}\selectfont\bfseries, text=cInk] at (3.07, 12.33)
+  {Spatial Grid};
+\node[anchor=west, font=\fontsize{4.9}{5.3}\selectfont\bfseries, text=cSub] at (3.07, 12.10)
+  {3D path, $\Delta z, \theta_{\text{jaw}}, \phi_{\text{roll}}$};
+
+\draw[tok, draw=cSageBd, fill=cSageBg] (2.71, 11.40) rectangle (3.03, 11.74);
+\node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cSageTx] at (2.87, 11.57) {$\bullet$};
+\node[anchor=west, font=\fontsize{5.7}{6.1}\selectfont\bfseries, text=cInk] at (3.07, 11.67)
+  {Step Keypoints};
+\node[anchor=west, font=\fontsize{5.0}{5.4}\selectfont\bfseries, text=cSub] at (3.07, 11.44)
+  {32-step $(u,v,t_{\text{stop}})$};
+
+% Above 4D Side-Channel: Latent Residual Routing via Multiplicative Gate into Video Expert!
+\foreach \x in {0.98, 1.52} {
+  \draw[tok, draw=cSageBd, fill=cSageBg!90] (\x, 10.64) rectangle (\x+0.40, 11.04);
+  \node[font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cSageTx] at (\x+0.20, 10.84) {$+$};
+}
+\draw[->, cCurveGreen, line width=0.85pt] (2.00, 10.84) -- node[above, font=\fontsize{5.5}{5.9}\selectfont\bfseries, text=cSageTx] {Latent Residual $\Delta z_C$} (4.68, 10.84);
+\multgate{4.87}{10.84}{0.17}
+\node[font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cSageTx] at (4.87, 10.52) {$\alpha$};
+\draw[->, cCurveGreen, line width=0.85pt] (5.04, 10.84) -- (5.84, 10.84) -- (5.84, 10.50);
+
+% Top-Center: Coherent 3-View Predicted Future Video Stacks (Overhead + Left Wrist + Right Wrist)
+\node[inner sep=0pt] at (6.24, 12.28) {\includegraphics[width=1.32cm,height=0.90cm]{assets_new/round_exec_0_route.png}};
+\node[inner sep=0pt] at (6.38, 12.16) {\includegraphics[width=1.32cm,height=0.90cm]{assets_new/round_exec_1_contact.png}};
+\node[inner sep=0pt] at (6.52, 12.04) {\includegraphics[width=1.32cm,height=0.90cm]{assets_new/round_exec_2_done.png}};
+\foreach \dx/\dy in {0/0, 0.14/-0.12, 0.28/-0.24} {
+  \node[inner sep=0pt] at ({7.98+\dx}, {12.28+\dy})
+    {\includegraphics[width=1.30cm,height=0.90cm]{assets_new/wristL_solve_equation.png}};
+  \node[inner sep=0pt] at ({9.66+\dx}, {12.28+\dy})
+    {\includegraphics[width=1.30cm,height=0.90cm]{assets_new/wristR_solve_equation.png}};
+}
+
+% Output Tokens above Video Expert
+\draw[tok, draw=cBarBd, fill=white] (6.60, 10.64) rectangle (7.00, 11.04);
+\foreach \x in {7.52, 8.08, 8.64, 9.20} {
+  \fill[cSkyBg, rounded corners=1.8pt] (\x, 10.64) rectangle (\x+0.40, 11.04);
+  \draw[tok, pattern=north east lines, pattern color=cSkyTx!55, draw=cSkyBd] (\x, 10.64) rectangle (\x+0.40, 11.04);
+}
+
+% Top-Right-Center: Dual-Pass Flow Velocity Fan above Action Expert (Shows v_vp & v_wam!)
+\draw[->, cInk, line width=0.8pt] (11.28, 11.46) -- (11.28, 12.88);
+\draw[->, cInk, line width=0.8pt] (11.28, 11.46) -- (14.48, 11.46);
+\draw[cBarBd, line width=1.10pt] (11.36, 12.14) .. controls (11.88, 12.18) and (12.26, 12.46) .. (12.78, 12.56);
+\draw[cCurveGreen, line width=1.30pt] (12.78, 12.56) .. controls (13.18, 12.64) and (13.48, 12.66) .. (13.78, 12.68);
+\node[anchor=west, font=\fontsize{5.6}{6.0}\selectfont\bfseries, text=cCurveGreen] at (13.80, 12.68) {$v_{\text{vp}}$};
+
+\draw[cBarBd, line width=1.05pt] (11.36, 12.14) .. controls (11.88, 12.14) and (12.28, 12.16) .. (12.78, 12.16);
+\draw[cAgyBlue, densely dashed, line width=1.15pt] (12.78, 12.16) .. controls (13.18, 12.16) and (13.48, 12.18) .. (13.78, 12.18);
+\node[anchor=west, font=\fontsize{5.6}{6.0}\selectfont\bfseries, text=cAgyBlue] at (13.80, 12.18) {$v_t$};
+
+\draw[cBarBd, line width=1.10pt] (11.36, 12.14) .. controls (11.88, 12.06) and (12.26, 11.80) .. (12.78, 11.72);
+\draw[cCurveViolet, line width=1.30pt] (12.78, 11.72) .. controls (13.18, 11.66) and (13.48, 11.66) .. (13.78, 11.66);
+\node[anchor=west, font=\fontsize{5.6}{6.0}\selectfont\bfseries, text=cCurveViolet] at (13.80, 11.66) {$v_{\text{wam}}$};
+
+% Output Velocity Tokens above Action Expert
+\foreach \x in {11.38, 11.84} {
+  \fill[cSageBg, rounded corners=1.8pt] (\x, 10.64) rectangle (\x+0.38, 11.04);
+  \draw[tok, pattern=north east lines, pattern color=cCurveGreen!65, draw=cSageBd] (\x, 10.64) rectangle (\x+0.38, 11.04);
+}
+\node[font=\fontsize{5.3}{5.7}\selectfont\bfseries, text=cSageTx] at (11.80, 11.20) {$\alpha\!=\!1\!:v_{\text{vp}}$};
+
+\foreach \x in {13.06, 13.52} {
+  \fill[cLavBg, rounded corners=1.8pt] (\x, 10.64) rectangle (\x+0.38, 11.04);
+  \draw[tok, pattern=north east lines, pattern color=cLavTx!65, draw=cLavBd] (\x, 10.64) rectangle (\x+0.38, 11.04);
+}
+\node[font=\fontsize{5.3}{5.7}\selectfont\bfseries, text=cLavTx] at (13.48, 11.20) {$\alpha\!=\!0\!:v_{\text{wam}}$};
+
+% -------------------------------------------------------------------------
+% 1B. CLEAN 3-EXPERT BACKBONE + CANONICAL MULTIPLICATIVE GATE (y = 8.48 .. 10.50)
+% Requests #1, #2, #4, #5, #6:
+%  - Removed (14B) & (2B)
+%  - Plain-English concise subtitles (AW-0 style)
+%  - Canonical circular multiplicative gate (x) alpha between 4D Side-Channel & WAM!
+% -------------------------------------------------------------------------
+
+% Expert 1: 4D Side-Channel (x = 0.34 .. 4.24)
+\draw[expert, draw=cSageBd, fill=cSageBg] (0.34, 8.48) rectangle (4.24, 10.50);
+\flameicon{0.66}{10.10}{0.138}
+\node[font=\fontsize{8.4}{9.0}\selectfont\bfseries, text=cInk] at (2.40, 10.10)
+  {4D Side-Channel};
+\node[font=\fontsize{6.5}{7.1}\selectfont\bfseries, text=cSub] at (2.29, 9.60)
+  {4D Trajectory Conditioning};
+\draw[rounded corners=2.8pt, draw=cSageBd, fill=white!65!cSageBg, line width=0.7pt] (0.50, 8.70) rectangle (4.08, 9.32);
+\node[font=\fontsize{6.7}{7.2}\selectfont\bfseries, text=cSageTx] at (2.29, 9.01)
+  {4D Tokens ($+,\bullet$)};
+
+% Expert 2: Video Expert (x = 5.52 .. 10.98 — NO "(14B)"!)
+\draw[expert, draw=cSkyBd, fill=cSkyBg] (5.52, 8.48) rectangle (10.98, 10.50);
+\snowflake{6.00}{10.10}{0.135}
+\node[font=\fontsize{8.6}{9.2}\selectfont\bfseries, text=cInk] at (8.34, 10.10)
+  {Video Expert};
+\node[font=\fontsize{6.6}{7.2}\selectfont\bfseries, text=cSub] at (8.28, 9.60)
+  {Future Video Prediction};
+
+% Expert 3: Action Expert (x = 11.14 .. 14.52 — NO "(2B)"!)
+\draw[expert, draw=cLavBd, fill=cLavBg] (11.14, 8.48) rectangle (14.52, 10.50);
+\snowflake{11.54}{10.10}{0.135}
+\node[font=\fontsize{8.6}{9.2}\selectfont\bfseries, text=cInk] at (12.92, 10.10)
+  {Action Expert};
+\node[font=\fontsize{6.6}{7.2}\selectfont\bfseries, text=cSub] at (12.83, 9.60)
+  {Flow Action Prediction};
+
+% Iterative Denoising Loop Arcs (Tucked Behind Bar)
+\draw[->, cSkyTx!90, line width=0.85pt]  (10.84, 8.54) .. controls (11.10, 9.12) and (11.10, 9.88) .. (10.84, 10.44);
+\draw[->, cLavTx!90, line width=0.80pt]  (14.30, 8.54) .. controls (14.48, 9.04) and (14.48, 9.66) .. (14.30, 10.18);
+
+% Clean AW-0 Style Spanning Bar Across Video & Action Experts (Zero Cluttered Sub-Text!)
+\draw[rounded corners=4pt, draw=cBarBd, fill=cBarBg, line width=0.85pt, drop shadow={opacity=0.14, shadow xshift=0.5mm, shadow yshift=-0.5mm}]
+  (5.42, 8.68) rectangle (14.60, 9.34);
+\flameicon{7.02}{9.01}{0.125}
+\node[font=\fontsize{8.1}{8.7}\selectfont\bfseries, text=cInk] at (10.22, 9.01)
+  {Spatial Cross-Attention \& LoRA};
+
+% Spacious Canonical Multiplicative Gate Node (x) alpha Connecting 4D Side-Channel -> Shared Attention!
+\draw[->, cCurveGreen, line width=0.95pt] (4.24, 9.01) -- (4.68, 9.01);
+\multgate{4.87}{9.01}{0.18}
+\draw[->, cCurveGreen, line width=0.95pt] (5.05, 9.01) -- (5.42, 9.01);
+\node[font=\fontsize{5.6}{6.0}\selectfont\bfseries, text=cSageTx] at (4.87, 8.56)
+  {$\alpha\!\in\!\{0,1\}$};
+
+% -------------------------------------------------------------------------
+% 1C. LOWER INPUT TOKENS, ENCODERS, RGB & BORDERLESS LEGEND (y = 5.94 .. 8.32)
+% -------------------------------------------------------------------------
+
+% --- Under 4D Side-Channel (x = 0.34 .. 4.38): 3D Conv (+) + 2D Soft-Argmax (•) ---
+\foreach \x in {0.72, 1.24} {
+  \draw[tok, draw=cSageBd, fill=cSageBg] (\x, 7.90) rectangle (\x+0.42, 8.30);
+  \node[font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cSageTx] at (\x+0.21, 8.10) {$+$};
+}
+\foreach \x in {2.82, 3.34} {
+  \draw[tok, draw=cSageBd, fill=cSageBg] (\x, 7.90) rectangle (\x+0.42, 8.30);
+  \node[font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cSageTx] at (\x+0.21, 8.10) {$\bullet$};
+}
+
+\trapezoid{1.19}{7.08}{0.82}{0.62}{0.68}{cSageBd}{cSageBg}
+\node[font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cInk, align=center] at (1.19, 7.40) {3D Conv\\[-1pt]{\fontsize{5.2}{5.5}\selectfont Grid $+$}};
+
+\trapezoid{3.29}{7.08}{0.98}{0.76}{0.68}{cSageBd}{cSageBg}
+\node[font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cInk, align=center] at (3.29, 7.40) {2D Soft-Argmax\\[-1pt]{\fontsize{5.2}{5.5}\selectfont Keypoints $\bullet$}};
+
+% Bottom-Left: Multimodal Agent Grounds Actual 4D Canvas C_t from Untouched RGB!
+\draw[subpill, draw=cSageBd, fill=white, line width=0.75pt] (0.38, 5.96) rectangle (4.42, 6.70);
+\antigravitylogo{0.70}{6.33}{0.32}
+\node[anchor=west, font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cInk] at (0.92, 6.33)
+  {Agent Grounds $C_t$};
+\node[inner sep=0pt] at (3.86, 6.33)
+  {\includegraphics[width=0.94cm,height=0.54cm]{assets_new/canvas_s2.png}};
+\draw[cSageBd!80, line width=0.45pt] (3.39, 6.06) rectangle (4.33, 6.60);
+\draw[->, cInk, line width=0.8pt] (4.94, 6.33) -- (4.42, 6.33);
+\draw[->, cSageTx, line width=0.8pt] (1.38, 6.70) -- (1.19, 7.08);
+\draw[->, cSageTx, line width=0.8pt] (3.29, 6.70) -- (3.29, 7.08);
+
+% --- Under Video Expert (x = 5.32 .. 10.98): 3D VAE + Text Enc + Noisy Future ---
+\foreach \x in {6.14, 6.68} {
+  \draw[tok, draw=cGoldBd, fill=cGoldBg] (\x, 7.90) rectangle (\x+0.42, 8.30);
+}
+\draw[tok, draw=cBarBd, fill=cBarBg] (8.45, 7.90) rectangle (8.87, 8.30);
+\foreach \x in {9.68, 10.22} {
+  \draw[tok, draw=cSkyBd, fill=cSkyBg] (\x, 7.90) rectangle (\x+0.42, 8.30);
+}
+
+\trapezoid{6.62}{7.08}{0.80}{0.58}{0.68}{cSkyBd}{cSkyBg!75}
+\node[font=\fontsize{6.5}{6.9}\selectfont\bfseries, text=cInk] at (6.62, 7.40) {3D VAE};
+
+\trapezoid{8.66}{7.08}{0.64}{0.46}{0.68}{cBarBd}{cBarBg}
+\node[font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cInk, align=center] at (8.66, 7.40) {Text\\[-1pt]Enc};
+
+\draw[subpill, draw=cSkyBd, fill=cSkyBg] (9.46, 7.10) rectangle (10.94, 7.74);
+\node[font=\fontsize{6.2}{6.6}\selectfont\bfseries, text=cInk, align=center] at (10.20, 7.42) {Noisy\\[-1pt]Future};
+
+% Coherent 3-View RGB Input Photos -> 3D VAE
+\node[inner sep=0pt] at (5.50, 6.33)
+  {\includegraphics[width=1.06cm,height=0.72cm]{assets_new/init_solve_equation.png}};
+\node[inner sep=0pt] at (6.62, 6.33)
+  {\includegraphics[width=1.06cm,height=0.72cm]{assets_new/wristL_solve_equation.png}};
+\node[inner sep=0pt] at (7.74, 6.33)
+  {\includegraphics[width=1.06cm,height=0.72cm]{assets_new/wristR_solve_equation.png}};
+\draw[->, cInk, line width=0.8pt] (6.62, 6.71) -- (6.62, 7.08);
+
+% Atomic Skill Text -> Text Enc
+\node[font=\fontsize{6.4}{6.8}\selectfont\bfseries, text=cInk] at (8.88, 6.33)
+  {``pick ...''};
+\draw[->, cInk, line width=0.8pt] (8.66, 6.57) -- (8.66, 7.08);
+
+% --- Under Action Expert (x = 11.14 .. 14.52): Robot State + Noisy Action ---
+\draw[draw=cBarBd, fill=white, line width=0.75pt] (11.70, 8.10) circle[radius=0.20cm];
+\foreach \x in {12.50, 13.04, 13.58} {
+  \draw[tok, draw=cLavBd, fill=cLavBg] (\x, 7.90) rectangle (\x+0.42, 8.30);
+}
+
+\node[font=\fontsize{6.4}{6.9}\selectfont\bfseries, text=cInk, align=center] at (11.70, 7.40)
+  {Robot\\[-0.5pt]State $q_t$};
+\draw[subpill, draw=cLavBd, fill=cLavBg] (12.36, 7.14) rectangle (14.42, 7.66);
+\node[font=\fontsize{6.4}{6.9}\selectfont\bfseries, text=cInk] at (13.39, 7.40) {Noisy Action $x_t^\tau$};
+
+% --- Borderless 3x2 Token Legend (x = 9.74 .. 18.52, y = 5.94 .. 6.84, Unabbreviated!) ---
+\draw[tok, draw=cGoldBd, fill=cGoldBg] (9.74, 6.46) rectangle (10.10, 6.82);
+\node[anchor=west, font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cInk] at (10.16, 6.64) {RGB Latent};
+
+\draw[tok, draw=cSkyBd, fill=cSkyBg] (11.78, 6.46) rectangle (12.14, 6.82);
+\node[anchor=west, font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cInk] at (12.20, 6.64) {Noisy Token};
+
+\fill[cSkyBg, rounded corners=1.8pt] (14.12, 6.46) rectangle (14.48, 6.82);
+\draw[tok, pattern=north east lines, pattern color=cSkyTx!60, draw=cSkyBd] (14.12, 6.46) rectangle (14.48, 6.82);
+\node[anchor=west, font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cInk] at (14.54, 6.64) {Denoised Output};
+
+\draw[tok, draw=cBarBd, fill=cBarBg] (9.74, 5.96) rectangle (10.10, 6.32);
+\node[anchor=west, font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cInk] at (10.16, 6.14) {Skill Token};
+
+\draw[tok, draw=cSageBd, fill=cSageBg] (11.78, 5.96) rectangle (12.10, 6.32);
+\node[font=\fontsize{5.3}{5.7}\selectfont\bfseries, text=cSageTx] at (11.94, 6.14) {$+$};
+\draw[tok, draw=cSageBd, fill=cSageBg] (12.16, 5.96) rectangle (12.48, 6.32);
+\node[font=\fontsize{5.3}{5.7}\selectfont\bfseries, text=cSageTx] at (12.32, 6.14) {$\bullet$};
+\node[anchor=west, font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cInk] at (12.54, 6.14) {4D Tokens};
+
+\multgate{14.28}{6.14}{0.13}
+\node[anchor=west, font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cSageTx] at (14.46, 6.14) {Gate $\alpha$};
+\snowflake{15.66}{6.14}{0.105}
+\node[anchor=west, font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cIce] at (15.83, 6.14) {Frozen};
+\flameicon{16.92}{6.14}{0.108}
+\node[anchor=west, font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cFire] at (17.08, 6.14) {Trainable};
+
+% -------------------------------------------------------------------------
+% 1D. RIGHT COLUMN IN PANEL 1 (x = 14.94 .. 18.56, y = 7.08 .. 13.00):
+% ACTION EXECUTION: EXPLICIT DUAL-PASS ORIGIN OF v_vp (alpha=1) & v_wam (alpha=0)!
+% -------------------------------------------------------------------------
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (16.76, 12.84)
+  {Action Execution};
+
+% Mode 1: Prior-Aligned
+\node[font=\fontsize{6.3}{6.8}\selectfont\bfseries, text=cSub] at (16.76, 12.42)
+  {Prior-Aligned ($\alpha\!=\!0, w_t\!=\!0$)};
+\draw[subpill, draw=cLavBd, fill=cLavBg] (15.10, 11.78) rectangle (18.42, 12.20);
+\node[font=\fontsize{6.4}{6.9}\selectfont\bfseries, text=cInk] at (16.76, 11.99)
+  {WAM Pass $v_{\text{wam}}$ ($\alpha\!=\!0$)};
+\draw[->, cLavTx, line width=0.8pt] (16.76, 11.78) -- (16.76, 11.44);
+\node[font=\fontsize{6.9}{7.4}\selectfont\bfseries, text=cInk] at (16.76, 11.24)
+  {Robot};
+
+\draw[cBarBd!80, line width=0.6pt] (15.02, 10.98) -- (18.50, 10.98);
+
+% Mode 2: Agent-Steered Hybrid
+\node[font=\fontsize{6.3}{6.8}\selectfont\bfseries, text=cSub] at (16.76, 10.72)
+  {Agent-Steered Dual Pass};
+
+% Row 1: v_vp (alpha=1) & v_wam (alpha=0) FED DIRECTLY FROM ACTION EXPERT!
+\draw[subpill, draw=cSageBd, fill=cSageBg] (14.96, 9.72) rectangle (16.66, 10.20);
+\node[font=\fontsize{6.1}{6.5}\selectfont\bfseries, text=cInk] at (15.81, 9.96)
+  {$\textcolor{cCurveGreen}{v_{\text{vp}}}$ ($\alpha\!=\!1$)};
+
+\draw[subpill, draw=cLavBd, fill=cLavBg] (16.86, 9.72) rectangle (18.56, 10.20);
+\node[font=\fontsize{6.1}{6.5}\selectfont\bfseries, text=cInk] at (17.71, 9.96)
+  {$\textcolor{cCurveViolet}{v_{\text{wam}}}$ ($\alpha\!=\!0$)};
+
+\draw[->, cCurveGreen, line width=0.90pt] (14.52, 9.96) -- (14.96, 9.96);
+\draw[->, cCurveViolet, line width=0.90pt] (14.52, 10.38) -- (17.71, 10.38) -- (17.71, 10.20);
+
+% Row 2: Agent Schedule w_t(tau)
+\draw[subpill, draw=cSkyBd, fill=white, line width=0.8pt] (15.54, 8.82) rectangle (17.98, 9.36);
+\antigravitylogo{15.88}{9.09}{0.32}
+\node[anchor=west, font=\fontsize{6.1}{6.5}\selectfont\bfseries, text=cInk] at (16.12, 9.09)
+  {Agent $\textcolor{cAgyBlue}{w_t(\tau)}$};
+
+\draw[->, cCurveGreen, line width=0.85pt] (15.22, 9.72) -- (15.22, 8.46);
+\draw[->, cAgyBlue, line width=0.85pt]    (16.76, 8.82) -- (16.76, 8.46);
+\draw[->, cCurveViolet, line width=0.85pt](18.30, 9.72) -- (18.30, 8.46);
+
+% Row 3: Velocity Blender
+\draw[subpill, draw=cBarBd, fill=white] (14.96, 7.92) rectangle (18.56, 8.46);
+\node[font=\fontsize{6.1}{6.6}\selectfont\bfseries, text=cInk] at (16.76, 8.19)
+  {$v_t = \textcolor{cAgyBlue}{w_t}\textcolor{cCurveGreen}{v_{\text{vp}}} + (1\!-\!\textcolor{cAgyBlue}{w_t})\textcolor{cCurveViolet}{v_{\text{wam}}}$};
+
+% Row 4: Integrated Action Chunk -> Robot
+\draw[->, cInk, line width=0.8pt] (16.76, 7.92) -- (16.76, 7.54);
+\draw[subpill, draw=cLavBd, fill=cLavBg] (15.24, 7.10) rectangle (18.28, 7.54);
+\node[font=\fontsize{6.6}{7.1}\selectfont\bfseries, text=cInk] at (16.76, 7.32)
+  {Action Chunk $\to$ Robot};
+
+% =========================================================================
+% PANEL 2 (BOTTOM-LEFT, x = 0.10 .. 9.66, y = 0.12 .. 5.30):
+% GATED JOINT DENOISING STEP (Unified Multiplicative Gate + Clean Labels!)
+% =========================================================================
+\draw[framebox] (0.10, 0.12) rectangle (9.66, 5.30);
+\fill[white] (2.28, 5.08) rectangle (7.48, 5.52);
+\node[font=\fontsize{9.4}{10.0}\selectfont\bfseries, text=cInk] at (4.88, 5.30)
+  {Gated Joint Denoising Step};
+
+% Top 3 Modality Token Cards (NO "(14B)" or "(2B)"!)
+\draw[expert, draw=cSageBd, fill=white, line width=0.75pt] (0.32, 3.52) rectangle (3.44, 4.90);
+\node[font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cInk] at (1.88, 4.62) {4D Prompt};
+\node[font=\fontsize{6.0}{6.5}\selectfont\bfseries, text=cSageTx] at (1.88, 4.24) {Grid ($+$) \& Keypoints ($\bullet$)};
+\foreach \x/\sym in {0.60/+, 1.18/+, 1.76/\bullet, 2.34/\bullet} {
+  \draw[tok, draw=cSageBd, fill=cSageBg] (\x, 3.66) rectangle (\x+0.40, 4.06);
+  \node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cSageTx] at (\x+0.20, 3.86) {$\sym$};
+}
+
+\draw[expert, draw=cSkyBd, fill=white, line width=0.75pt] (3.62, 3.52) rectangle (6.60, 4.90);
+\node[font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cInk] at (5.11, 4.62) {Video};
+\node[font=\fontsize{6.0}{6.5}\selectfont\bfseries, text=cSkyTx] at (5.11, 4.24) {Continuous $\cdot\;\sigma_v$};
+\draw[tok, draw=cGoldBd, fill=cGoldBg] (3.82, 3.66) rectangle (4.22, 4.06);
+\draw[tok, draw=cBarBd, fill=cBarBg]   (4.34, 3.66) rectangle (4.74, 4.06);
+\foreach \x in {4.88, 5.42, 5.96} {
+  \draw[tok, draw=cSkyBd, fill=cSkyBg] (\x, 3.66) rectangle (\x+0.40, 4.06);
+}
+
+\draw[expert, draw=cLavBd, fill=white, line width=0.75pt] (6.78, 3.52) rectangle (9.44, 4.90);
+\node[font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cInk] at (8.11, 4.62) {Action};
+\node[font=\fontsize{6.0}{6.5}\selectfont\bfseries, text=cLavTx] at (8.11, 4.24) {Continuous $\cdot\;\sigma_a$};
+\draw[draw=cBarBd, fill=white, line width=0.7pt] (7.42, 3.86) circle[radius=0.18cm];
+\foreach \x in {7.86, 8.44} {
+  \draw[tok, draw=cLavBd, fill=cLavBg] (\x, 3.66) rectangle (\x+0.40, 4.06);
+}
+
+\draw[->, cSageTx, line width=0.8pt] (1.88, 3.52) -- (1.88, 3.26);
+\draw[->, cSkyTx, line width=0.8pt]  (5.11, 3.52) -- (5.11, 3.26);
+\draw[->, cLavTx, line width=0.8pt]  (8.11, 3.52) -- (8.11, 3.26);
+
+% Middle Attention Bar + 3x3 Modality Causal & Gate Mask Matrix
+\draw[rounded corners=3.8pt, draw=cBarBd, fill=cBarBg, line width=0.8pt] (0.32, 2.16) rectangle (9.44, 3.26);
+\node[anchor=west, font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (0.58, 2.71)
+  {Modality-wise Causal \& Gated Attention};
+
+\node[font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cInk] at (8.12, 3.12) {4D};
+\node[font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cInk] at (8.46, 3.12) {V};
+\node[font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cInk] at (8.80, 3.12) {A};
+
+\node[font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cInk] at (7.78, 2.86) {4D};
+\node[font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cInk] at (7.78, 2.56) {V};
+\node[font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cInk] at (7.78, 2.26) {A};
+
+\filldraw[draw=cBarBd, fill=cSageBd!85, line width=0.4pt] (7.98, 2.73) rectangle (8.26, 2.99);
+\filldraw[draw=cBarBd, fill=white, line width=0.4pt]      (8.32, 2.73) rectangle (8.60, 2.99);
+\filldraw[draw=cBarBd, fill=white, line width=0.4pt]      (8.66, 2.73) rectangle (8.94, 2.99);
+
+\filldraw[draw=cBarBd, fill=cSageBg, line width=0.4pt]     (7.98, 2.43) rectangle (8.26, 2.69);
+\node[font=\fontsize{5.0}{5.4}\selectfont\bfseries, text=cSageTx] at (8.12, 2.56) {$\alpha$};
+\filldraw[draw=cBarBd, fill=cSkyBd!85, line width=0.4pt]  (8.32, 2.43) rectangle (8.60, 2.69);
+\filldraw[draw=cBarBd, fill=white, line width=0.4pt]      (8.66, 2.43) rectangle (8.94, 2.69);
+
+\filldraw[draw=cBarBd, fill=cSageBg, line width=0.4pt]     (7.98, 2.19) rectangle (8.26, 2.41);
+\node[font=\fontsize{5.0}{5.4}\selectfont\bfseries, text=cSageTx] at (8.12, 2.30) {$\alpha$};
+\filldraw[draw=cBarBd, fill=cSkyBg, line width=0.4pt]     (8.32, 2.19) rectangle (8.60, 2.41);
+\filldraw[draw=cBarBd, fill=cLavBd!85, line width=0.4pt]  (8.66, 2.19) rectangle (8.94, 2.41);
+
+% Bottom Readout w/ Canonical Multiplicative Gate (x) alpha -> Video KV -> Action Dual Pass!
+\draw[->, cSageTx, line width=0.8pt] (1.66, 2.16) -- (1.66, 1.86);
+\draw[subpill, draw=cSageBd, fill=cSageBg] (0.36, 1.40) rectangle (2.96, 1.86);
+\node[font=\fontsize{6.5}{7.0}\selectfont\bfseries, text=cInk] at (1.66, 1.63) {4D Context $\text{KV}_{\text{4D}}$};
+
+% Canonical Multiplicative Gate Node (x) alpha on Horizontal Bridge!
+\draw[->, cCurveGreen, line width=0.85pt] (2.96, 1.63) -- (3.16, 1.63);
+\multgate{3.32}{1.63}{0.15}
+\node[font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cSageTx] at (3.32, 1.26) {$\alpha$};
+\draw[->, cCurveGreen, line width=0.85pt] (3.47, 1.63) -- (3.70, 1.63);
+
+% Clean Token Readout under Col 1 (Matching AW-0!)
+\draw[->, cSageTx, line width=0.8pt] (1.66, 1.40) -- (1.66, 0.96);
+\foreach \x/\sym in {1.16/+, 1.78/\bullet} {
+  \draw[tok, draw=cSageBd, fill=cSageBg] (\x, 0.54) rectangle (\x+0.38, 0.92);
+  \node[font=\fontsize{5.6}{6.0}\selectfont\bfseries, text=cSageTx] at (\x+0.19, 0.73) {$\sym$};
+}
+\node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cInk] at (1.66, 0.31) {4D Conditioning};
+
+% Col 2: Video Velocity / KV
+\draw[->, cSkyTx, line width=0.8pt] (5.00, 2.16) -- (5.00, 1.86);
+\draw[subpill, draw=cSkyBd, fill=cSkyBg] (3.70, 1.40) rectangle (6.30, 1.86);
+\node[font=\fontsize{6.5}{7.0}\selectfont\bfseries, text=cInk] at (5.00, 1.63) {Video Velocity \& KV};
+\draw[->, cSkyTx, line width=0.85pt] (6.30, 1.63) -- (6.68, 1.63);
+\draw[->, cSkyTx, line width=0.8pt] (5.00, 1.40) -- (5.00, 0.96);
+\draw[tok, draw=cBarBd, fill=white] (4.14, 0.54) rectangle (4.52, 0.92);
+\foreach \x in {4.76, 5.32} {
+  \fill[cSkyBg, rounded corners=1.8pt] (\x, 0.54) rectangle (\x+0.38, 0.92);
+  \draw[tok, pattern=north east lines, pattern color=cSkyTx!55, draw=cSkyBd] (\x, 0.54) rectangle (\x+0.38, 0.92);
+}
+\node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cInk] at (5.00, 0.31) {$Z_{\tau-\Delta\tau}$};
+
+% Col 3: Dual Passes v_vp (alpha=1) & v_wam (alpha=0) -> Blended Step!
+\draw[->, cCurveGreen, line width=0.8pt]  (7.35, 2.16) -- (7.35, 1.86);
+\draw[->, cCurveViolet, line width=0.8pt] (8.80, 2.16) -- (8.80, 1.86);
+
+\draw[subpill, draw=cSageBd, fill=cSageBg] (6.68, 1.40) rectangle (8.02, 1.86);
+\node[font=\fontsize{6.1}{6.5}\selectfont\bfseries, text=cInk] at (7.35, 1.63) {$\textcolor{cCurveGreen}{v_{\text{vp}}}$ ($\alpha\!=\!1$)};
+
+\draw[subpill, draw=cLavBd, fill=cLavBg] (8.12, 1.40) rectangle (9.46, 1.86);
+\node[font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cInk] at (8.79, 1.63) {$\textcolor{cCurveViolet}{v_{\text{wam}}}$ ($\alpha\!=\!0$)};
+
+\draw[->, cCurveGreen, line width=0.8pt]  (7.35, 1.40) -- (7.86, 0.94);
+\draw[->, cCurveViolet, line width=0.8pt] (8.79, 1.40) -- (8.28, 0.94);
+\node[font=\fontsize{5.5}{5.9}\selectfont\bfseries, text=cAgyBlue] at (8.07, 1.21) {$w_t(\tau)$};
+
+\foreach \x in {7.58, 8.18} {
+  \fill[cLavBg, rounded corners=1.8pt] (\x, 0.54) rectangle (\x+0.38, 0.92);
+  \draw[tok, pattern=north east lines, pattern color=cLavTx!55, draw=cLavBd] (\x, 0.54) rectangle (\x+0.38, 0.92);
+}
+\node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cInk] at (8.07, 0.31) {$x_{\tau-\Delta\tau} = x_\tau - \Delta\tau\,v_t$};
+
+% =========================================================================
+% PANEL 3 (BOTTOM-RIGHT, x = 9.94 .. 18.70, y = 0.12 .. 5.30):
+% COUNTERFACTUAL FLOW TRAINING (Request #3: Spacious Bottom Caption Size!)
+% =========================================================================
+\draw[framebox] (9.94, 0.12) rectangle (18.70, 5.30);
+\fill[white] (11.38, 5.08) rectangle (17.26, 5.52);
+\node[font=\fontsize{9.4}{10.0}\selectfont\bfseries, text=cInk] at (14.32, 5.30)
+  {Counterfactual Flow Training};
+
+\draw[cBarBd, densely dashed, line width=0.75pt] (14.08, 0.34) -- (14.08, 4.88);
+
+% --- (a) Same-State Counterfactual Pairing ---
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (12.02, 4.70)
+  {(a) Same-State Pairing};
+\node[font=\fontsize{6.3}{6.8}\selectfont\bfseries, text=cSub] at (12.02, 4.26)
+  {Shared $x_t^{\text{shared}}$ $\cdot$ Swapped $C_{\text{cf}}$};
+
+\draw[tok, draw=cGoldBd, fill=cGoldBg] (10.30, 3.60) rectangle (10.70, 4.00);
+\draw[tok, draw=cBarBd, fill=cBarBg]   (10.80, 3.60) rectangle (11.20, 4.00);
+\foreach \x in {11.30, 11.80} {
+  \draw[tok, draw=cSageBd, fill=cSageBg] (\x, 3.60) rectangle (\x+0.40, 4.00);
+  \node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cSageTx] at (\x+0.20, 3.80) {A};
+}
+\node[font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cSub] at (12.56, 3.80) {vs.};
+\foreach \x in {12.88, 13.38} {
+  \draw[tok, draw=cLavBd, fill=cLavBg] (\x, 3.60) rectangle (\x+0.40, 4.00);
+  \node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cLavTx] at (\x+0.20, 3.80) {B};
+}
+
+\draw[->, cInk, line width=0.8pt] (12.02, 3.54) -- node[left, font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cSub] {Target-free $x_t^{\text{shared}}$} (12.02, 2.88);
+
+\draw[subpill, draw=cSageBd, fill=cSageBg] (10.28, 1.66) rectangle (13.76, 2.30);
+\flameicon{10.86}{1.98}{0.12}
+\node[anchor=west, font=\fontsize{6.8}{7.3}\selectfont\bfseries, text=cInk] at (11.08, 1.98)
+  {4D Side-Channel};
+
+\draw[tok, draw=cGoldBd, fill=cGoldBg] (10.64, 2.40) rectangle (11.04, 2.80);
+\draw[tok, draw=cLavBd, fill=cLavBg]   (11.22, 2.40) rectangle (11.62, 2.80);
+\draw[tok, draw=cSageBd, fill=cSageBg] (12.14, 2.40) rectangle (12.54, 2.80);
+\node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cSageTx] at (12.34, 2.60) {A};
+\draw[tok, draw=cLavBd, fill=cLavBg]   (12.72, 2.40) rectangle (13.12, 2.80);
+\node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cLavTx] at (12.92, 2.60) {B};
+
+\draw[->, cInk, line width=0.8pt] (12.02, 1.66) -- (12.02, 1.12);
+
+\fill[cSageBg, rounded corners=1.8pt] (11.08, 0.66) rectangle (11.48, 1.06);
+\draw[tok, pattern=north east lines, pattern color=cCurveGreen!65, draw=cSageBd] (11.08, 0.66) rectangle (11.48, 1.06);
+\node[font=\fontsize{5.7}{6.1}\selectfont\bfseries, text=cCurveGreen] at (10.80, 0.86) {$v_{\text{vp}}^A$};
+
+\node[font=\fontsize{6.2}{6.6}\selectfont\bfseries, text=cInk] at (12.02, 0.86) {$\neq$};
+
+\fill[cLavBg, rounded corners=1.8pt] (12.56, 0.66) rectangle (12.96, 1.06);
+\draw[tok, pattern=north east lines, pattern color=cCurveViolet!65, draw=cLavBd] (12.56, 0.66) rectangle (12.96, 1.06);
+\node[font=\fontsize{5.7}{6.1}\selectfont\bfseries, text=cCurveViolet] at (13.26, 0.86) {$v_{\text{vp}}^B$};
+
+% Request #3: Cleanly Sized & Well-Padded Bottom Label!
+\node[font=\fontsize{5.7}{6.2}\selectfont\bfseries, text=cInk] at (12.02, 0.36)
+  {Prevents RGB Shortcut};
+
+% --- (b) Brake-Lock Stop Loss ---
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cInk] at (16.46, 4.70)
+  {(b) Brake-Lock Loss ($\mathcal{L}_{\text{brake}}$)};
+\node[font=\fontsize{6.3}{6.8}\selectfont\bfseries, text=cSub] at (16.46, 4.26)
+  {Mid-Chunk Stop \& Post-Stop Rest};
+
+\node[anchor=east, font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cInk] at (15.48, 3.80) {$k < k_{\text{stop}}$};
+\foreach \x in {15.58, 16.06, 16.54, 17.02, 17.50} {
+  \draw[tok, draw=cSageBd, fill=cSageBg] (\x, 3.60) rectangle (\x+0.38, 4.00);
+  \draw[->, cSageTx, line width=0.6pt] (\x+0.07, 3.80) -- (\x+0.31, 3.80);
+}
+
+\draw[->, cGoldTx, line width=0.75pt] (16.73, 3.54) -- (16.73, 2.88);
+\node[anchor=east, font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cGoldTx, align=right] at (16.61, 3.22)
+  {Stop ring\\[-1pt]marker};
+
+\node[anchor=east, font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cInk] at (15.48, 2.60) {$k = k_{\text{stop}}$};
+\draw[tok, draw=cSageBd, fill=cSageBg] (15.58, 2.40) rectangle (15.96, 2.80);
+\draw[tok, draw=cGoldBd, fill=cGoldBg] (16.06, 2.40) rectangle (16.44, 2.80);
+\draw[cGoldTx, line width=0.7pt] (16.25, 2.60) circle[radius=0.10cm];
+\foreach \x in {16.54, 17.02, 17.50} {
+  \draw[tok, draw=cBarBd, fill=white] (\x, 2.40) rectangle (\x+0.38, 2.80);
+  \node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cSub] at (\x+0.19, 2.60) {$0$};
+}
+
+\node[anchor=east, font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cSageTx, align=right] at (16.44, 1.70)
+  {Post-stop\\[-1pt]rest locked};
+\foreach \x in {16.73, 17.21, 17.69} {
+  \draw[->, cSageTx, densely dashed, line width=0.75pt] (\x, 2.36) -- (\x, 1.12);
+  \padlock{\x}{1.72}{cSageTx}
+}
+
+\node[anchor=east, font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cInk] at (15.48, 0.86) {$k = H$};
+\draw[tok, draw=cSageBd, fill=cSageBg] (15.58, 0.66) rectangle (15.96, 1.06);
+\draw[tok, draw=cGoldBd, fill=cGoldBg] (16.06, 0.66) rectangle (16.44, 1.06);
+\foreach \x in {16.54, 17.02, 17.50} {
+  \draw[tok, draw=cSageBd, fill=white] (\x, 0.66) rectangle (\x+0.38, 1.06);
+  \node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cSageTx] at (\x+0.19, 0.86) {$0$};
+}
+
+\draw[cBarBd, line width=0.65pt] (18.24, 0.66) -- (18.24, 4.00);
+\foreach \y in {0.86, 2.60, 3.80} {
+  \draw[cBarBd, line width=0.65pt] (18.17, \y) -- (18.31, \y);
+}
+\node[font=\fontsize{5.8}{6.2}\selectfont\bfseries, text=cSub] at (18.08, 0.36) {horizon $k$};
+
+\end{tikzpicture}
+\end{document}

@@ -4,7 +4,7 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.72\textwidth]{figures/fig3_model_r10.pdf}
+  \includegraphics[width=0.72\textwidth]{figures/fig3_model_r11.pdf}
   \caption{\textbf{DrawCan Architecture, Gated Denoising, and Counterfactual Training.} \textbf{Top:} Pure-black 4D canvases $C_t$ feed spatial grid ($+$), keypoint ($\bullet$), and residual $\Delta z_C$ tokens gated by $\alpha\!\in\!\{0,1\}$ into frozen Video/Action Experts. \textbf{Bottom-left:} $\alpha$-gated joint denoising ($\alpha\!=\!0$ recovers native WAM). \textbf{Bottom-right:} (a) Same-state pairing on $x_t^{\text{shared}}$ prevents RGB shortcuts ($v_{\text{vp}}^A \neq v_{\text{vp}}^B$); (b) $\mathcal{L}_{\text{brake}}$ locks post-stop rest.}
   \label{fig:model_arch}
 \end{figure*}
@@ -15,7 +15,7 @@ Rather than generating video pixels, $\pi_{\text{agent}}$ emits compact structur
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.94\linewidth]{figures/fig_prompt_build_r3.pdf}
+  \includegraphics[width=0.94\linewidth]{figures/fig_prompt_build_r4.pdf}
   \caption{\textbf{Unified 4D Prompt Construction.} Offline poses (\emph{top-left}) and agent 2D clicks (\emph{bottom-left}) share deterministic renderer $(K, R_{cw})$ to form $C_t$.}
   \label{fig:prompt_build}
 \end{figure}
