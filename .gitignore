@@ -27,6 +27,8 @@ figures/fig*_r[0-9]*.pdf
 figures/fig*_r[0-9]*.tex
 !figures/fig1_main_r10.pdf
 !figures/fig1_main_r10.tex
+!figures/fig1_main_r13.pdf
+!figures/fig1_main_r13.tex
 !figures/fig2_insight_r4.pdf
 !figures/fig2_insight_r4.tex
 !figures/fig3_model_r9.pdf

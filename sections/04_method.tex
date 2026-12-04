@@ -5,7 +5,7 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.82\textwidth]{figures/fig3_model_r9.pdf}
-  \caption{\textbf{DrawCan Architecture and Counterfactual Flow Training.} Pure-black 4D trajectory canvases $C_t$ feed a lightweight side channel (3D Conv spatial grid, 2D Soft-Argmax keypoints, and latent residual $\Delta z_C$) gated by $\alpha\!\in\!\{0,1\}$ alongside frozen Video and Action Experts (\emph{top}), driving modality-wise gated joint denoising (\emph{bottom-left}) and same-state counterfactual flow matching with brake-lock supervision (\emph{bottom-right}).}
+  \caption{\textbf{DrawCan Architecture, Gated Denoising, and Counterfactual Training.} \textbf{Top:} Pure-black 4D canvases $C_t$ feed spatial grid ($+$), 32-step keypoint ($\bullet$), and latent residual $\Delta z_C$ tokens gated by $\alpha\!\in\!\{0,1\}$ into frozen Video and Action Experts for dual-pass velocity blending. \textbf{Bottom-left:} Modality-wise causal and $\alpha$-gated joint denoising ($\alpha\!=\!0$ recovers native WAM). \textbf{Bottom-right:} (a) Same-state pairing on $x_t^{\text{shared}}$ prevents RGB shortcuts ($v_{\text{vp}}^A \neq v_{\text{vp}}^B$); (b) $\mathcal{L}_{\text{brake}}$ locks post-stop rest.}
   \label{fig:model_arch}
 \end{figure*}
 
@@ -39,7 +39,7 @@ where $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ aligns 3D directions and \textbf{b
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.91\linewidth]{figures/fig4_harness_r5.pdf}
-  \caption{\textbf{Closed-Loop Harness and Experience Playbook.} Failure-distilled physical rules (\emph{top/middle}) guide runtime planning, 4D grounding, rollout, and audit (\emph{bottom}).}
+  \caption{\textbf{Closed-Loop Harness and Experience Playbook.} \textbf{Offline Distillation (\emph{top/middle}):} Physical failure modes from rollout videos are filtered into task-agnostic rules. \textbf{Runtime Execution (\emph{bottom}):} The frozen playbook guides iterative \emph{Subgoal Plan $\to$ 4D Grounding $\to$ WAM Rollout $\to$ Visual Audit} with anomaly re-grounding.}
   \label{fig:harness}
 \end{figure}
 
