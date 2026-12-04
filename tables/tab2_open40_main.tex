@@ -1,7 +1,7 @@
 \begin{table*}[t]
   \centering
   \scriptsize
-  \caption{Open-World Manipulation Across All $8$ Official RoboDojo Open Tasks ($5$ Frozen Layouts/Task $= 40$ Paired Episodes, \texttt{Pass@1}, Frozen DrawCan Adapter on Released RoboDojo VPP-2; Per-Task Cells Report $\text{SR}\%\,/\,\text{Mean Score}$). Best metric in each column is shown in \textbf{bold}.}
+  \caption{Open-World Manipulation Across All $8$ Official RoboDojo Open Tasks ($5$ Frozen Layouts/Task $= 40$ Paired Episodes, \texttt{Pass@1}, Frozen DrawCan Adapter Driven by Gemini~4 Neon Over Released RoboDojo VPP-2; Per-Task Cells Report $\text{SR}\%\,/\,\text{Mean Score}$). Best metric in each column is shown in \textbf{bold}.}
   \label{tab:open40_main}
   \setlength{\tabcolsep}{0pt}
   \renewcommand{\arraystretch}{1.05}
@@ -10,11 +10,10 @@
     \textbf{Method} & $N$ & \textbf{Gen.\ Pick} & \textbf{Solve Eq.} & \textbf{Stack Lang} & \textbf{Class.\ Lang} & \textbf{Tools Box} & \textbf{Align Blk} & \textbf{Pour Lang} & \textbf{Conv.\ Img} & \textbf{Paired SR} & \textbf{Mean Score} & \textbf{Win/Tie/Loss} \\
     \midrule
     Native VPP-2 & 40 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 4.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0.0\% (0/40) & 0.50 & Ref. \\
-    DrawCan (Gemini 4 Carbon) & 40 & 60\% / 60.0 & \textbf{20\% / 20.0} & 0\% / 8.0 & 0\% / 16.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 10.0\% (4/40) & 13.00$^\dagger$ & 9W / 31T / \textbf{0L} \\
-    DrawCan (Gemini 4 Neon) & 40 & \textbf{100\% / 100.0} & \textbf{20\% / 20.0} & 0\% / \textbf{16.0} & \textbf{20\% / 28.0} & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & \textbf{17.5\% (7/40)} & \textbf{20.50}$^\dagger$ & \textbf{13W} / 27T / \textbf{0L} \\
+    DrawCan (Ours) & 40 & \textbf{100\% / 100.0} & \textbf{20\% / 20.0} & 0\% / \textbf{16.0} & \textbf{20\% / 28.0} & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & 0\% / 0.0 & \textbf{17.5\% (7/40)} & \textbf{20.50}$^\dagger$ & \textbf{13W} / 27T / \textbf{0L} \\
     \bottomrule
   \end{tabular*}
 
   \vspace{1.0pt}
-  \parbox{\textwidth}{\scriptsize $^\dagger$Statistically significant paired score gains over Native VPP-2 ($95\%$ bootstrap CI strictly $>0$, zero regressions across all $40$ paired episodes): Gemini~4 Neon $+20.00$ $[+9.0,+32.5]$ ($62.0\%$ effective visual-prompt share); Gemini~4 Carbon $+12.50$ $[+4.0,+22.8]$ ($63.6\%$ effective visual-prompt share).}
+  \parbox{\textwidth}{\scriptsize $^\dagger$Statistically significant paired score gain over Native VPP-2 ($+20.00$, $95\%$ bootstrap CI $[+9.0,+32.5]$, strictly $>0$ with zero regressions across all $40$ paired episodes; $62.0\%$ effective visual-prompt velocity share).}
 \end{table*}
