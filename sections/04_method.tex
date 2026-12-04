@@ -26,7 +26,7 @@ Freezing all VPP-2 weights, we attach $178.8\text{M}$ ($0.92\%$) zero-initialize
 
 \subsection{Same-State Counterfactual Flow Matching}
 \label{sec:method_cf}
-To prevent demonstration shortcuts, we pair real demonstrations with counterfactual sketches $C_{\text{cf}}$ via cross-object target swaps, mid-chunk $\Delta t_{\text{stop}}$ truncations, and blank rest canvases (Fig.~\ref{fig:model_arch}, \emph{bottom-right}). Under \textbf{same-state pairing}, $C_t$ and $C_{\text{cf}}$ share target-free noisy state $x_t^{\text{shared}} = (1-\sigma_{\text{cf}})\bar{q}_t + \sigma_{\text{cf}}\epsilon$ ($\sigma_{\text{cf}}\!\in\![0.75,1.0]$ over static joint hold $\bar{q}_t$ and Gaussian $\epsilon$). Since $x_t^{\text{shared}}$ leaks zero target information, the policy must read $C_{\text{cf}}$ to minimize:
+To prevent demonstration shortcuts, we pair real demonstrations with counterfactual sketch-action pairs $(C_{\text{cf}}, a_{\text{cf}})$ via cross-object target swaps, mid-chunk $\Delta t_{\text{stop}}$ truncations, and blank rest canvases (Fig.~\ref{fig:model_arch}, \emph{bottom-right}). Under \textbf{same-state pairing}, $C_t$ and $C_{\text{cf}}$ share target-free noisy state $x_t^{\text{shared}} = (1-\sigma_{\text{cf}})\bar{q}_t + \sigma_{\text{cf}}\epsilon$ (high-noise level $\sigma_{\text{cf}}\!\in\![0.75,1.0]$ over static joint hold $\bar{q}_t$ and Gaussian $\epsilon$). Since $x_t^{\text{shared}}$ leaks zero target information, the policy must read $C_{\text{cf}}$ to minimize:
 \begin{equation}
 \begin{aligned}
   \mathcal{L}_{\text{CF}} &= \mathbb{E}\!\left[\left\|v_{\theta}(x_t^{\text{shared}}, \sigma_{\text{cf}}, C_{\text{cf}}) - \tfrac{x_t^{\text{shared}} - a_{\text{cf}}}{\sigma_{\text{cf}}}\right\|_2^2\right] \\
