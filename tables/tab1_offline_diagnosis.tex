@@ -1,31 +1,28 @@
 \begin{table*}[t]
   \centering
   \scriptsize
-  \caption{Offline Prompt-Following Ablations on 14B VPP-2 Across Text Prompts (Part~A), Raw-RGB Overlays (Part~B), and Disentangled Side Channels (Part~C).}
+  \caption{Offline Prompt-Following Controllability on 14B VPP-2 Across Text Prompts, Raw-RGB Visual Marks, and DrawCan. Best metric in each column is shown in \textbf{bold}.}
   \label{tab:offline_diagnosis}
-  \setlength{\tabcolsep}{4.9pt}
-  \renewcommand{\arraystretch}{1.04}
-  \begin{tabular}{@{}lcccccccc@{}}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllccc@{}}
     \toprule
-    \textbf{Variant} & \textbf{Prompt Channel} & \textbf{Frames} & \textbf{Supervision} & \textbf{Spatial Head} & \textbf{Goal-Swap} $\uparrow$ & \textbf{Target Shift} $\uparrow$ & \textbf{Arm-Swap} $\uparrow$ & \textbf{Brake-Stop} $\uparrow$ \\
+    \textbf{Prompting Method} & \textbf{Prompt Modality} & \textbf{Training Supervision} & \textbf{Goal-Swap} $\uparrow$ & \textbf{Target Shift} $\uparrow$ & \textbf{Arm-Swap} $\uparrow$ \\
     \midrule
-    \multicolumn{9}{@{}l}{\emph{Part A: Text-Prompt Steering Probes ($8$ tasks, $178$ held-out windows)}} \\
-    Task-Level Text & Text (Task) & --- & Pretrained & --- & $0.0\%$ & $0.0\%$ & $40.3\%$ & --- \\
-    Directional Subgoal Text & Text (Subgoal) & --- & None & --- & \tbd & \tbd & \tbd & \tbd \\
-    Subgoal-FT Text & Text (Subgoal) & --- & Subgoal Demos & --- & \tbd & \tbd & $35.5\%$ & \tbd \\
+    \multicolumn{6}{@{}l}{\emph{Part A: Text-Prompt Steering}} \\
+    Native VPP-2 & Task Instruction & Pretrained Only & $0.0\%$ & $0.0\%$ & $40.3\%$ \\
+    Zero-Shot Subgoal Text & Stage Subgoal Text & Pretrained Only & \tbd & \tbd & \tbd \\
+    Fine-Tuned Subgoal Text & Stage Subgoal Text & Subgoal Demonstrations & \tbd & \tbd & $35.5\%$ \\
     \midrule
-    \multicolumn{9}{@{}l}{\emph{Part B: Raw-RGB Visual Overlay Probes ($8$ tasks, $178$ held-out windows)}} \\
-    Zero-Shot Overlay & Raw RGB & $1$ & None & --- & $4.5\%$ & $0.5\%$ & $38.7\%$ & --- \\
-    Demo-FT Overlay & Raw RGB & $1$ & Marked Demos & --- & $4.5\%$ & $1.4\%$ & $40.3\%$ & --- \\
-    Counterf.\ Overlay & Raw RGB & $1$ & Synth.\ Counterf. & --- & $56.2\%$ & $24.1\%$ & $41.9\%$ & --- \\
+    \multicolumn{6}{@{}l}{\emph{Part B: Drawing 2D Visual Marks on Raw RGB Images}} \\
+    Zero-Shot RGB Marks & 2D Marks on Raw RGB & Pretrained Only & $4.5\%$ & $0.5\%$ & $38.7\%$ \\
+    Fine-Tuned RGB Marks & 2D Marks on Raw RGB & Marked Demonstrations & $4.5\%$ & $1.4\%$ & $40.3\%$ \\
+    Counterfactual RGB Marks & 2D Marks on Raw RGB & Synthetic Counterfactuals & $56.2\%$ & $24.1\%$ & $41.9\%$ \\
     \midrule
-    \multicolumn{9}{@{}l}{\emph{Part C: Disentangled Side-Channel Probes ($35$ tasks, $544$ held-out windows)}} \\
-    Static Side-Channel & Side Canvas & $1$ & Real Counterf. & AvgPool & $20.7\%$ & $7.1\%$ & $69.8\%$ & $0.0\%$ \\
-    Pooled Side-Channel & Side Canvas & $17$ & Real Counterf. & AvgPool & $46.5\%$ & $19.4\%$ & $93.3\%$ & $40.1\%$ \\
-    \textbf{DrawCan (Ours)} & \textbf{Side Canvas} & \textbf{17} & \textbf{Real Counterf.} & \textbf{Soft-Argmax} & \textbf{91.1\%} & \textbf{74.0\%} & \textbf{100.0\%} & \textbf{83.4\%} \\
+    \multicolumn{6}{@{}l}{\emph{Part C: Decoupled Multi-Frame Trajectory Prompting}} \\
+    DrawCan (Ours) & Trajectory Side-Canvas & Counterfactual Trajectories & \textbf{91.1\%} & \textbf{74.0\%} & \textbf{100.0\%} \\
     \bottomrule
-  \end{tabular}
+  \end{tabular*}
 
   \vspace{1.0pt}
-  \parbox{\textwidth}{\scriptsize \textbf{Setup:} \emph{Target Shift} measures directed single-chunk travel as a percentage of the commanded cross-table shift ($\Delta u_{\text{pred}}/\Delta u_{\text{cmd}}$). Part~A steers clean-RGB VPP-2 via task or stage-subgoal text; Part~B overlays 1-frame 2D marks onto raw RGB; Part~C renders trajectory sketches onto a pure-black side canvas (zero RGB change).}
+  \parbox{\textwidth}{\scriptsize \textbf{Metrics:} \emph{Goal-Swap} measures spatial redirection rate when moving the target prompt across the table; \emph{Target Shift} measures single-chunk directed travel as a percentage of the commanded target shift ($\Delta u_{\text{pred}}/\Delta u_{\text{cmd}}$); \emph{Arm-Swap} measures bimanual obedience when switching commanded left vs.\ right arm on central objects.}
 \end{table*}
