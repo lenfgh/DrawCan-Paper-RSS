@@ -20,7 +20,7 @@ Discrete contact snapback ($3.4$ mean, $0.0\%$ SR) or clamping $w_t\ge 0.50$ ($8
 Under a $30^\circ$ camera pitch, projecting elevated clicks onto $Z_{\text{table}}$ shifted $83/89$ grasps upward ($4.8$\,px) and $42/42$ rim drops behind receptacles ($18.4$\,px). Upgrading to 3D surface-ray unprojection (Eq.~\eqref{eq:ray_unproj}) with \emph{zero retraining} boosts Gemini~4 Neon $+49.5\%$ ($30.3\to\mathbf{45.3}$), unlocks open tasks ($6.7\to\mathbf{40.0}$), and rescues native failures ($7.5\to\mathbf{40.8}$), solving \texttt{solve\_equation} and \texttt{classify\_objects} ($100.0$).
 
 \noindent\textbf{3) Multimodal Agent Reasoning Scaling (Part~B).}
-Under the identical adapter, surface-ray bridge, and frozen playbook, non-thinking \texttt{RoboBrain2.5-8B-MT}~\cite{ji2025robobrain} ($0.0$) and \texttt{DeepSeek-Flash} ($3.1$) fail to diagnose contact phases ($47.1\%$ premature resets on 8B; $0.5\%$ $w\!=\!0$ release on Flash). Open-weight thinking VLMs (\texttt{Qwen3.8-27B} $6.3$, \texttt{Gemma-4-31B-it} $6.7$) cut premature resets to $8.7$--$11.4\%$ and solve 1-stage pouring ($100.0$), while frontier models (\texttt{Gemini 4 Neon} $45.3$) sustain multi-stage spatial grounding and recovery.
+Under the identical adapter and 3D bridge, non-thinking VLMs fail to diagnose contact phases ($47.1\%$ premature resets on 8B; $0.5\%$ $w\!=\!0$ release on Flash). Open-weight thinking VLMs cut premature resets to $8.7$--$11.4\%$ and solve single-stage pouring, while frontier models sustain multi-stage grounding and recovery.
 
 \subsection{Task-Adaptive Division of Labor Between Agent and WAM}
 \begin{figure}[t]

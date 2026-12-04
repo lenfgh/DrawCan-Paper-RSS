@@ -1,21 +1,25 @@
 \begin{table*}[t]
   \centering
   \scriptsize
-  \caption{Offline Prompt-Following Ablations on 14B VPP-2 Across Spatial Redirection (\emph{Goal-Swap}), Relative Travel Toward the Commanded Goal (\emph{Target Shift}), Hand Selection (\emph{Arm-Swap}), and Mid-Chunk Stopping (\emph{Brake-Stop}).}
+  \caption{Offline Prompt-Following Ablations on 14B VPP-2 Across Text Prompts (Part~A), Raw-RGB Overlays (Part~B), and Disentangled Side Channels (Part~C).}
   \label{tab:offline_diagnosis}
-  \setlength{\tabcolsep}{5.0pt}
-  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{4.9pt}
+  \renewcommand{\arraystretch}{1.04}
   \begin{tabular}{@{}lcccccccc@{}}
     \toprule
     \textbf{Variant} & \textbf{Prompt Channel} & \textbf{Frames} & \textbf{Supervision} & \textbf{Spatial Head} & \textbf{Goal-Swap} $\uparrow$ & \textbf{Target Shift} $\uparrow$ & \textbf{Arm-Swap} $\uparrow$ & \textbf{Brake-Stop} $\uparrow$ \\
     \midrule
-    \multicolumn{9}{@{}l}{\emph{Part A: Raw-RGB Overlay Probes ($8$ tasks, $178$ held-out windows)}} \\
-    Native VPP-2 & None (Text) & --- & Pretrained & --- & $0.0\%$ & $0.0\%$ & $40.3\%$ & --- \\
+    \multicolumn{9}{@{}l}{\emph{Part A: Text-Prompt Steering Probes ($8$ tasks, $178$ held-out windows)}} \\
+    Task-Level Text & Text (Task) & --- & Pretrained & --- & $0.0\%$ & $0.0\%$ & $40.3\%$ & --- \\
+    Directional Subgoal Text & Text (Subgoal) & --- & None & --- & \tbd & \tbd & \tbd & \tbd \\
+    Subgoal-FT Text & Text (Subgoal) & --- & Subgoal Demos & --- & \tbd & \tbd & $35.5\%$ & \tbd \\
+    \midrule
+    \multicolumn{9}{@{}l}{\emph{Part B: Raw-RGB Visual Overlay Probes ($8$ tasks, $178$ held-out windows)}} \\
     Zero-Shot Overlay & Raw RGB & $1$ & None & --- & $4.5\%$ & $0.5\%$ & $38.7\%$ & --- \\
     Demo-FT Overlay & Raw RGB & $1$ & Marked Demos & --- & $4.5\%$ & $1.4\%$ & $40.3\%$ & --- \\
     Counterf.\ Overlay & Raw RGB & $1$ & Synth.\ Counterf. & --- & $56.2\%$ & $24.1\%$ & $41.9\%$ & --- \\
     \midrule
-    \multicolumn{9}{@{}l}{\emph{Part B: Disentangled Side-Channel Probes ($35$ tasks, $544$ held-out windows)}} \\
+    \multicolumn{9}{@{}l}{\emph{Part C: Disentangled Side-Channel Probes ($35$ tasks, $544$ held-out windows)}} \\
     Static Side-Channel & Side Canvas & $1$ & Real Counterf. & AvgPool & $20.7\%$ & $7.1\%$ & $69.8\%$ & $0.0\%$ \\
     Pooled Side-Channel & Side Canvas & $17$ & Real Counterf. & AvgPool & $46.5\%$ & $19.4\%$ & $93.3\%$ & $40.1\%$ \\
     \textbf{DrawCan (Ours)} & \textbf{Side Canvas} & \textbf{17} & \textbf{Real Counterf.} & \textbf{Soft-Argmax} & \textbf{91.1\%} & \textbf{74.0\%} & \textbf{100.0\%} & \textbf{83.4\%} \\
@@ -23,5 +27,5 @@
   \end{tabular}
 
   \vspace{1.0pt}
-  \parbox{\textwidth}{\scriptsize \textbf{Setup:} \emph{Target Shift} measures directed single-chunk travel as a percentage of the commanded cross-table target shift ($\Delta u_{\text{pred}}/\Delta u_{\text{cmd}}$). Part~A draws 1-frame 2D marks on raw RGB (1-frame marks lack $\Delta t_{\text{stop}}$); Part~B renders sketches onto a pure-black side canvas (zero RGB change) under real counterfactuals.}
+  \parbox{\textwidth}{\scriptsize \textbf{Setup:} \emph{Target Shift} measures directed single-chunk travel as a percentage of the commanded cross-table shift ($\Delta u_{\text{pred}}/\Delta u_{\text{cmd}}$). Part~A steers clean-RGB VPP-2 via task or stage-subgoal text; Part~B overlays 1-frame 2D marks onto raw RGB; Part~C renders trajectory sketches onto a pure-black side canvas (zero RGB change).}
 \end{table*}

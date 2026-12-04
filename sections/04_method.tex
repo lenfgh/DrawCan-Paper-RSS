@@ -11,9 +11,9 @@
 
 \input{tables/tab2_open40_main}
 
-\subsection{Disentangled Trajectory Canvas and 3D Surface Grounding}
+\subsection{Disentangled Trajectory Canvas and Surface Grounding}
 \label{sec:method_arch}
-Given agent command $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, DrawCan leaves multi-view RGB observations untouched ($\|\Delta I\|_{\infty}\!=\!0$) and renders $\mathcal{G}_t$ onto a separate pure-black 17-frame trajectory canvas $C_t$ aligned with VPP-2's video-action horizon (Fig.~\ref{fig:model_arch}): historical frames $C_{t,0:8}$ project live 16-DoF gripper calipers and vertical plumb stems for visual-proprioceptive grounding, while future frames $C_{t,9:16}$ render minimum-jerk 3D paths toward $\mathcal{G}_t$ with explicit stop markers from frame $8 + \lceil \Delta t_{\text{stop}}/4 \rceil$ onward.
+Given agent command $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, DrawCan leaves multi-view RGB untouched ($\|\Delta I\|_{\infty}\!=\!0$) and renders $\mathcal{G}_t$ onto a separate pure-black 17-frame trajectory canvas $C_t$ aligned with VPP-2's video-action horizon (Fig.~\ref{fig:model_arch}): historical frames $C_{t,0:8}$ project live 16-DoF gripper calipers and vertical plumb stems for visual-proprioceptive grounding, while future frames $C_{t,9:16}$ render minimum-jerk 3D paths toward $\mathcal{G}_t$ with stop markers from frame $8 + \lceil \Delta t_{\text{stop}}/4 \rceil$.
 
 \noindent\textbf{Surface-Consistent 3D Ray Unprojection.}
 Under an angled overhead camera $(K, R_{cw}, o_{\text{cam}})$, projecting 2D clicks $p_{\text{img}}=[u,v]$ on elevated objects or container rims onto $Z_{\text{table}}$ induces severe perspective parallax~\cite{hwang2026hamster3d}. Instead, intersecting camera ray $d = R_{cw} K^{-1}[\tilde{u}, \tilde{v}, 1]^\top$ directly with estimated surface plane $Z = Z_{\text{table}} + h_{\text{surf}}$ gives exact 3D anchor:
@@ -21,7 +21,7 @@ Under an angled overhead camera $(K, R_{cw}, o_{\text{cam}})$, projecting 2D cli
   X_{\text{surf}} = o_{\text{cam}} + \frac{Z_{\text{table}} + h_{\text{surf}} - o_{\text{cam},z}}{d_z}\,d,
   \label{eq:ray_unproj}
 \end{equation}
-from which we reproject desired clearance $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$, tabletop plumb foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$, and planar jaw yaw $\theta_{\text{jaw}}$ onto $C_t$, delegating wrist roll and pitch compliance to the pretrained WAM.
+from which we reproject desired clearance $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$, tabletop plumb foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$, and planar jaw yaw $\theta_{\text{jaw}}$ onto $C_t$, leaving wrist roll/pitch compliance to VPP-2.
 
 \noindent\textbf{Coordinate-Preserving Side-Channel Adapter.}
 Freezing all 14B VPP-2 weights, we attach $178.8\text{M}$ ($0.92\%$) zero-initialized parameters (Fig.~\ref{fig:model_arch}): (i) a blank-subtracted latent residual $(z_C - z_{\text{blank}})$ into the video expert; (ii) spatial cross-attention plus a 2D Spatial Soft-Argmax head (with zero global pooling) that extracts continuous 2D coordinates, frame-to-frame velocities, and stop indicators for all 32 action steps in the action expert; and (iii) a gateable LoRA ($\alpha\!\in\!\{0,1\}$) whose $\alpha\!=\!0$ setting recovers bit-exact native VPP-2.
