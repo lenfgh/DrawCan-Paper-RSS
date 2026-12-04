@@ -4,8 +4,8 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.90\textwidth]{figures/fig3_model_architecture.pdf}
-  \caption{\textbf{DrawCan Architecture and Counterfactual Flow-Matching.} Pure-black trajectory canvases $C_t$ feed three zero-initialized side stems (Spatial Cross-Attention, 2D Spatial Soft-Argmax, and blank-subtracted latent residual $\Delta z$) plus gateable LoRA ($\alpha\!\in\!\{0,1\}$) alongside frozen 14B Video and 2B Action Experts (\emph{top}), driving 10-step ODE velocity blending (\emph{bottom-left}) and same-state counterfactual flow matching (\emph{bottom-right}).}
+  \includegraphics[width=0.85\textwidth]{figures/fig3_model_r9.pdf}
+  \caption{\textbf{DrawCan Architecture and Counterfactual Flow Training.} Pure-black trajectory canvases $C_t$ feed a lightweight side channel (3D Conv spatial grid, 2D Soft-Argmax keypoints, and latent residual $\Delta z_C$) gated by $\alpha\!\in\!\{0,1\}$ alongside frozen Video and Action Experts (\emph{top}), driving gated joint denoising (\emph{bottom-left}) and same-state counterfactual flow matching with brake-lock supervision (\emph{bottom-right}).}
   \label{fig:model_arch}
 \end{figure*}
 
@@ -38,8 +38,8 @@ where $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ aligns 3D displacement directions 
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.88\linewidth]{figures/fig4_agent_harness.pdf}
-  \caption{\textbf{Closed-Loop Agentic Harness.} Distilled task-agnostic physical hand-off principles (\emph{top/middle}) govern iterative subtask planning, trajectory sketching, and rollout-video verification at runtime (\emph{bottom}).}
+  \includegraphics[width=0.94\linewidth]{figures/fig4_harness_r5.pdf}
+  \caption{\textbf{Closed-Loop Agentic Harness and Experience Playbook.} Task-agnostic physical rules distilled from failure rollouts (\emph{top/middle}) govern runtime subgoal planning, trajectory grounding, WAM execution, and visual audit (\emph{bottom}).}
   \label{fig:harness}
 \end{figure}
 
@@ -47,7 +47,7 @@ where $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ aligns 3D displacement directions 
 \label{sec:method_blending}
 At inference, RGB observations are encoded once per chunk; two single-pass video KV prefills---native conditioning ($\alpha\!=\!0$ on atomic skill $\mathcal{I}_{\text{skill}}$) and sketch conditioning ($\alpha\!=\!1$ on $C_t$)---feed 10-step Euler integration in the action expert ($\approx 1.8$\,s/chunk on one RTX~5090):
 \begin{equation}
-  v_t(x_t, \tau_i) = \bigl(1 - w_t(\tau_i)\bigr)\,v_{\text{lang}}(x_t, \tau_i) + w_t(\tau_i)\,v_{\text{vp}}(x_t, \tau_i),
+  v_t(x_t, \tau_i) = w_t(\tau_i)\,v_{\text{vp}}(x_t, \tau_i) + \bigl(1 - w_t(\tau_i)\bigr)\,v_{\text{wam}}(x_t, \tau_i),
   \label{eq:flow_blend}
 \end{equation}
 where $w_t(\tau_i) \in [0,1]$ either holds a constant gain or follows a cosine annealing schedule $w_t(\tau_i) = w_{\text{low}} + (w_{\text{high}} - w_{\text{low}})\frac{1 + \cos(\pi i / 9)}{2}$ from early trajectory routing ($\tau\!\to\!1$) to terminal contact compliance ($\tau\!\to\!0$). Within our closed-loop harness (Fig.~\ref{fig:harness}), $\pi_{\text{agent}}$ maintains a structured subtask plan and state memory across four manipulation phases (\emph{approach, grasp, transport, release}), inspecting rollout videos after every chunk to verify completion or recover from slips while delegating unambiguous contact skills ($w_t\!\to\!0$) and annealing $w_t(\tau)$ near contact.

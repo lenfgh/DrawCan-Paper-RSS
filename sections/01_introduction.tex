@@ -4,8 +4,8 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.93\textwidth]{figures/fig1_hero_overview.pdf}
-  \caption{\textbf{DrawCan System Overview.} Pairing pretrained WAM contact priors (\emph{left}) with closed-loop multimodal planning (\emph{center}) unlocks open-world manipulation (\emph{right}). Agent-grounded trajectory sketches steer a lightweight side channel via dual KV prefill and 10-step ODE velocity hand-off (\emph{center-top}), backed by video verification and a task-ID-free experience playbook (\emph{center-bottom}).}
+  \includegraphics[width=0.92\textwidth]{figures/fig1_main_r10.pdf}
+  \caption{\textbf{DrawCan System Overview.} Combining a pretrained WAM's contact-rich priors (\emph{top-left}) with a multimodal agent's closed-loop planning unlocks open-world manipulation (\emph{bottom-left}). The agent grounds trajectory prompts into a lightweight side channel to blend steered velocity $v_{\text{vp}}$ with native WAM velocity $v_{\text{wam}}$ under scheduled weight $w_t(\tau)$ (\emph{top-right}), governed by video verification and a distilled experience playbook (\emph{bottom-right}).}
   \label{fig:teaser}
 \end{figure*}
 
@@ -13,8 +13,8 @@ Solving an unseen arithmetic puzzle with physical blocks or pouring into a speci
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig2_insight_text_vs_visual.pdf}
-  \caption{\textbf{Core Insight: Text Cannot Steer Pretrained WAMs; Decoupled Visual Sketching Can.} On the same state, \textbf{(a)}~text prompts lack 3D precision and fail on unseen symbols ($0\%$ goal-swap); \textbf{(b)}~raw-RGB 2D overlays distort visual inputs, induce parallax, and suffer from demonstration shortcuts ($4.5\%$ swap); \textbf{(c)}~\textbf{DrawCan} steers via a clean side channel ($91.1\%$ swap) and returns terminal contact to the WAM.}
+  \includegraphics[width=0.96\linewidth]{figures/fig2_insight_r4.pdf}
+  \caption{\textbf{Core Insight: From Text Prompting to Visual Prompting.} Given the same high-level plan on an unseen math task, \textbf{Text Prompting} (\emph{left}) fails to steer the pretrained WAM ($0\%$ goal-swap), drifting to the wrong block; \textbf{Visual Prompting} (\emph{right}, \textbf{DrawCan}) guides coarse spatial routing via a decoupled trajectory canvas ($91.1\%$ swap) before handing fine insertion back to the WAM.}
   \label{fig:insight}
 \end{figure}
 

@@ -1,0 +1,248 @@
+\RequirePackage{fix-cm}
+\documentclass[border=2pt]{standalone}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% =========================================================================
+% Unified Refined AW-0 Academic Palette (100% Identical to fig1_main_r9!)
+% =========================================================================
+\definecolor{cInk}{HTML}{14171A}      % Pure crisp dark ink
+\definecolor{cSub}{HTML}{4A525D}      % Clean dark neutral
+
+% 1. Periwinkle Slate Blue (Top Deck: Experience Distillation)
+\definecolor{cTopBg}{HTML}{E3EDF9}
+\definecolor{cTopBd}{HTML}{789ECB}
+\definecolor{cTopTx}{HTML}{335E90}
+
+% 2. Botanical Sage Green (Middle Deck: Experience Playbook)
+\definecolor{cMidBg}{HTML}{E2F0DC}
+\definecolor{cMidBd}{HTML}{82B373}
+\definecolor{cMidTx}{HTML}{356130}
+
+% 3. Wisteria Violet (WAM Rollout)
+\definecolor{cLavBg}{HTML}{ECE2F8}
+\definecolor{cLavBd}{HTML}{A286C7}
+\definecolor{cLavTx}{HTML}{5E4187}
+
+% 4. Warm Golden Ochre (Bottom Deck: Runtime Harness)
+\definecolor{cBotBg}{HTML}{FBF4E4}
+\definecolor{cBotBd}{HTML}{C69D53}
+\definecolor{cBotTx}{HTML}{946A24}
+
+% Clean Neutral Accents (Identical to fig1_main_r9)
+\definecolor{cBarBg}{HTML}{ECEEF1}
+\definecolor{cBarBd}{HTML}{9AA3AE}
+\definecolor{cAgyBlue}{HTML}{2B5B94}
+\definecolor{cCurveGreen}{HTML}{2E7D32}
+\definecolor{cIce}{HTML}{326996}
+\definecolor{cRed}{HTML}{C2492B}
+
+% Official Multicolor Google Antigravity Logo
+\newcommand{\antigravitylogo}[3]{%
+  \node[inner sep=0pt] at (#1,#2) {\includegraphics[height=#3cm]{assets_new/antigravity_logo.png}};%
+}
+
+% Crisp 6-axis Snowflake icon (Frozen WAM)
+\newcommand{\snowflake}[3]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \foreach \ang in {0,60,120,180,240,300} {
+      \draw[cIce, line width=0.65pt, line cap=round] (0,0) -- (\ang:1.0);
+      \draw[cIce, line width=0.48pt, line cap=round] (\ang:0.58) -- +({\ang+38}:0.32);
+      \draw[cIce, line width=0.48pt, line cap=round] (\ang:0.58) -- +({\ang-38}:0.32);
+    }
+  \end{scope}%
+}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >= {Stealth[length=1.85mm, width=1.32mm]},
+    deck/.style={rounded corners=5.2pt, line width=1.0pt},
+    card/.style={rounded corners=4pt, line width=0.8pt, fill=white},
+    pill/.style={rounded corners=3.0pt, line width=0.68pt}
+]
+
+% Canvas: 14.80 cm x 9.95 cm (Generous Inter-Deck Gap so "Distill" Never Touches Any Border!)
+\fill[white] (0,0) rectangle (14.80, 9.95);
+
+% =========================================================================
+% DECK 1 (TOP, y = 7.34 .. 9.86): OFFLINE EXPERIENCE DISTILLATION
+% =========================================================================
+\draw[deck, draw=cTopBd, fill=cTopBg!75] (0.08, 7.34) rectangle (14.72, 9.86);
+\node[anchor=north east, font=\fontsize{8.8}{9.5}\selectfont\bfseries, text=cTopTx, align=right] at (14.48, 9.70)
+  {EXPERIENCE\\DISTILLATION};
+
+% 1A. Left Card: Failure Rollouts
+\draw[card, draw=cTopBd] (0.28, 7.52) rectangle (3.92, 9.68);
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cInk] at (2.10, 9.40)
+  {Failure Rollouts};
+
+% Back image: Overhead camera
+\node[inner sep=0pt] at (1.68, 8.46)
+  {\includegraphics[width=2.12cm,height=1.22cm]{assets_new/init_classify_objects.png}};
+\draw[cBarBd, line width=0.5pt] (0.62, 7.85) rectangle (2.74, 9.07);
+
+% Front offset image: Wrist close-up with white frame
+\fill[white, rounded corners=1.5pt] (2.00, 7.68) rectangle (3.66, 8.70);
+\node[inner sep=0pt] at (2.83, 8.19)
+  {\includegraphics[width=1.56cm,height=0.92cm]{assets_new/wristL_classify_objects.png}};
+\draw[cTopBd, line width=0.6pt, rounded corners=1.2pt] (2.05, 7.73) rectangle (3.61, 8.65);
+
+% Muted editorial failure indicator badge
+\fill[cRed, draw=white, line width=0.5pt] (3.58, 8.62) circle[radius=0.16cm];
+\draw[white, line width=0.75pt, line cap=round] (3.51, 8.55) -- (3.65, 8.69);
+\draw[white, line width=0.75pt, line cap=round] (3.51, 8.69) -- (3.65, 8.55);
+
+% 1B. Middle Stacked Card: Failure Diagnosis Agent
+\draw[card, draw=cTopBd!75, fill=white!94!cTopBg] (4.62, 7.66) rectangle (9.84, 9.72);
+\draw[card, draw=cTopBd] (4.46, 7.52) rectangle (9.68, 9.58);
+
+\antigravitylogo{4.98}{9.24}{0.42}
+\node[anchor=west, font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cInk] at (5.32, 9.24)
+  {Failure Diagnosis Agent};
+
+% 3 Crisp High-Level Summary Pills
+\draw[pill, draw=cTopBd!85, fill=cTopBg!60] (4.70, 8.56) rectangle (9.44, 8.92);
+\fill[cTopTx] (4.96, 8.74) circle[radius=0.055cm];
+\node[anchor=west, font=\fontsize{6.9}{7.4}\selectfont\bfseries, text=cInk] at (5.14, 8.74)
+  {Visual Failure Attribution};
+
+\draw[pill, draw=cTopBd!85, fill=cTopBg!60] (4.70, 8.10) rectangle (9.44, 8.46);
+\fill[cTopTx] (4.96, 8.28) circle[radius=0.055cm];
+\node[anchor=west, font=\fontsize{6.9}{7.4}\selectfont\bfseries, text=cInk] at (5.14, 8.28)
+  {Physical Root-Cause Analysis};
+
+\draw[pill, draw=cTopBd!85, fill=cTopBg!60] (4.70, 7.64) rectangle (9.44, 8.00);
+\fill[cTopTx] (4.96, 7.82) circle[radius=0.055cm];
+\node[anchor=west, font=\fontsize{6.9}{7.4}\selectfont\bfseries, text=cInk] at (5.14, 7.82)
+  {Cross-Task Rule Synthesis};
+
+% 1C. Right Card: Task-Agnostic Filter
+\draw[card, draw=cTopBd] (10.28, 7.72) rectangle (14.48, 8.70);
+\fill[cTopTx] (10.66, 8.37) -- (11.02, 8.37) -- (10.88, 8.18) -- (10.88, 8.02) -- (10.80, 8.02) -- (10.80, 8.18) -- cycle;
+\node[anchor=west, font=\fontsize{7.6}{8.2}\selectfont\bfseries, text=cInk] at (11.12, 8.21)
+  {Task-Agnostic Filter};
+
+% Deck 1 Horizontal Arrows
+\draw[->, cInk!85, line width=0.95pt] (3.92, 8.54) -- (4.46, 8.54);
+\draw[->, cInk!85, line width=0.95pt] (9.68, 8.21) -- (10.28, 8.21);
+
+% Clean Non-Overlapping "Distill" Arrow & Label in Open White Channel (y = 6.66 .. 7.34)! (#2 Fixed!)
+\draw[->, cCurveGreen, line width=1.05pt] (12.38, 7.72) -- (12.38, 6.66);
+\node[anchor=west, font=\fontsize{6.8}{7.3}\selectfont\bfseries, text=cMidTx] at (12.50, 7.01)
+  {Distill};
+
+% =========================================================================
+% DECK 2 (MIDDLE, y = 3.82 .. 6.66): EXPERIENCE PLAYBOOK
+% Botanical Sage Green Identical to fig1_main_r9!
+% =========================================================================
+\draw[deck, draw=cMidBd, fill=cMidBg!75] (0.08, 3.82) rectangle (14.72, 6.66);
+\node[anchor=north west, font=\fontsize{8.8}{9.5}\selectfont\bfseries, text=cMidTx] at (0.30, 6.52)
+  {EXPERIENCE PLAYBOOK};
+
+% Left 3x2 Diverse Scene Mosaic
+\draw[rounded corners=3.5pt, draw=cMidBd, fill=white, line width=0.75pt] (0.28, 3.98) rectangle (5.68, 6.02);
+% Row 1
+\node[inner sep=0pt] at (1.22, 5.50) {\includegraphics[width=1.68cm,height=0.92cm]{assets_new/clean_pour_liquid_into_cup.png}};
+\node[inner sep=0pt] at (2.98, 5.50) {\includegraphics[width=1.68cm,height=0.92cm]{assets_new/clean_solve_equation.png}};
+\node[inner sep=0pt] at (4.74, 5.50) {\includegraphics[width=1.68cm,height=0.92cm]{assets_new/clean_push_T.png}};
+% Row 2
+\node[inner sep=0pt] at (1.22, 4.50) {\includegraphics[width=1.68cm,height=0.92cm]{assets_new/clean_classify_objects.png}};
+\node[inner sep=0pt] at (2.98, 4.50) {\includegraphics[width=1.68cm,height=0.92cm]{assets_new/clean_stack_blocks.png}};
+\node[inner sep=0pt] at (4.74, 4.50) {\includegraphics[width=1.68cm,height=0.92cm]{assets_new/clean_cover_blocks.png}};
+
+% Callout dashed lines from Mosaic -> Structured Playbook Card
+\draw[cMidTx!80, densely dashed, line width=0.75pt] (5.68, 5.84) -- (6.24, 6.02);
+\draw[cMidTx!80, densely dashed, line width=0.75pt] (5.68, 4.16) -- (6.24, 3.98);
+
+% Right Structured Playbook Card: 4 High-Level Embodied Modules
+\draw[card, draw=cMidBd, line width=0.85pt] (6.24, 3.98) rectangle (14.48, 6.02);
+
+\draw[pill, draw=cMidBd, fill=cMidBg!65] (6.46, 5.08) rectangle (10.26, 5.82);
+\node[font=\fontsize{7.1}{7.7}\selectfont\bfseries, text=cInk] at (8.36, 5.45)
+  {Authority Scheduling};
+
+\draw[pill, draw=cMidBd, fill=cMidBg!65] (10.46, 5.08) rectangle (14.26, 5.82);
+\node[font=\fontsize{7.1}{7.7}\selectfont\bfseries, text=cInk] at (12.36, 5.45)
+  {3D Grasp \& Hull Geometry};
+
+\draw[pill, draw=cMidBd, fill=cMidBg!65] (6.46, 4.18) rectangle (10.26, 4.92);
+\node[font=\fontsize{7.1}{7.7}\selectfont\bfseries, text=cInk] at (8.36, 4.55)
+  {Anti-Stall \& Slip Recovery};
+
+\draw[pill, draw=cMidBd, fill=cMidBg!65] (10.46, 4.18) rectangle (14.26, 4.92);
+\node[font=\fontsize{7.1}{7.7}\selectfont\bfseries, text=cInk] at (12.36, 4.55)
+  {Dynamic \& Horizon Planning};
+
+% =========================================================================
+% FROZEN PLAYBOOK DIVIDER PILL (Symmetric Channel y = 2.98 .. 3.82)
+% =========================================================================
+\draw[cBarBd, densely dashed, line width=0.8pt] (0.16, 3.40) -- (14.64, 3.40);
+\draw[rounded corners=8pt, draw=cMidBd, fill=white, line width=0.9pt] (4.82, 3.12) rectangle (9.98, 3.68);
+% Crisp Padlock Icon
+\fill[cMidTx, rounded corners=0.8pt] (5.24, 3.23) rectangle (5.52, 3.45);
+\draw[cMidTx, line width=0.85pt] (5.29, 3.45) arc[start angle=180, end angle=0, radius=0.09cm];
+\node[anchor=west, font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cMidTx] at (5.66, 3.40)
+  {Frozen Experience Playbook};
+
+% =========================================================================
+% DECK 3 (BOTTOM, y = 0.08 .. 2.98): CLOSED-LOOP RUNTIME HARNESS
+% Warm Golden Ochre Identical to fig1_main_r9 + Zero "1./2./3./4." Numbers (#1)!
+% =========================================================================
+\draw[deck, draw=cBotBd, fill=cBotBg] (0.08, 0.08) rectangle (14.72, 2.98);
+\node[anchor=north west, font=\fontsize{8.8}{9.5}\selectfont\bfseries, text=cBotTx] at (0.30, 2.84)
+  {RUNTIME HARNESS};
+
+% Highlighted Repeating Closed-Loop Chunk Container (Clean White Fill for Crisp Contrast!)
+\draw[rounded corners=5pt, draw=cBotBd, fill=white!85!cBotBg, densely dashed, line width=0.8pt]
+  (3.68, 0.20) rectangle (14.54, 2.84);
+
+% --- Box 3A (Outside Loop, t = 0): Subgoal Plan (No "1." Numbering!) ---
+\draw[card, draw=cBotBd, line width=0.85pt] (0.28, 1.04) rectangle (3.18, 1.98);
+\node[font=\fontsize{7.9}{8.5}\selectfont\bfseries, text=cInk] at (1.73, 1.51)
+  {Subgoal Plan};
+
+% --- Box 3B (Focal Primary Card): 4D Grounding (No "2." Numbering!) ---
+\draw[card, draw=cTopBd, line width=0.95pt] (3.92, 1.04) rectangle (7.28, 1.98);
+\antigravitylogo{4.52}{1.51}{0.40}
+\node[anchor=west, font=\fontsize{7.9}{8.5}\selectfont\bfseries, text=cInk] at (4.86, 1.51)
+  {4D Grounding};
+
+% --- Box 3C (Frozen WAM Execution Card): WAM Rollout (No "3." Numbering, Wisteria Violet!) ---
+\draw[card, draw=cLavBd, fill=cLavBg, line width=0.9pt] (7.84, 1.04) rectangle (10.84, 1.98);
+\snowflake{8.40}{1.51}{0.15}
+\node[anchor=west, font=\fontsize{7.9}{8.5}\selectfont\bfseries, text=cInk] at (8.68, 1.51)
+  {WAM Rollout};
+
+% --- Box 3D (Focal Verification Card): Visual Audit (No "4." Numbering!) ---
+\draw[card, draw=cTopBd, line width=0.95pt] (11.40, 1.04) rectangle (14.34, 1.98);
+\antigravitylogo{12.04}{1.51}{0.40}
+\node[anchor=west, font=\fontsize{7.9}{8.5}\selectfont\bfseries, text=cInk] at (12.38, 1.51)
+  {Visual Audit};
+
+% Forward Execution Arrows (y = 1.51)
+\draw[->, cInk, line width=0.95pt] (3.18, 1.51) -- (3.92, 1.51);
+\draw[->, cAgyBlue, line width=0.95pt] (7.28, 1.51) -- (7.84, 1.51);
+\draw[->, cLavTx, line width=0.95pt] (10.84, 1.51) -- (11.40, 1.51);
+
+% Top Closed-Loop Channel (y = 2.42): Normal Subgoal Progression
+\draw[->, cCurveGreen, line width=1.0pt, rounded corners=3pt]
+  (12.87, 1.98) -- (12.87, 2.42) -- (5.60, 2.42) -- (5.60, 1.98);
+\draw[pill, draw=cMidBd, fill=cMidBg!85] (7.36, 2.21) rectangle (11.10, 2.63);
+\node[font=\fontsize{6.6}{7.1}\selectfont\bfseries, text=cInk] at (9.23, 2.42)
+  {Subgoal Done $\to$ Next Subgoal};
+
+% Bottom Closed-Loop Channel (y = 0.56): Anomaly Recovery
+\draw[->, cBotTx, line width=1.0pt, densely dashed, rounded corners=3pt]
+  (12.87, 1.04) -- (12.87, 0.56) -- (5.60, 0.56) -- (5.60, 1.04);
+\draw[pill, draw=cBotBd, fill=cBotBg] (7.72, 0.35) rectangle (10.74, 0.77);
+\node[font=\fontsize{6.6}{7.1}\selectfont\bfseries, text=cInk] at (9.23, 0.56)
+  {Anomaly $\to$ Re-Ground};
+
+\end{tikzpicture}
+\end{document}

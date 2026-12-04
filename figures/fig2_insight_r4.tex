@@ -1,0 +1,124 @@
+\RequirePackage{fix-cm}
+\documentclass[border=2pt]{standalone}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% =========================================================================
+% Unified Refined AW-0 Academic Palette (Matched to fig1_main_r10, fig3_model_r9, fig4_harness_r5)
+% =========================================================================
+\definecolor{cInk}{HTML}{14171A}
+\definecolor{cSub}{HTML}{4A525D}
+
+% Warm Academic Terracotta / Crimson (Left: Failure Mode — Zero Neon Glare)
+\definecolor{cRedBg}{HTML}{F9E8E6}
+\definecolor{cRedBd}{HTML}{CC7A70}
+\definecolor{cRedTx}{HTML}{A6362A}
+
+% Botanical Sage Green (Right: 4D Visual Prompting — Exact Match to Fig 1/3/4)
+\definecolor{cSageBg}{HTML}{E2F0DC}
+\definecolor{cSageBd}{HTML}{82B373}
+\definecolor{cSageTx}{HTML}{356130}
+
+% Clean Neutral Bar (Top Agent Plan Bar — Exact Match to Fig 1/3/4)
+\definecolor{cBarBg}{HTML}{ECEEF1}
+\definecolor{cBarBd}{HTML}{9AA3AE}
+\definecolor{cAgyBlue}{HTML}{2B5B94}
+\definecolor{cCurveGreen}{HTML}{2E7D32}
+
+% Official Multicolor Google Antigravity Logo
+\newcommand{\antigravitylogo}[3]{%
+  \node[inner sep=0pt] at (#1,#2) {\includegraphics[height=#3cm]{assets_new/antigravity_logo.png}};%
+}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >= {Stealth[length=2.0mm, width=1.4mm]},
+    colcard/.style={rounded corners=5pt, line width=0.95pt},
+    pill/.style={rounded corners=3.2pt, line width=0.70pt}
+]
+
+% Compact Clean Single-Column Insight Figure: 12.00 cm x 6.65 cm
+\fill[white] (0,0) rectangle (12.00, 6.65);
+
+% =========================================================================
+% SHARED TOP AGENT BAR (with Official Multicolor Antigravity Logo!)
+% =========================================================================
+\draw[rounded corners=4.5pt, draw=cBarBd, fill=cBarBg!70, line width=0.85pt] (0.50, 5.72) rectangle (11.50, 6.54);
+\antigravitylogo{1.14}{6.13}{0.52}
+\node[anchor=west, font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cInk] at (1.58, 6.13)
+  {Agent Plan: \normalfont\fontsize{7.7}{8.4}\selectfont ``Solve $[?]\div 4 = 0$ $\;\Rightarrow\;$ Pick `0' and insert into $[?]$''};
+
+% Branching arrows down into the two interface paradigms
+\draw[->, cRedTx, line width=0.95pt] (3.55, 5.72) -- (2.95, 5.34);
+\draw[->, cSageTx, line width=0.95pt] (8.45, 5.72) -- (9.05, 5.34);
+
+% =========================================================================
+% LEFT COLUMN (x = 0.08 .. 5.82): TEXT PROMPTING
+% =========================================================================
+\draw[colcard, draw=cRedBd, fill=white] (0.08, 0.08) rectangle (5.82, 5.34);
+\fill[cRedBg, rounded corners=4pt] (0.14, 4.78) rectangle (5.76, 5.28);
+\node[font=\fontsize{8.8}{9.4}\selectfont\bfseries, text=cRedTx] at (2.95, 5.03)
+  {Text Prompting};
+
+% Clean Interface Pill
+\draw[pill, draw=cRedBd, fill=cRedBg!35] (0.30, 4.14) rectangle (5.60, 4.64);
+\node[font=\fontsize{7.5}{8.2}\selectfont\bfseries, text=cInk] at (2.95, 4.39)
+  {Prompt: ``Pick the `0' ring''};
+
+% Matched Scene Image + Smooth Vector Drift Trajectory
+\begin{scope}[shift={(0.36, 0.98)}]
+  \node[anchor=south west, inner sep=0pt] at (0,0)
+    {\includegraphics[width=5.18cm,height=2.98cm]{assets_new/round_obs_head_math.png}};
+  \draw[white, line width=2.5pt] (1.28, 1.00) .. controls (1.68, 1.18) and (1.96, 1.24) .. (2.18, 1.25);
+  \draw[->, cRedTx, line width=1.55pt, densely dashed] (1.28, 1.00) .. controls (1.68, 1.18) and (1.96, 1.24) .. (2.18, 1.25);
+  \draw[cRedTx, line width=1.2pt, fill=cRedBg!65] (2.26, 1.25) circle[radius=0.16cm];
+  \fill[cRedTx, rounded corners=2.4pt] (2.06, 2.24) rectangle (4.72, 2.66);
+  \node[font=\fontsize{6.2}{6.6}\selectfont\bfseries, text=white] at (3.39, 2.45) {Drifts to wrong block};
+\end{scope}
+
+% Bottom Takeaway
+\draw[pill, draw=cRedBd, fill=cRedBg!45] (0.30, 0.24) rectangle (5.60, 0.80);
+\node[font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cRedTx] at (2.95, 0.52)
+  {$\times$~WAM Fails to Follow};
+
+% =========================================================================
+% RIGHT COLUMN (x = 6.18 .. 11.92): 4D VISUAL PROMPTING (OURS)
+% =========================================================================
+\draw[colcard, draw=cSageBd, fill=white, line width=1.05pt] (6.18, 0.08) rectangle (11.92, 5.34);
+\fill[cSageBg, rounded corners=4pt] (6.24, 4.78) rectangle (11.86, 5.28);
+\node[font=\fontsize{8.8}{9.4}\selectfont\bfseries, text=cSageTx] at (9.05, 5.03)
+  {4D Visual Prompting (Ours)};
+
+% Clean Interface Pill w/ Actual 4D Canvas
+\draw[pill, draw=cSageBd, fill=cSageBg!35] (6.40, 4.14) rectangle (11.70, 4.64);
+\node[inner sep=0pt, draw=cSageTx!80, line width=0.45pt] at (7.42, 4.39)
+  {\includegraphics[width=0.96cm,height=0.38cm]{assets_new/canvas_s2.png}};
+\node[anchor=west, font=\fontsize{7.5}{8.2}\selectfont\bfseries, text=cInk] at (8.06, 4.39)
+  {4D Trajectory Canvas};
+
+% Matched Scene Image + Smooth Vector 3D Guided Arc
+\begin{scope}[shift={(6.46, 0.98)}]
+  \node[anchor=south west, inner sep=0pt] at (0,0)
+    {\includegraphics[width=5.18cm,height=2.98cm]{assets_new/round_obs_head_math.png}};
+  \draw[white, line width=2.5pt] (1.28, 1.00) .. controls (1.26, 1.44) and (1.42, 1.66) .. (1.58, 1.72);
+  \draw[->, cAgyBlue, line width=1.55pt] (1.28, 1.00) .. controls (1.26, 1.44) and (1.42, 1.66) .. (1.58, 1.72);
+  \draw[white, line width=2.5pt] (1.58, 1.72) .. controls (1.70, 2.08) and (1.84, 2.08) .. (1.95, 1.88);
+  \draw[->, cCurveGreen, line width=1.55pt] (1.58, 1.72) .. controls (1.70, 2.08) and (1.84, 2.08) .. (1.95, 1.88);
+  \draw[cCurveGreen, line width=1.2pt, fill=cSageBg!75] (1.95, 1.86) circle[radius=0.16cm];
+  \fill[cSageTx, rounded corners=2.4pt] (1.98, 2.24) rectangle (4.86, 2.66);
+  \node[font=\fontsize{6.2}{6.6}\selectfont\bfseries, text=white] at (3.42, 2.45) {Routes `0' $\to$ Fine Insertion};
+\end{scope}
+
+% Bottom Takeaway
+\draw[pill, draw=cSageBd, fill=cSageBg!45] (6.40, 0.24) rectangle (11.70, 0.80);
+\node[font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cSageTx] at (9.05, 0.52)
+  {$\checkmark$~Follows Intent \& Fine Contact};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,433 @@
+\RequirePackage{fix-cm}
+\documentclass[border=2pt]{standalone}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shadows}
+
+% =========================================================================
+% Refined AW-0 Academic Palette (4 Distinct Hues + Pure White Contrast!)
+% =========================================================================
+\definecolor{cInk}{HTML}{14171A}      % Pure crisp dark ink
+\definecolor{cSub}{HTML}{4A525D}      % Clean dark neutral
+
+% 1. Botanical Sage Green
+\definecolor{cSageBg}{HTML}{E2F0DC}
+\definecolor{cSageBd}{HTML}{82B373}
+\definecolor{cSageTx}{HTML}{356130}
+
+% 2. Periwinkle Slate Blue
+\definecolor{cLeftBg}{HTML}{E3EDF9}
+\definecolor{cLeftBd}{HTML}{789ECB}
+\definecolor{cLeftTx}{HTML}{335E90}
+
+\definecolor{cSkyBg}{HTML}{E3EDF9}
+\definecolor{cSkyBd}{HTML}{789ECB}
+\definecolor{cSkyTx}{HTML}{335E90}
+
+% 3. Wisteria Violet
+\definecolor{cLavBg}{HTML}{ECE2F8}
+\definecolor{cLavBd}{HTML}{A286C7}
+\definecolor{cLavTx}{HTML}{5E4187}
+
+\definecolor{cRightBg}{HTML}{EFE7F9}
+\definecolor{cRightBd}{HTML}{997CC0}
+\definecolor{cRightTx}{HTML}{5A3D82}
+
+% 4. Warm Golden Ochre
+\definecolor{cHarBg}{HTML}{FBF4E4}
+\definecolor{cHarBd}{HTML}{C69D53}
+\definecolor{cHarTx}{HTML}{946A24}
+
+% Clean Neutral Bar
+\definecolor{cBarBg}{HTML}{ECEEF1}
+\definecolor{cBarBd}{HTML}{9AA3AE}
+
+% Crisp High-Legibility Curve & Icon Colors
+\definecolor{cAgyBlue}{HTML}{2B5B94}
+\definecolor{cCurveGreen}{HTML}{2E7D32}
+\definecolor{cCurveBlue}{HTML}{2B6299}
+\definecolor{cCurveGold}{HTML}{C97A16}
+\definecolor{cCurveViolet}{HTML}{6A3E9C}
+\definecolor{cIce}{HTML}{326996}
+\definecolor{cFire}{HTML}{C2492B}
+
+% Official Multicolor Google Antigravity Logo
+\newcommand{\antigravitylogo}[3]{%
+  \node[inner sep=0pt] at (#1,#2) {\includegraphics[height=#3cm]{assets_new/antigravity_logo.png}};%
+}
+
+% Crisp Snowflake Icon
+\newcommand{\snowflake}[3]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \foreach \ang in {0,60,120,180,240,300} {
+      \draw[cIce, line width=0.65pt, line cap=round] (0,0) -- (\ang:1.0);
+      \draw[cIce, line width=0.48pt, line cap=round] (\ang:0.58) -- +({\ang+38}:0.32);
+      \draw[cIce, line width=0.48pt, line cap=round] (\ang:0.58) -- +({\ang-38}:0.32);
+    }
+  \end{scope}%
+}
+
+% Clean Crisp Flame Icon
+\newcommand{\flameicon}[3]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \fill[cFire]
+      (0,-0.92) .. controls (0.74,-0.92) and (0.90,-0.16) .. (0.44,0.44)
+                .. controls (0.30,0.18) and (0.16,0.14) .. (0.20,0.50)
+                .. controls (0.22,0.76) and (0.02,0.96) .. (-0.06,1.02)
+                .. controls (-0.12,0.66) and (-0.42,0.46) .. (-0.56,0.12)
+                .. controls (-0.84,-0.30) and (-0.66,-0.92) .. (0,-0.92) -- cycle;
+    \fill[white!25!cHarBg]
+      (0,-0.78) .. controls (0.32,-0.78) and (0.36,-0.32) .. (0.10,0.06)
+                .. controls (-0.04,-0.12) and (-0.16,-0.08) .. (-0.20,0.14)
+                .. controls (-0.36,-0.24) and (-0.30,-0.78) .. (0,-0.78) -- cycle;
+  \end{scope}%
+}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >= {Stealth[length=1.85mm, width=1.32mm]},
+    panel/.style={rounded corners=5pt, line width=1.05pt, fill=white},
+    subpill/.style={rounded corners=3.0pt, line width=0.7pt},
+    modbox/.style={rounded corners=4.0pt, line width=0.8pt}
+]
+
+% Flagship Double-Column Hero Canvas: 24.00 cm x 11.80 cm
+\fill[white] (0,0) rectangle (24.00, 11.80);
+
+% =========================================================================
+% LEFT COLUMN STACKED (x = 0.08 .. 5.16):
+% TOP = Pretrained WAM Priors, BOTTOM = Unlocked Capabilities
+% =========================================================================
+
+% --- LEFT-TOP (y = 6.06 .. 11.72): Pretrained WAM Priors ---
+\draw[panel, draw=cLeftBd] (0.08, 6.06) rectangle (5.16, 11.72);
+\node[font=\fontsize{10.2}{11.0}\selectfont\bfseries, text=cLeftTx] at (2.62, 11.35)
+  {Pretrained WAM Priors};
+
+\draw[subpill, draw=cLeftBd!85, fill=cLeftBg] (0.28, 10.64) rectangle (4.96, 11.02);
+\node[font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cInk] at (2.62, 10.83)
+  {Contact-Rich Skills};
+
+\node[inner sep=0pt] at (1.42, 9.65) {\includegraphics[width=2.24cm,height=1.62cm]{assets_new/clean_pour_liquid_into_cup.png}};
+\node[inner sep=0pt] at (3.82, 9.65) {\includegraphics[width=2.24cm,height=1.62cm]{assets_new/clean_stack_blocks.png}};
+
+\draw[subpill, draw=cHarBd!85, fill=cHarBg] (0.28, 8.26) rectangle (4.96, 8.64);
+\node[font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cInk] at (2.62, 8.45)
+  {Wrist Contact Perception};
+
+\node[inner sep=0pt] at (1.42, 7.25) {\includegraphics[width=2.24cm,height=1.62cm]{assets_new/wristL_push_T.png}};
+\node[inner sep=0pt] at (3.82, 7.25) {\includegraphics[width=2.24cm,height=1.62cm]{assets_new/wristR_build_tower.png}};
+
+% --- LEFT-BOTTOM (y = 0.08 .. 5.76): Unlocked Capabilities ---
+\draw[panel, draw=cRightBd] (0.08, 0.08) rectangle (5.16, 5.76);
+\node[font=\fontsize{10.2}{11.0}\selectfont\bfseries, text=cRightTx] at (2.62, 5.39)
+  {Unlocked Capabilities};
+
+\draw[subpill, draw=cLeftBd!85, fill=cLeftBg] (0.28, 4.68) rectangle (4.96, 5.06);
+\node[font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cInk] at (2.62, 4.87)
+  {Open-World Reasoning};
+
+\node[inner sep=0pt] at (1.42, 3.69) {\includegraphics[width=2.24cm,height=1.62cm]{assets_new/clean_general_pickup.png}};
+\node[inner sep=0pt] at (3.82, 3.69) {\includegraphics[width=2.24cm,height=1.62cm]{assets_new/clean_solve_equation.png}};
+
+\draw[subpill, draw=cHarBd!85, fill=cHarBg] (0.28, 2.30) rectangle (4.96, 2.68);
+\node[font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cInk] at (2.62, 2.49)
+  {Instance Disambiguation};
+
+\node[inner sep=0pt] at (1.42, 1.29) {\includegraphics[width=2.24cm,height=1.62cm]{assets_new/clean_classify_objects_by_language.png}};
+\node[inner sep=0pt] at (3.82, 1.29) {\includegraphics[width=2.24cm,height=1.62cm]{assets_new/clean_cover_blocks.png}};
+
+% =========================================================================
+% RIGHT-TOP PANEL (x = 5.40 .. 23.92, y = 4.72 .. 11.72, height = 7.00 cm):
+% CONCISE TITLE (#2: "DrawCan Framework") + "Vision & Skill" (#3)
+% =========================================================================
+\draw[panel, draw=cSageTx!75] (5.40, 4.72) rectangle (23.92, 11.72);
+\node[font=\fontsize{11.0}{11.8}\selectfont\bfseries, text=cSageTx] at (14.66, 11.36)
+  {DrawCan Framework};
+
+% --- Col 1 (x = 5.62 .. 8.08, y = 5.60 .. 10.44): Scene & Goal ---
+\draw[modbox, draw=cBarBd, fill=white] (5.62, 5.60) rectangle (8.08, 10.44);
+\node[font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cInk] at (6.85, 10.12)
+  {Scene \& Goal};
+
+\node[inner sep=0pt] at (6.58, 8.92)
+  {\includegraphics[width=1.72cm,height=1.22cm]{assets_new/round_obs_head_math.png}};
+\draw[cBarBd, line width=0.5pt] (5.72, 8.31) rectangle (7.44, 9.53);
+
+\fill[white, rounded corners=1.2pt] (6.62, 7.46) rectangle (7.96, 8.48);
+\node[inner sep=0pt] at (7.29, 7.97)
+  {\includegraphics[width=1.24cm,height=0.92cm]{assets_new/wristL_solve_equation.png}};
+\draw[cLeftBd, line width=0.6pt, rounded corners=1pt] (6.66, 7.50) rectangle (7.92, 8.44);
+
+\draw[subpill, draw=cBarBd, fill=cBarBg!60] (5.74, 5.84) rectangle (7.96, 6.62);
+\node[font=\fontsize{7.0}{7.6}\selectfont\bfseries, text=cInk] at (6.85, 6.23)
+  {``Solve $[?]\div 4 = 0$''};
+
+% --- Col 2 (x = 8.54 .. 11.02, y = 5.60 .. 10.44): Multimodal Agent ---
+\draw[modbox, draw=cLeftBd, fill=white, line width=0.95pt] (8.54, 5.60) rectangle (11.02, 10.44);
+\antigravitylogo{9.78}{9.28}{0.82}
+\node[font=\fontsize{8.6}{9.2}\selectfont\bfseries, text=cInk, align=center] at (9.78, 8.10)
+  {Multimodal\\Agent};
+\draw[subpill, draw=cLeftBd, fill=cLeftBg!85] (8.70, 5.84) rectangle (10.86, 6.62);
+\node[font=\fontsize{6.9}{7.4}\selectfont\bfseries, text=cInk, align=center] at (9.78, 6.23)
+  {Plan $\cdot$ Ground\\Schedule $w_t$};
+
+\draw[->, cInk, line width=0.95pt] (8.08, 8.02) -- (8.54, 8.02);
+
+% --- Col 3 (x = 11.48 .. 13.84, y = 5.60 .. 10.44): 3 Vertically Aligned Inputs ---
+% Tier 1 Input: 4D Visual Prompt
+\draw[modbox, draw=cSageBd, fill=white] (11.48, 8.96) rectangle (13.84, 10.44);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cSageTx] at (12.66, 10.18)
+  {4D Prompt};
+\node[inner sep=0pt] at (12.52, 9.60)
+  {\includegraphics[width=1.62cm,height=0.70cm]{assets_new/canvas_s0.png}};
+\node[inner sep=0pt] at (12.80, 9.42)
+  {\includegraphics[width=1.62cm,height=0.70cm]{assets_new/canvas_s1.png}};
+
+% Tier 2 Input: Vision & Skill (#3: Replaced raw "RGB & Skill" w/ cleaner "Vision & Skill"!)
+\draw[modbox, draw=cSkyBd, fill=white] (11.48, 7.28) rectangle (13.84, 8.76);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cSkyTx] at (12.66, 8.50)
+  {Vision \& Skill};
+\node[inner sep=0pt] at (12.16, 7.80)
+  {\includegraphics[width=1.00cm,height=0.70cm]{assets_new/round_obs_head_math.png}};
+\draw[subpill, draw=cBarBd, fill=cBarBg!75] (12.76, 7.48) rectangle (13.68, 8.12);
+\node[font=\fontsize{6.9}{7.4}\selectfont\bfseries, text=cInk] at (13.22, 7.80)
+  {``pick''};
+
+% Tier 3 Input: State & Noise
+\draw[modbox, draw=cLavBd, fill=white] (11.48, 5.60) rectangle (13.84, 7.08);
+\node[font=\fontsize{7.4}{8.0}\selectfont\bfseries, text=cLavTx] at (12.66, 6.82)
+  {State \& Noise};
+\draw[subpill, draw=cBarBd, fill=cBarBg!65] (11.64, 5.80) rectangle (12.58, 6.46);
+\node[font=\fontsize{6.8}{7.3}\selectfont\bfseries, text=cInk] at (12.11, 6.13)
+  {$q_t$};
+\draw[subpill, draw=cLavBd, fill=cLavBg!75] (12.72, 5.80) rectangle (13.68, 6.46);
+\node[font=\fontsize{6.8}{7.3}\selectfont\bfseries, text=cInk] at (13.20, 6.13)
+  {$a_t^\tau$};
+
+% Crisp Arrows from Agent into Tier 1 & Tier 2
+\draw[->, cCurveGreen, line width=1.0pt] (11.02, 9.70) -- (11.48, 9.70);
+\draw[->, cCurveBlue, line width=1.0pt] (11.02, 8.02) -- (11.48, 8.02);
+
+% --- Col 4: Vertically Stacked 3 Experts + Bypass Bar + 3 Output Visuals ---
+% Top Expert: 4D Side-Channel
+\draw[modbox, draw=cSageBd, fill=cSageBg, line width=0.9pt] (14.28, 8.96) rectangle (17.54, 10.40);
+\flameicon{14.56}{9.68}{0.14}
+\node[anchor=west, font=\fontsize{7.1}{7.7}\selectfont\bfseries, text=cInk] at (14.74, 9.68)
+  {4D Side-Channel};
+
+% Middle Expert: Video Expert
+\draw[modbox, draw=cSkyBd, fill=cSkyBg, line width=0.9pt] (14.28, 7.30) rectangle (17.54, 8.74);
+\snowflake{14.62}{8.02}{0.14}
+\node[anchor=west, font=\fontsize{7.7}{8.3}\selectfont\bfseries, text=cInk] at (14.90, 8.02)
+  {Video Expert};
+
+% Bottom Expert: Action Expert
+\draw[modbox, draw=cLavBd, fill=cLavBg, line width=0.9pt] (14.28, 5.64) rectangle (17.54, 7.08);
+\snowflake{14.62}{6.36}{0.14}
+\node[anchor=west, font=\fontsize{7.7}{8.3}\selectfont\bfseries, text=cInk] at (14.90, 6.36)
+  {Action Expert};
+
+% Vertical Spanning Backbone Bar
+\draw[rounded corners=3.5pt, draw=cBarBd, fill=cBarBg, line width=0.85pt, drop shadow={opacity=0.12, shadow xshift=0.5mm, shadow yshift=-0.5mm}]
+  (17.34, 5.56) rectangle (18.04, 10.48);
+\flameicon{17.69}{10.04}{0.125}
+\node[font=\fontsize{7.0}{7.5}\selectfont\bfseries, text=cInk] at (17.69, 7.82)
+  {\rotatebox{90}{Cross-Attn \& LoRA Bypass}};
+
+% Straight 1-to-1 Left-to-Right Input Arrows
+\draw[->, cCurveGreen, line width=1.0pt] (13.84, 9.68) -- (14.28, 9.68);
+\draw[->, cCurveBlue, line width=1.0pt] (13.84, 8.02) -- (14.28, 8.02);
+\draw[->, cCurveViolet, line width=1.0pt] (13.84, 6.36) -- (14.28, 6.36);
+
+% 1) Top Output: Multi-DOF Waypoint Plot (4D Velocity v_vp)
+\draw[->, cInk!85, line width=0.7pt] (18.34, 9.28) -- (18.34, 10.34);
+\draw[->, cInk!85, line width=0.7pt] (18.34, 9.28) -- (20.38, 9.28);
+\draw[cCurveGreen, line width=1.10pt, densely dashed]
+  (18.44, 9.40) -- (18.88, 9.74) -- (19.34, 9.78) -- (19.82, 10.20) -- (20.24, 10.20);
+\foreach \px/\py in {18.44/9.40, 18.88/9.74, 19.34/9.78, 19.82/10.20, 20.24/10.20} {
+  \fill[cCurveGreen] (\px,\py) circle[radius=0.042cm];
+}
+\draw[cCurveBlue, line width=1.05pt, densely dashed]
+  (18.44, 9.38) -- (18.90, 9.50) -- (19.38, 9.68) -- (19.86, 9.84) -- (20.24, 9.84);
+\foreach \px/\py in {18.90/9.50, 19.38/9.68, 19.86/9.84, 20.24/9.84} {
+  \fill[cCurveBlue] (\px,\py) circle[radius=0.040cm];
+}
+\draw[cCurveGold, line width=1.05pt, densely dashed]
+  (18.44, 9.46) -- (18.94, 9.38) -- (19.44, 9.48) -- (19.90, 9.56) -- (20.24, 9.56);
+\foreach \px/\py in {18.94/9.38, 19.44/9.48, 19.90/9.56, 20.24/9.56} {
+  \fill[cCurveGold] (\px,\py) circle[radius=0.040cm];
+}
+\node[font=\fontsize{6.6}{7.1}\selectfont\bfseries, text=cInk] at (19.36, 9.02)
+  {4D Velocity $\textcolor{cCurveGreen}{v_{\text{vp}}}$};
+
+% 2) Middle Output: 3 Staggered Predicted Video Frames
+\node[inner sep=0pt] at (19.04, 8.18)
+  {\includegraphics[width=1.18cm,height=0.74cm]{assets_new/round_exec_0_route.png}};
+\node[inner sep=0pt] at (19.34, 8.02)
+  {\includegraphics[width=1.18cm,height=0.74cm]{assets_new/round_exec_1_contact.png}};
+\node[inner sep=0pt] at (19.64, 7.86)
+  {\includegraphics[width=1.18cm,height=0.74cm]{assets_new/round_exec_2_done.png}};
+
+% 3) Bottom Output: Multi-DOF Smooth Plot (WAM Velocity v_wam)
+\draw[->, cInk!85, line width=0.7pt] (18.34, 5.98) -- (18.34, 7.04);
+\draw[->, cInk!85, line width=0.7pt] (18.34, 5.98) -- (20.38, 5.98);
+\draw[cCurveViolet, line width=1.15pt]
+  (18.44, 6.10) .. controls (18.80, 6.48) and (19.08, 6.28) .. (19.42, 6.68)
+                .. controls (19.72, 6.96) and (19.96, 6.82) .. (20.24, 6.94);
+\fill[cCurveViolet] (20.24, 6.94) circle[radius=0.042cm];
+
+\draw[cCurveBlue, line width=1.10pt]
+  (18.44, 6.06) .. controls (18.86, 6.24) and (19.20, 6.50) .. (19.64, 6.56)
+                 .. controls (19.90, 6.60) and (20.06, 6.66) .. (20.24, 6.68);
+\fill[cCurveBlue] (20.24, 6.68) circle[radius=0.040cm];
+
+\draw[cCurveGold, line width=1.10pt]
+  (18.44, 6.03) .. controls (18.90, 6.12) and (19.32, 6.32) .. (19.74, 6.36)
+              .. controls (19.96, 6.38) and (20.08, 6.34) .. (20.24, 6.40);
+\fill[cCurveGold] (20.24, 6.40) circle[radius=0.040cm];
+
+\node[font=\fontsize{6.6}{7.1}\selectfont\bfseries, text=cInk] at (19.36, 5.72)
+  {WAM Velocity $\textcolor{cCurveViolet}{v_{\text{wam}}}$};
+
+% --- Col 5 (x = 20.84 .. 23.76): HIGH-CONTRAST VELOCITY WEIGHTING -> ROBOT ---
+\draw[modbox, draw=cBarBd, fill=white, line width=0.95pt] (20.84, 7.64) rectangle (23.76, 9.56);
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cInk] at (22.30, 9.16)
+  {Velocity Weighting};
+\draw[cBarBd!70, line width=0.55pt] (21.04, 8.80) -- (23.56, 8.80);
+\node[font=\fontsize{6.4}{7.0}\selectfont\bfseries, text=cInk] at (22.30, 8.24)
+  {$v_t = \textcolor{cAgyBlue}{w_t}\textcolor{cCurveGreen}{v_{\text{vp}}} + (1\!-\!\textcolor{cAgyBlue}{w_t})\textcolor{cCurveViolet}{v_{\text{wam}}}$};
+
+% Convergence Arrows
+\draw[->, cCurveGreen, line width=1.10pt, rounded corners=2.5pt]
+  (20.38, 9.80) -- (20.64, 9.80) -- (20.64, 9.04) -- (20.84, 9.04);
+\draw[->, cCurveViolet, line width=1.10pt, rounded corners=2.5pt]
+  (20.38, 6.50) -- (20.64, 6.50) -- (20.64, 8.12) -- (20.84, 8.12);
+
+% Top Authority Weight Channel
+\draw[->, cAgyBlue, line width=1.05pt, rounded corners=3pt]
+  (9.78, 10.44) -- (9.78, 10.82) -- (22.30, 10.82) -- (22.30, 9.56);
+\draw[subpill, draw=cLeftBd, fill=cLeftBg] (14.16, 10.64) rectangle (17.98, 11.00);
+\node[font=\fontsize{6.7}{7.2}\selectfont\bfseries, text=cInk] at (16.07, 10.82)
+  {Scheduled Weight $\textcolor{cAgyBlue}{w_t(\tau)}$};
+
+% Robot Execution Box
+\draw[->, cInk, line width=1.0pt] (22.30, 7.64) -- (22.30, 6.66);
+\draw[modbox, draw=cLavBd, fill=cLavBg, line width=0.95pt] (20.84, 5.68) rectangle (23.76, 6.66);
+\node[font=\fontsize{8.1}{8.7}\selectfont\bfseries, text=cInk] at (22.30, 6.17)
+  {Action $\to$ Robot};
+
+% Bottom Closed-Loop Feedback Channel
+\draw[->, cHarTx, line width=1.05pt, rounded corners=3pt]
+  (22.30, 5.68) -- (22.30, 5.06) -- (9.78, 5.06) -- (9.78, 5.60);
+\draw[subpill, draw=cHarBd, fill=cHarBg] (13.42, 4.88) rectangle (18.72, 5.24);
+\node[font=\fontsize{6.7}{7.2}\selectfont\bfseries, text=cInk] at (16.07, 5.06)
+  {Closed-Loop Visual \& Video Feedback};
+
+% =========================================================================
+% RIGHT-BOTTOM PANEL (x = 5.40 .. 23.92, y = 0.08 .. 4.42, height = 4.34 cm):
+% REMOVED REDUNDANT "Failure Clips & Live Multi-View" BOX (#1)!
+% =========================================================================
+\draw[panel, draw=cHarBd] (5.40, 0.08) rectangle (23.92, 4.42);
+\node[font=\fontsize{10.4}{11.2}\selectfont\bfseries, text=cHarTx] at (14.66, 4.08)
+  {Closed-Loop Agentic Harness \& Experience Playbook};
+
+% --- Part 1 (x = 5.64 .. 8.30): Rollout Videos (Larger Clean Overlapping Frames, Zero Bottom Text Clutter!) ---
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cInk] at (6.97, 3.54)
+  {Rollout Videos};
+
+\node[inner sep=0pt] at (6.68, 2.34)
+  {\includegraphics[width=2.04cm,height=1.28cm]{assets_new/init_classify_objects.png}};
+\draw[cBarBd, line width=0.55pt] (5.66, 1.70) rectangle (7.70, 2.98);
+
+\fill[white, rounded corners=1.2pt] (6.66, 0.96) rectangle (8.24, 2.02);
+\node[inner sep=0pt] at (7.45, 1.49)
+  {\includegraphics[width=1.48cm,height=0.96cm]{assets_new/wristL_classify_objects.png}};
+\draw[cHarBd, line width=0.65pt, rounded corners=1pt] (6.71, 1.01) rectangle (8.19, 1.97);
+
+% --- Part 2 (x = 8.80 .. 12.04): Circular Dual-Arc Agent Loop ---
+\node[font=\fontsize{7.2}{7.8}\selectfont\itshape\bfseries, text=cLeftTx] at (10.42, 3.58)
+  {Plan \& Ground};
+\node[font=\fontsize{7.2}{7.8}\selectfont\itshape\bfseries, text=cHarTx] at (10.42, 0.40)
+  {Audit \& Distill};
+
+\draw[cBarBd, line width=0.95pt] (10.42, 1.99) circle[radius=1.22cm];
+\fill[white] (9.10, 1.30) rectangle (11.74, 2.68);
+\draw[->, cAgyBlue, line width=1.10pt] (9.56, 2.85) arc[start angle=135, end angle=45, radius=1.22cm];
+\draw[->, cHarTx, line width=1.10pt] (11.28, 1.13) arc[start angle=-45, end angle=-135, radius=1.22cm];
+
+\antigravitylogo{10.42}{2.36}{0.58}
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cInk, align=center] at (10.42, 1.62)
+  {Multimodal\\Agent};
+
+\draw[->, cInk, line width=0.95pt] (8.34, 1.99) -- (9.02, 1.99);
+\draw[->, cInk, line width=0.95pt] (11.82, 1.99) -- (12.50, 1.99);
+
+% --- Part 3 (x = 12.52 .. 17.92): Experience Playbook ---
+\draw[modbox, draw=cSageBd, fill=cSageBg!70, line width=0.85pt] (12.52, 0.34) rectangle (17.92, 3.70);
+\fill[cSageBg, rounded corners=3.2pt] (12.56, 3.26) rectangle (17.88, 3.66);
+\node[font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cSageTx] at (15.22, 3.46)
+  {Experience Playbook};
+
+% Upper 3x2 Diverse Scene Mosaic
+\draw[rounded corners=2.2pt, draw=cSageBd, fill=white] (12.72, 1.88) rectangle (17.72, 3.16);
+\node[inner sep=0pt] at (13.58, 2.82) {\includegraphics[width=1.52cm,height=0.56cm]{assets_new/clean_pour_liquid_into_cup.png}};
+\node[inner sep=0pt] at (15.22, 2.82) {\includegraphics[width=1.52cm,height=0.56cm]{assets_new/clean_solve_equation.png}};
+\node[inner sep=0pt] at (16.86, 2.82) {\includegraphics[width=1.52cm,height=0.56cm]{assets_new/clean_push_T.png}};
+\node[inner sep=0pt] at (13.58, 2.21) {\includegraphics[width=1.52cm,height=0.56cm]{assets_new/clean_classify_objects.png}};
+\node[inner sep=0pt] at (15.22, 2.21) {\includegraphics[width=1.52cm,height=0.56cm]{assets_new/clean_stack_blocks.png}};
+\node[inner sep=0pt] at (16.86, 2.21) {\includegraphics[width=1.52cm,height=0.56cm]{assets_new/clean_cover_blocks.png}};
+
+% Lower 2x2 High-Level Distilled Modules
+\draw[subpill, draw=cSageBd, fill=white] (12.72, 1.14) rectangle (15.14, 1.74);
+\node[font=\fontsize{6.3}{6.8}\selectfont\bfseries, text=cInk, align=center] at (13.93, 1.44)
+  {Authority\\Scheduling};
+
+\draw[subpill, draw=cSageBd, fill=white] (15.30, 1.14) rectangle (17.72, 1.74);
+\node[font=\fontsize{6.3}{6.8}\selectfont\bfseries, text=cInk, align=center] at (16.51, 1.44)
+  {3D Grasp \&\\Hull Geometry};
+
+\draw[subpill, draw=cSageBd, fill=white] (12.72, 0.44) rectangle (15.14, 1.04);
+\node[font=\fontsize{6.3}{6.8}\selectfont\bfseries, text=cInk, align=center] at (13.93, 0.74)
+  {Anti-Stall \&\\Slip Recovery};
+
+\draw[subpill, draw=cSageBd, fill=white] (15.30, 0.44) rectangle (17.72, 1.04);
+\node[font=\fontsize{6.3}{6.8}\selectfont\bfseries, text=cInk, align=center] at (16.51, 0.74)
+  {Dynamic \&\\Horizon Plan};
+
+\draw[->, cInk, line width=0.95pt] (17.92, 1.99) -- (18.42, 1.99);
+
+% --- Part 4 (x = 18.44 .. 23.68): Compact 3-Row Runtime Harness Loop ---
+\node[font=\fontsize{7.8}{8.4}\selectfont\bfseries, text=cInk] at (20.92, 3.60)
+  {Runtime Harness Loop};
+
+\node[inner sep=0pt] at (19.16, 2.90)
+  {\includegraphics[width=1.30cm,height=0.72cm]{assets_new/round_exec_0_route.png}};
+\draw[subpill, draw=cSkyBd, fill=cSkyBg] (19.94, 2.54) rectangle (23.16, 3.26);
+\node[font=\fontsize{7.0}{7.6}\selectfont\bfseries, text=cInk] at (21.55, 2.90)
+  {1. Plan \& 4D Route};
+
+\node[inner sep=0pt] at (19.16, 1.88)
+  {\includegraphics[width=1.30cm,height=0.72cm]{assets_new/round_exec_1_contact.png}};
+\draw[subpill, draw=cSageBd, fill=cSageBg] (19.94, 1.52) rectangle (23.16, 2.24);
+\node[font=\fontsize{7.0}{7.6}\selectfont\bfseries, text=cInk] at (21.55, 1.88)
+  {2. Contact Hand-Off};
+
+\node[inner sep=0pt] at (19.16, 0.86)
+  {\includegraphics[width=1.30cm,height=0.72cm]{assets_new/round_exec_2_done.png}};
+\draw[subpill, draw=cLavBd, fill=cLavBg] (19.94, 0.50) rectangle (23.16, 1.22);
+\node[font=\fontsize{7.0}{7.6}\selectfont\bfseries, text=cInk] at (21.55, 0.86)
+  {3. Audit \& Re-Ground};
+
+\draw[->, cInk!80, line width=0.8pt] (21.55, 2.54) -- (21.55, 2.24);
+\draw[->, cInk!80, line width=0.8pt] (21.55, 1.52) -- (21.55, 1.22);
+\draw[->, cHarTx, line width=0.95pt, densely dashed, rounded corners=2.5pt]
+  (23.16, 0.86) -- (23.56, 0.86) -- (23.56, 2.90) -- (23.16, 2.90);
+
+\end{tikzpicture}
+\end{document}

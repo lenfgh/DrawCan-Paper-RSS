@@ -22,7 +22,17 @@ figures/fig2_arch_opt1_singlecol.*
 figures/fig2_arch_opt2_doublecol.*
 figures/fig1_main_new.*
 figures/fig2_insight_new.*
-figures/fig*_r[0-9].*
+figures/fig*_r[0-9]*.png
+figures/fig*_r[0-9]*.pdf
+figures/fig*_r[0-9]*.tex
+!figures/fig1_main_r10.pdf
+!figures/fig1_main_r10.tex
+!figures/fig2_insight_r4.pdf
+!figures/fig2_insight_r4.tex
+!figures/fig3_model_r9.pdf
+!figures/fig3_model_r9.tex
+!figures/fig4_harness_r5.pdf
+!figures/fig4_harness_r5.tex
 figures/assets_new/
 figures/*.py
 
