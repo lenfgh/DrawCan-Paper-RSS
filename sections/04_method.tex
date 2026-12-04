@@ -1,32 +1,32 @@
-% Finalized Section IV: Clean Physical & Mathematical Methodology (Zero Config Soup / Code Jargon)
+% Section IV: Methodology — DrawCan (1-to-1 aligned with Fig. 3 and Fig. 4)
 \section{Methodology: DrawCan}
 \label{sec:method}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.85\textwidth]{figures/fig3_model_r9.pdf}
-  \caption{\textbf{DrawCan Architecture and Counterfactual Flow Training.} Pure-black trajectory canvases $C_t$ feed a lightweight side channel (3D Conv spatial grid, 2D Soft-Argmax keypoints, and latent residual $\Delta z_C$) gated by $\alpha\!\in\!\{0,1\}$ alongside frozen Video and Action Experts (\emph{top}), driving gated joint denoising (\emph{bottom-left}) and same-state counterfactual flow matching with brake-lock supervision (\emph{bottom-right}).}
+  \includegraphics[width=0.82\textwidth]{figures/fig3_model_r9.pdf}
+  \caption{\textbf{DrawCan Architecture and Counterfactual Flow Training.} Pure-black 4D trajectory canvases $C_t$ feed a lightweight side channel (3D Conv spatial grid, 2D Soft-Argmax keypoints, and latent residual $\Delta z_C$) gated by $\alpha\!\in\!\{0,1\}$ alongside frozen Video and Action Experts (\emph{top}), driving modality-wise gated joint denoising (\emph{bottom-left}) and same-state counterfactual flow matching with brake-lock supervision (\emph{bottom-right}).}
   \label{fig:model_arch}
 \end{figure*}
 
 \subsection{Disentangled Trajectory Canvas and Surface Grounding}
 \label{sec:method_arch}
-Given agent command $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, DrawCan leaves multi-view RGB untouched ($\|\Delta I\|_{\infty}\!=\!0$) and renders $\mathcal{G}_t$ onto a separate pure-black 17-frame trajectory canvas $C_t$ aligned with VPP-2's video-action horizon (Fig.~\ref{fig:model_arch}): historical frames $C_{t,0:8}$ project live 16-DoF gripper calipers and vertical plumb stems for visual-proprioceptive grounding, while future frames $C_{t,9:16}$ render minimum-jerk 3D paths toward $\mathcal{G}_t$ with stop markers from frame $8 + \lceil \Delta t_{\text{stop}}/4 \rceil$.
+In DrawCan, the agent specifies prompt $p_t$ as $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$: 3D surface targets $\mathcal{G}_t$, atomic skill $\mathcal{I}_{\text{skill}}$, and velocity schedule $w_t(\tau)\in[0,1]$. Leaving multi-view RGB untouched ($\|\Delta I\|_{\infty}\!=\!0$), DrawCan renders $\mathcal{G}_t$ onto a separate pure-black 17-frame spatiotemporal (\textbf{4D}: 3D geometry across time) canvas $C_t$ aligned with VPP-2's horizon (Fig.~\ref{fig:model_arch}): history frames $C_{t,0:8}$ project live 16-DoF gripper calipers and plumb stems for visual-proprioceptive grounding, while future frames $C_{t,9:16}$ render minimum-jerk 3D paths toward $\mathcal{G}_t$ with stop-ring markers from frame $8 + \lceil \Delta t_{\text{stop}}/4 \rceil$.
 
 \noindent\textbf{Surface-Consistent 3D Ray Unprojection.}
-Under an angled overhead camera $(K, R_{cw}, o_{\text{cam}})$, projecting 2D clicks $p_{\text{img}}=[u,v]$ on elevated objects or container rims onto $Z_{\text{table}}$ induces severe perspective parallax~\cite{hwang2026hamster3d}. Instead, intersecting camera ray $d = R_{cw} K^{-1}[\tilde{u}, \tilde{v}, 1]^\top$ directly with estimated surface plane $Z = Z_{\text{table}} + h_{\text{surf}}$ gives exact 3D anchor:
+Under an angled overhead camera $(K, R_{cw}, o_{\text{cam}})$, projecting 2D clicks $p_{\text{img}}=[u,v]$ on elevated objects or container rims onto $Z_{\text{table}}$ induces perspective parallax~\cite{hwang2026hamster3d}. Intersecting ray $d = R_{cw} K^{-1}[\tilde{u}, \tilde{v}, 1]^\top$ with estimated surface plane $Z = Z_{\text{table}} + h_{\text{surf}}$ yields an exact 3D anchor:
 \begin{equation}
   X_{\text{surf}} = o_{\text{cam}} + \frac{Z_{\text{table}} + h_{\text{surf}} - o_{\text{cam},z}}{d_z}\,d,
   \label{eq:ray_unproj}
 \end{equation}
-from which we reproject desired clearance $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$, tabletop plumb foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$, and planar jaw yaw $\theta_{\text{jaw}}$ onto $C_t$, leaving wrist roll/pitch compliance to VPP-2.
+from which we reproject clearance $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$, plumb foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$, and planar jaw yaw $\theta_{\text{jaw}}$ onto $C_t$, leaving wrist roll/pitch compliance to VPP-2.
 
 \noindent\textbf{Coordinate-Preserving Side-Channel Adapter.}
-Freezing all 14B VPP-2 weights, we attach $178.8\text{M}$ ($0.92\%$) zero-initialized parameters (Fig.~\ref{fig:model_arch}): (i) a blank-subtracted latent residual $(z_C - z_{\text{blank}})$ into the video expert; (ii) spatial cross-attention plus a 2D Spatial Soft-Argmax head (with zero global pooling) that extracts continuous 2D coordinates, frame-to-frame velocities, and stop indicators for all 32 action steps in the action expert; and (iii) a gateable LoRA ($\alpha\!\in\!\{0,1\}$) whose $\alpha\!=\!0$ setting recovers bit-exact native VPP-2.
+Freezing all VPP-2 weights, we attach $178.8\text{M}$ ($0.92\%$) zero-initialized parameters (Fig.~\ref{fig:model_arch}): (i) a blank-subtracted latent residual $\Delta z_C = z_C - z_{\text{blank}}$ into the Video Expert; (ii) \textbf{4D tokens} combining a 3D Conv spatial grid with 2D Spatial Soft-Argmax keypoints (zero global pooling, extracting continuous 32-step coordinates, velocities, and stop flags) for the Action Expert; and (iii) modality-wise causal and gated attention with LoRA gate $\alpha\!\in\!\{0,1\}$, where $\alpha\!=\!0$ recovers bit-exact native VPP-2.
 
 \subsection{Same-State Counterfactual Flow Matching}
 \label{sec:method_cf}
-To prevent demonstration shortcuts, we pair real bimanual demonstrations with counterfactual trajectory sketches $C_{\text{cf}}$ constructed via mid-chunk $\Delta t_{\text{stop}}$ truncations, cross-object target swaps, and blank rest canvases. Both $C_t$ and $C_{\text{cf}}$ are evaluated from the identical target-free noisy state $x_t^{\text{shared}} = (1-\sigma_{\text{cf}})\bar{q}_t + \sigma_{\text{cf}}\epsilon$ ($\sigma_{\text{cf}}\!\in\![0.75,1.0]$ over static joint hold $\bar{q}_t$ and Gaussian $\epsilon$). Because $x_t^{\text{shared}}$ leaks zero information about counterfactual action $a_{\text{cf}}$, the policy must read $C_{\text{cf}}$ to minimize:
+To prevent demonstration shortcuts, we pair real demonstrations with counterfactual sketches $C_{\text{cf}}$ via cross-object target swaps, mid-chunk $\Delta t_{\text{stop}}$ truncations, and blank rest canvases (Fig.~\ref{fig:model_arch}, \emph{bottom-right}). Under \textbf{same-state pairing}, $C_t$ and $C_{\text{cf}}$ share target-free noisy state $x_t^{\text{shared}} = (1-\sigma_{\text{cf}})\bar{q}_t + \sigma_{\text{cf}}\epsilon$ ($\sigma_{\text{cf}}\!\in\![0.75,1.0]$ over static joint hold $\bar{q}_t$ and Gaussian $\epsilon$). Since $x_t^{\text{shared}}$ leaks zero target information, the policy must read $C_{\text{cf}}$ to minimize:
 \begin{equation}
 \begin{aligned}
   \mathcal{L}_{\text{CF}} &= \mathbb{E}\!\left[\left\|v_{\theta}(x_t^{\text{shared}}, \sigma_{\text{cf}}, C_{\text{cf}}) - \tfrac{x_t^{\text{shared}} - a_{\text{cf}}}{\sigma_{\text{cf}}}\right\|_2^2\right] \\
@@ -34,20 +34,23 @@ To prevent demonstration shortcuts, we pair real bimanual demonstrations with co
 \end{aligned}
   \label{eq:cf_loss}
 \end{equation}
-where $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ aligns 3D displacement directions and $\mathcal{L}_{\text{brake}} = \sum_{k\ge k_{\text{stop}}}\|\hat{x}_{0,k}^{\text{XYZ}}-\hat{x}_{0,k-1}^{\text{XYZ}}\|_2^2$ enforces post-stop rest on single-step denoised estimate $\hat{x}_0^{\text{cf}} = x_t^{\text{shared}} - \sigma_{\text{cf}}v_\theta$.
+where $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ aligns 3D directions and \textbf{brake-lock loss} $\mathcal{L}_{\text{brake}} = \sum_{k\ge k_{\text{stop}}}\|\hat{x}_{0,k}^{\text{XYZ}}-\hat{x}_{0,k-1}^{\text{XYZ}}\|_2^2$ locks rest on $\hat{x}_0^{\text{cf}} = x_t^{\text{shared}} - \sigma_{\text{cf}}v_\theta$.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.94\linewidth]{figures/fig4_harness_r5.pdf}
-  \caption{\textbf{Closed-Loop Agentic Harness and Experience Playbook.} Task-agnostic physical rules distilled from failure rollouts (\emph{top/middle}) govern runtime subgoal planning, trajectory grounding, WAM execution, and visual audit (\emph{bottom}).}
+  \includegraphics[width=0.91\linewidth]{figures/fig4_harness_r5.pdf}
+  \caption{\textbf{Closed-Loop Harness and Experience Playbook.} Failure-distilled physical rules (\emph{top/middle}) guide runtime planning, 4D grounding, rollout, and audit (\emph{bottom}).}
   \label{fig:harness}
 \end{figure}
 
 \subsection{Dynamic Velocity Hand-Off and Agentic Harness}
 \label{sec:method_blending}
-At inference, RGB observations are encoded once per chunk; two single-pass video KV prefills---native conditioning ($\alpha\!=\!0$ on atomic skill $\mathcal{I}_{\text{skill}}$) and sketch conditioning ($\alpha\!=\!1$ on $C_t$)---feed 10-step Euler integration in the action expert ($\approx 1.8$\,s/chunk on one RTX~5090):
+At inference, RGB views are encoded once per chunk (Fig.~\ref{fig:model_arch}, \emph{top-right}). Unambiguous skills run one prior-aligned pass ($\alpha\!=\!0, w_t\!=\!0$), whereas open-world steps run two single-pass video KV prefills---native $v_{\text{wam}}$ ($\alpha\!=\!0$ on $\mathcal{I}_{\text{skill}}$) and steered $v_{\text{vp}}$ ($\alpha\!=\!1$ on $C_t$)---into 10-step Euler integration ($\approx 1.8$\,s/chunk on one RTX~5090):
 \begin{equation}
   v_t(x_t, \tau_i) = w_t(\tau_i)\,v_{\text{vp}}(x_t, \tau_i) + \bigl(1 - w_t(\tau_i)\bigr)\,v_{\text{wam}}(x_t, \tau_i),
   \label{eq:flow_blend}
 \end{equation}
-where $w_t(\tau_i) \in [0,1]$ either holds a constant gain or follows a cosine annealing schedule $w_t(\tau_i) = w_{\text{low}} + (w_{\text{high}} - w_{\text{low}})\frac{1 + \cos(\pi i / 9)}{2}$ from early trajectory routing ($\tau\!\to\!1$) to terminal contact compliance ($\tau\!\to\!0$). Within our closed-loop harness (Fig.~\ref{fig:harness}), $\pi_{\text{agent}}$ maintains a structured subtask plan and state memory across four manipulation phases (\emph{approach, grasp, transport, release}), inspecting rollout videos after every chunk to verify completion or recover from slips while delegating unambiguous contact skills ($w_t\!\to\!0$) and annealing $w_t(\tau)$ near contact.
+where $w_t(\tau_i) \in [0,1]$ is constant or cosine-annealed $w_t(\tau_i) = w_{\text{low}} + (w_{\text{high}} - w_{\text{low}})\frac{1 + \cos(\pi i / 9)}{2}$, routing early ($\tau\!\to\!1$) before returning fine contact to VPP-2 ($\tau\!\to\!0$).
+
+\noindent\textbf{Experience-Guided Runtime Harness.}
+Every $H$ steps, $\pi_{\text{agent}}$ runs a four-stage loop---\emph{Subgoal Plan $\to$ 4D Grounding $\to$ WAM Rollout $\to$ Visual Audit} (Fig.~\ref{fig:harness}, \emph{bottom})---auditing $V_{t-H:t}$~\cite{liu2023reflect} to verify completion or re-ground after slips. Offline failure rollouts are distilled into a frozen, task-agnostic \textbf{experience playbook} (Fig.~\ref{fig:harness}, \emph{top/middle}) encoding four physical rules---\emph{authority scheduling}, \emph{3D grasp and hull geometry}, \emph{anti-stall and slip recovery}, and \emph{dynamic horizon planning}---across unseen tasks.
