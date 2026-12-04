@@ -1,7 +1,7 @@
 \begin{table*}[t]
   \centering
   \scriptsize
-  \caption{Offline Prompt-Following Controllability on 14B VPP-2 Across Text Prompts, Raw-RGB Visual Marks, and DrawCan. Best metric in each column is shown in \textbf{bold}.}
+  \caption{Offline Prompt-Following Controllability on 14B VPP-2 Across Text Steering, Naive Raw-RGB Visual Prompting, and DrawCan. Best metric in each column is shown in \textbf{bold}.}
   \label{tab:offline_diagnosis}
   \renewcommand{\arraystretch}{1.05}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcccc@{}}
@@ -13,12 +13,12 @@
     Zero-Shot Subgoal Text & Stage Subgoal Text & Pretrained Only & $0.0\%$ & $0.0\%$ & $40.3\%$ & $0.0\%$ \\
     Fine-Tuned Subgoal Text & Stage Subgoal Text & Subgoal Demonstrations & $0.0\%$ & $0.0\%$ & $40.3\%$ & $0.0\%$ \\
     \midrule
-    \multicolumn{7}{@{}l}{\emph{Part B: Drawing 2D Visual Marks on Raw RGB Images}} \\
+    \multicolumn{7}{@{}l}{\emph{Part B: Naive Visual Prompting (2D Marks on Raw RGB)}} \\
     Zero-Shot RGB Marks & 2D Marks on Raw RGB & Pretrained Only & $4.5\%$ & $0.5\%$ & $38.7\%$ & $0.0\%$ \\
     Fine-Tuned RGB Marks & 2D Marks on Raw RGB & Marked Demonstrations & $4.5\%$ & $1.4\%$ & $40.3\%$ & $0.0\%$ \\
     Counterfactual RGB Marks & 2D Marks on Raw RGB & Synthetic Counterfactuals & $56.2\%$ & $24.1\%$ & $41.9\%$ & $0.0\%$ \\
     \midrule
-    \multicolumn{7}{@{}l}{\emph{Part C: Decoupled Multi-Frame Trajectory Prompting}} \\
+    \multicolumn{7}{@{}l}{\emph{Part C: Decoupled Visual Prompting (Trajectory Side-Canvas)}} \\
     DrawCan (Ours) & Trajectory Side-Canvas & Counterfactual Trajectories & \textbf{91.1\%} & \textbf{74.0\%} & \textbf{100.0\%} & \textbf{83.4\%} \\
     \bottomrule
   \end{tabular*}
