@@ -11,7 +11,7 @@
 
 \subsection{Disentangled Trajectory Canvas and Surface Grounding}
 \label{sec:method_arch}
-Rather than generating video pixels, $\pi_{\text{agent}}$ emits compact structured parameters $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, where $\mathcal{G}_t$ specifies the active arm, overhead 2D surface click $p_{\text{img}}=[u,v]$, heights $(h_{\text{surf}}, h_{\text{tcp}})$, planar jaw yaw $\theta_{\text{jaw}}$, and optional stop step $\Delta t_{\text{stop}}$ alongside skill $\mathcal{I}_{\text{skill}}$ and schedule $w_t(\tau)\in[0,1]$ (Fig.~\ref{fig:prompt_build}). Leaving multi-view RGB untouched, a deterministic renderer maps $\mathcal{G}_t$ onto a pure-black 17-frame spatiotemporal (\textbf{4D}: 3D geometry across time) canvas $C_t$ aligned with VPP-2's horizon: history frames $C_{t,0:8}$ project live 16-DoF color-coded left/right jaw calipers and vertical height stems ($\Delta z$), while future frames $C_{t,9:16}$ render minimum-jerk 3D paths from $q_t$ toward $\mathcal{G}_t$ with stop-ring markers from frame $8 + \lceil \Delta t_{\text{stop}}/4 \rceil$.
+Rather than generating video pixels, $\pi_{\text{agent}}$ emits compact structured parameters $u_t = (\mathcal{G}_t, \mathcal{I}_{\text{skill}}, w_t(\cdot))$, where $\mathcal{G}_t$ specifies the active arm, overhead 2D surface click $p_{\text{img}}=[u,v]$, heights $(h_{\text{surf}}, h_{\text{tcp}})$, jaw yaw $\theta_{\text{jaw}}$ (plus optional pour roll $\phi_{\text{roll}}$), and stop step $\Delta t_{\text{stop}}$ alongside skill $\mathcal{I}_{\text{skill}}$ and schedule $w_t(\tau)\in[0,1]$ (Fig.~\ref{fig:prompt_build}). Leaving multi-view RGB untouched, a deterministic renderer maps $\mathcal{G}_t$ onto a pure-black 17-frame spatiotemporal (\textbf{4D}: 3D geometry across time) canvas $C_t$ aligned with VPP-2's horizon: history frames $C_{t,0:8}$ project live 16-DoF color-coded left/right jaw calipers and vertical height stems ($\Delta z$), while future frames $C_{t,9:16}$ render minimum-jerk 3D paths from $q_t$ toward $\mathcal{G}_t$ with stop-ring markers from frame $8 + \lceil \Delta t_{\text{stop}}/4 \rceil$.
 
 \begin{figure}[t]
   \centering
@@ -26,22 +26,22 @@ Under an angled overhead camera $(K, R_{cw}, o_{\text{cam}})$, projecting 2D cli
   X_{\text{surf}} = o_{\text{cam}} + \frac{Z_{\text{table}} + h_{\text{surf}} - o_{\text{cam},z}}{d_z}\,d,
   \label{eq:ray_unproj}
 \end{equation}
-from which we reproject clearance $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$, tabletop foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$, and planar jaw yaw $\theta_{\text{jaw}}$ onto $C_t$, leaving wrist roll/pitch compliance to VPP-2.
+from which we reproject clearance $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$, tabletop foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$, jaw orientation $(\theta_{\text{jaw}}, \phi_{\text{roll}})$, and oriented object-hull wireframes onto $C_t$, leaving fine contact compliance to VPP-2.
 
 \noindent\textbf{Coordinate-Preserving Side-Channel Adapter.}
 Freezing the entire VPP-2 pipeline, we attach $178.8\text{M}$ zero-initialized adapter parameters~\cite{li2025controlvla} ($0.92\%$ of the full $19.4\text{B}$ model including frozen encoders; Fig.~\ref{fig:model_arch}): (i) a blank-subtracted latent residual $\Delta z_C = z_C - z_{\text{blank}}$ into the Video Expert; (ii) \textbf{4D tokens} combining a 3D Conv spatial grid with 2D Spatial Soft-Argmax keypoints (zero global pooling, extracting continuous 32-step coordinates, velocities, and stop flags) for the Action Expert; and (iii) modality-wise causal and gated attention with LoRA gate $\alpha\!\in\!\{0,1\}$, where $\alpha\!=\!0$ recovers bit-exact native VPP-2.
 
 \subsection{Same-State Counterfactual Flow Matching}
 \label{sec:method_cf}
-Training canvases $C_t$ require zero manual labels or VLM calls: the shared renderer projects 16-DoF demonstration poses $(q_{t-8:t}, a_{t:t+32})$ onto pure-black frames in hindsight, matching inference-time primitives (Fig.~\ref{fig:prompt_build}). To prevent demonstration shortcuts, we pair each state with counterfactual sketch-action pairs $(C_{\text{cf}}, a_{\text{cf}})$ synthesized via cross-object target swaps, bimanual arm flips, mid-chunk $\Delta t_{\text{stop}}$ cuts, and blank rest holds (Fig.~\ref{fig:model_arch}, \emph{bottom-right}). Under \textbf{same-state pairing}, $C_t$ and $C_{\text{cf}}$ share target-free noisy state $x_t^{\text{shared}} = (1-\sigma_{\text{cf}})\bar{q}_t + \sigma_{\text{cf}}\epsilon$ (high-noise level $\sigma_{\text{cf}}\!\in\![0.75,1.0]$ over static joint hold $\bar{q}_t$ and Gaussian $\epsilon$). Since $x_t^{\text{shared}}$ leaks zero target information, the policy must read $C_{\text{cf}}$ to minimize:
+Training canvases $C_t$ require zero manual labels or VLM calls: the shared renderer projects 16-DoF demonstration poses $(q_{t-8:t}, a_{t:t+32})$ onto pure-black frames in hindsight, matching inference-time primitives (Fig.~\ref{fig:prompt_build}). To prevent demonstration shortcuts, we pair each state with counterfactual sketch-action pairs $(C_{\text{cf}}, a_{\text{cf}})$ synthesized via cross-object target swaps, bimanual arm flips, pour-roll reversals, mid-chunk $\Delta t_{\text{stop}}$ cuts, and blank rest holds (Fig.~\ref{fig:model_arch}, \emph{bottom-right}). Under \textbf{same-state pairing}, $C_t$ and $C_{\text{cf}}$ share target-free noisy state $x_t^{\text{shared}} = (1-\sigma_{\text{cf}})\bar{q}_t + \sigma_{\text{cf}}\epsilon$ (high-noise level $\sigma_{\text{cf}}\!\in\![0.75,1.0]$ over static joint hold $\bar{q}_t$ and Gaussian $\epsilon$). Since $x_t^{\text{shared}}$ leaks zero target information, the policy must read $C_{\text{cf}}$ to minimize:
 \begin{equation}
 \begin{aligned}
   \mathcal{L}_{\text{CF}} &= \mathbb{E}\!\left[\left\|v_{\theta}(x_t^{\text{shared}}, \sigma_{\text{cf}}, C_{\text{cf}}) - \tfrac{x_t^{\text{shared}} - a_{\text{cf}}}{\sigma_{\text{cf}}}\right\|_2^2\right] \\
-  &\quad + \lambda_{\text{cos}}\mathcal{L}_{\text{cos}}^{\text{XYZ}} + \lambda_{\text{brk}}\mathcal{L}_{\text{brake}},
+  &\quad + \lambda_{\text{cos}}\mathcal{L}_{\text{cos}} + \lambda_{\text{brk}}\mathcal{L}_{\text{brake}},
 \end{aligned}
   \label{eq:cf_loss}
 \end{equation}
-where $\mathcal{L}_{\text{cos}}^{\text{XYZ}}$ aligns 3D directions and \textbf{brake-lock loss} $\mathcal{L}_{\text{brake}} = \sum_{k\ge k_{\text{stop}}}\|\hat{x}_{0,k}^{\text{XYZ}}-\hat{x}_{0,k-1}^{\text{XYZ}}\|_2^2$ locks rest on $\hat{x}_0^{\text{cf}} = x_t^{\text{shared}} - \sigma_{\text{cf}}v_\theta$.
+where $\mathcal{L}_{\text{cos}}$ aligns 3D translation and pour-rotation directions and \textbf{brake-lock loss} $\mathcal{L}_{\text{brake}} = \sum_{k\ge k_{\text{stop}}}\|\hat{x}_{0,k}^{\text{XYZ}}-\hat{x}_{0,k-1}^{\text{XYZ}}\|_2^2$ locks rest on $\hat{x}_0^{\text{cf}} = x_t^{\text{shared}} - \sigma_{\text{cf}}v_\theta$.
 
 \begin{figure}[t]
   \centering
