@@ -1,0 +1,199 @@
+\RequirePackage{fix-cm}
+\documentclass[border=1.5pt]{standalone}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% =========================================================================
+% Unified Refined AW-0 Academic Palette (Identical to Fig. 1--5)
+% =========================================================================
+\definecolor{cInk}{HTML}{14171A}
+\definecolor{cSub}{HTML}{4A525D}
+
+% 1. Botanical Sage Green (Shared Renderer & 4D Canvas)
+\definecolor{cSageBg}{HTML}{E2F0DC}
+\definecolor{cSageBd}{HTML}{82B373}
+\definecolor{cSageTx}{HTML}{356130}
+
+% 2. Periwinkle Slate Blue (Offline Training)
+\definecolor{cSkyBg}{HTML}{E3EDF9}
+\definecolor{cSkyBd}{HTML}{789ECB}
+\definecolor{cSkyTx}{HTML}{335E90}
+
+% 3. Wisteria Violet (Counterfactual Synthesis)
+\definecolor{cLavBg}{HTML}{ECE2F8}
+\definecolor{cLavBd}{HTML}{A286C7}
+\definecolor{cLavTx}{HTML}{5E4187}
+
+% 4. Warm Golden Ochre (Closed-Loop Agent Inference)
+\definecolor{cHarBg}{HTML}{FBF4E4}
+\definecolor{cHarBd}{HTML}{C69D53}
+\definecolor{cHarTx}{HTML}{946A24}
+
+% Neutral Bar & Canvas Accents
+\definecolor{cBarBg}{HTML}{ECEEF1}
+\definecolor{cBarBd}{HTML}{9AA3AE}
+\definecolor{cCanvasBg}{HTML}{0A0E14}
+\definecolor{cPinGold}{HTML}{F5C542}
+\definecolor{cPinCyan}{HTML}{4FD1C5}
+\definecolor{cPinBlue}{HTML}{63B3ED}
+\definecolor{cPinPink}{HTML}{D580FF}
+
+% Official Multicolor Google Antigravity Logo
+\newcommand{\antigravitylogo}[3]{%
+  \node[inner sep=0pt] at (#1,#2) {\includegraphics[height=#3cm]{assets_new/antigravity_logo.png}};%
+}
+
+% Crisp Numbered Callout Badge (#1=x, #2=y, #3=bgcol, #4=txtcol, #5=num)
+\newcommand{\numbadge}[5]{%
+  \filldraw[fill=#3, draw=#4, line width=0.55pt] (#1,#2) circle[radius=0.145cm];
+  \node[font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=#4] at (#1,#2) {#5};%
+}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >= {Stealth[length=1.65mm, width=1.20mm]},
+    panel/.style={rounded corners=4.2pt, line width=0.90pt, fill=white},
+    subpill/.style={rounded corners=2.6pt, line width=0.68pt}
+]
+
+% Strict Single-Column Compact Aspect Ratio: 13.08 cm x 4.82 cm (2.71 : 1)
+\fill[white] (0,0) rectangle (13.08, 4.82);
+
+% =========================================================================
+% COLUMN 1 (LEFT, x = 0.06 .. 5.56): TWO PARALLEL INPUT SOURCES
+% =========================================================================
+
+% --- 1A. TOP BOX (y = 2.52 .. 4.74): Offline Training (Zero Labels / VLM) ---
+\draw[panel, draw=cSkyBd] (0.06, 2.52) rectangle (5.56, 4.74);
+\fill[cSkyBg, rounded corners=3.5pt] (0.10, 4.30) rectangle (5.52, 4.70);
+\node[font=\fontsize{6.9}{7.4}\selectfont\bfseries, text=cSkyTx] at (2.81, 4.50)
+  {Offline Training $\cdot$ Zero Labels / VLM};
+
+% Row 1: Hindsight 16-DoF Demo
+\draw[subpill, draw=cSkyBd!90, fill=white] (0.20, 3.44) rectangle (5.42, 4.16);
+\node[font=\fontsize{6.4}{6.9}\selectfont\bfseries, text=cInk] at (2.81, 3.94)
+  {Hindsight 16-DoF Demo};
+\node[font=\fontsize{6.0}{6.4}\selectfont\bfseries, text=cSub] at (2.81, 3.63)
+  {$(q_{t-8:t},\; a_{t:t+32}) \;\to\; C_t$};
+
+% Row 2: Counterfactual Synthesis
+\draw[subpill, draw=cLavBd, fill=cLavBg!55] (0.20, 2.64) rectangle (5.42, 3.34);
+\node[font=\fontsize{6.3}{6.8}\selectfont\bfseries, text=cInk] at (2.81, 3.12)
+  {Counterfactual Synth.\ $\to (C_{\text{cf}},\, a_{\text{cf}})$};
+\node[font=\fontsize{5.7}{6.1}\selectfont\bfseries, text=cLavTx] at (2.81, 2.82)
+  {Target Swap $\cdot$ Arm Flip $\cdot$ $\Delta t_{\text{stop}}$ Cut};
+
+% --- 1B. BOTTOM BOX (y = 0.08 .. 2.34): Closed-Loop Inference (Agent, Clean Centered Header!) ---
+\draw[panel, draw=cHarBd] (0.06, 0.08) rectangle (5.56, 2.34);
+\fill[cHarBg, rounded corners=3.5pt] (0.10, 1.90) rectangle (5.52, 2.30);
+\antigravitylogo{0.94}{2.10}{0.27}
+\node[anchor=west, font=\fontsize{6.9}{7.4}\selectfont\bfseries, text=cHarTx] at (1.18, 2.10)
+  {Closed-Loop Inference $\cdot$ Agent};
+
+% Left Thumbnail: Overhead RGB w/ 2D Click [u, v] Crosshair on '0' Ring
+\node[anchor=south west, inner sep=0pt] at (0.20, 0.64)
+  {\includegraphics[width=1.44cm,height=1.08cm]{assets_new/round_obs_head_math.png}};
+\draw[cBarBd, line width=0.5pt] (0.20, 0.64) rectangle (1.64, 1.72);
+\draw[yellow!90!orange, line width=0.8pt] (0.64, 1.26) circle[radius=0.11cm];
+\draw[white, line width=0.65pt] (0.50, 1.26) -- (0.78, 1.26);
+\draw[white, line width=0.65pt] (0.64, 1.12) -- (0.64, 1.40);
+\node[font=\fontsize{5.7}{6.1}\selectfont\bfseries, text=cInk] at (0.92, 0.40)
+  {2D Click $[u,v]$};
+
+% Right Structured Spec + 3D Ray Unprojection
+\draw[subpill, draw=cHarBd!90, fill=white] (1.76, 0.94) rectangle (5.42, 1.76);
+\node[font=\fontsize{5.9}{6.4}\selectfont\bfseries, text=cInk] at (3.59, 1.50)
+  {Structured Spec: Arm (L/R), $[u,v]$};
+\node[font=\fontsize{5.8}{6.3}\selectfont\bfseries, text=cSub] at (3.59, 1.16)
+  {$(h_{\text{surf}},\, h_{\text{tcp}}),\; \theta_{\text{jaw}},\; \Delta t_{\text{stop}}$};
+
+\draw[subpill, draw=cSageBd, fill=cSageBg!65] (1.76, 0.20) rectangle (5.42, 0.80);
+\node[font=\fontsize{5.9}{6.3}\selectfont\bfseries, text=cSageTx] at (3.59, 0.50)
+  {3D Ray Unproj.\ (Eq.\ 1) \& Min-Jerk};
+
+% =========================================================================
+% COLUMN 2 (CENTER CONVERGENCE HUB, x = 5.98 .. 8.10):
+% CLEAN VERTICALLY CENTERED SHARED DETERMINISTIC RENDERER (No Overclaim Box!)
+% =========================================================================
+\draw[->, cSkyTx, line width=0.95pt, rounded corners=2.4pt]
+  (5.56, 3.63) -- (5.77, 3.63) -- (5.77, 2.76) -- (5.98, 2.76);
+\draw[->, cHarTx, line width=0.95pt, rounded corners=2.4pt]
+  (5.56, 1.21) -- (5.77, 1.21) -- (5.77, 2.06) -- (5.98, 2.06);
+
+\draw[panel, draw=cSageBd, fill=cSageBg, line width=0.95pt] (5.98, 1.32) rectangle (8.10, 3.50);
+\node[font=\fontsize{7.2}{8.3}\selectfont\bfseries, text=cInk, align=center] at (7.04, 2.68)
+  {Shared\\Deterministic\\Renderer};
+\node[font=\fontsize{6.6}{7.0}\selectfont\bfseries, text=cSageTx] at (7.04, 1.76)
+  {$(K,\, R_{cw})$};
+
+\draw[->, cSageTx, line width=1.00pt] (8.10, 2.41) -- (8.46, 2.41);
+
+% =========================================================================
+% COLUMN 3 (RIGHT, x = 8.46 .. 13.02, y = 0.08 .. 4.74):
+% 17-FRAME 4D CANVAS C_t (Centered Header, Deleted ||Delta I||_infty = 0!)
+% =========================================================================
+\draw[panel, draw=cSageTx!80] (8.46, 0.08) rectangle (13.02, 4.74);
+\fill[cSageBg, rounded corners=3.5pt] (8.50, 4.30) rectangle (12.98, 4.70);
+\node[font=\fontsize{7.0}{7.5}\selectfont\bfseries, text=cSageTx] at (10.74, 4.50)
+  {17-Frame 4D Canvas $C_t$};
+
+% Back Frame: History C_{0:8}
+\node[anchor=south west, inner sep=0pt] at (8.62, 2.54)
+  {\includegraphics[width=2.50cm,height=1.44cm]{assets_new/canvas_s0.png}};
+\draw[white!34!cCanvasBg, line width=0.50pt] (8.62, 2.54) rectangle (11.12, 3.98);
+\node[anchor=west, font=\fontsize{5.6}{6.0}\selectfont\bfseries, text=cSub] at (8.62, 4.12)
+  {History $C_{0:8}$};
+
+% Front Frame: Future C_{9:16}
+\def\cxL{9.94}
+\def\cyB{1.54}
+\def\cW{2.94}
+\def\cH{1.70}
+\node[anchor=south west, inner sep=0pt] at (\cxL, \cyB)
+  {\includegraphics[width=\cW cm,height=\cH cm]{assets_new/canvas_s2.png}};
+\draw[cSageBd, line width=0.65pt] (\cxL, \cyB) rectangle ({\cxL+\cW}, {\cyB+\cH});
+\node[anchor=east, font=\fontsize{5.6}{6.0}\selectfont\bfseries, text=cSageTx] at ({\cxL+\cW}, 3.38)
+  {Future $C_{9:16}$};
+
+% Exact Pixel-Verified Callout Pins (1, 2, 3, 4) on canvas_s2.png
+\draw[cPinPink, line width=0.65pt] ({\cxL+0.550*\cW}, {\cyB+0.435*\cH}) -- ({\cxL+0.550*\cW}, {\cyB+0.19*\cH});
+\numbadge{{\cxL+0.550*\cW}}{{\cyB+0.15*\cH}}{cCanvasBg}{cPinPink}{1}
+
+\draw[cPinCyan, line width=0.65pt] ({\cxL+0.865*\cW}, {\cyB+0.635*\cH}) -- ({\cxL+0.865*\cW}, {\cyB+0.19*\cH});
+\numbadge{{\cxL+0.865*\cW}}{{\cyB+0.15*\cH}}{cCanvasBg}{cPinCyan}{2}
+
+\draw[cPinBlue, line width=0.65pt] ({\cxL+0.341*\cW}, {\cyB+0.485*\cH}) -- ({\cxL+0.341*\cW}, {\cyB+0.19*\cH});
+\numbadge{{\cxL+0.341*\cW}}{{\cyB+0.15*\cH}}{cCanvasBg}{cPinBlue}{3}
+
+\draw[cPinGold, line width=0.65pt] ({\cxL+0.341*\cW}, {\cyB+0.665*\cH}) -- ({\cxL+0.341*\cW}, {\cyB+0.85*\cH});
+\numbadge{{\cxL+0.341*\cW}}{{\cyB+0.87*\cH}}{cCanvasBg}{cPinGold}{4}
+
+% Bottom 2x2 Primitive Legend Cards
+\draw[subpill, draw=cLavBd!85, fill=cLavBg!35] (8.58, 0.84) rectangle (10.68, 1.40);
+\numbadge{8.79}{1.12}{cLavBg}{cLavTx}{1}
+\node[anchor=west, font=\fontsize{5.5}{5.9}\selectfont\bfseries, text=cInk] at (8.97, 1.12)
+  {L/R Arm Color};
+
+\draw[subpill, draw=cSageBd!85, fill=cSageBg!45] (10.76, 0.84) rectangle (12.90, 1.40);
+\numbadge{10.96}{1.12}{cSageBg}{cSageTx}{2}
+\node[anchor=west, font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cInk] at (11.13, 1.12)
+  {Jaw Caliper ($\theta_{\text{jaw}}$)};
+
+\draw[subpill, draw=cSkyBd!85, fill=cSkyBg!45] (8.58, 0.20) rectangle (10.68, 0.76);
+\numbadge{8.79}{0.48}{cSkyBg}{cSkyTx}{3}
+\node[anchor=west, font=\fontsize{5.5}{5.9}\selectfont\bfseries, text=cInk] at (8.97, 0.48)
+  {Height Stem ($\Delta z$)};
+
+\draw[subpill, draw=cHarBd!90, fill=cHarBg!75] (10.76, 0.20) rectangle (12.90, 0.76);
+\numbadge{10.96}{0.48}{cHarBg}{cHarTx}{4}
+\node[anchor=west, font=\fontsize{5.4}{5.8}\selectfont\bfseries, text=cInk] at (11.13, 0.48)
+  {Stop Ring ($\Delta t_{\text{stop}}$)};
+
+\end{tikzpicture}
+\end{document}
