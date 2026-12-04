@@ -37,6 +37,8 @@ figures/fig*_r[0-9]*.tex
 !figures/fig3_model_r9.tex
 !figures/fig4_harness_r5.pdf
 !figures/fig4_harness_r5.tex
+!figures/fig5_open_share_r1.pdf
+!figures/fig5_open_share_r1.tex
 figures/assets_new/
 figures/*.py
 

@@ -1,0 +1,128 @@
+\RequirePackage{fix-cm}
+\documentclass[border=1.5pt]{standalone}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% =========================================================================
+% Unified Refined AW-0 Academic Palette (Matched 1-to-1 with Fig. 1--4)
+% =========================================================================
+\definecolor{cInk}{HTML}{14171A}
+\definecolor{cSub}{HTML}{4A525D}
+
+% Agent 4D Steering (w_t v_vp) — Botanical Sage Green Series
+\definecolor{cSageFill}{HTML}{CCE5C3}
+\definecolor{cSageMean}{HTML}{B6D9AA}
+\definecolor{cSageBd}{HTML}{659B57}
+\definecolor{cSageTx}{HTML}{1F471B}
+
+% Frozen VPP-2 WAM ((1-w_t) v_wam) — Wisteria Violet Series
+\definecolor{cLavFill}{HTML}{E3D6F6}
+\definecolor{cLavMean}{HTML}{D3C0F0}
+\definecolor{cLavBd}{HTML}{8E70BC}
+\definecolor{cLavTx}{HTML}{452B6B}
+
+% Clean Neutral Frame & Grid
+\definecolor{cBarBg}{HTML}{F2F4F7}
+\definecolor{cBarBd}{HTML}{9AA3AE}
+\definecolor{cGrid}{HTML}{D5DBE3}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+% Strict Compact Single-Column Aspect Ratio: 12.40 cm x 5.46 cm (2.27 : 1)
+\fill[white] (0,0) rectangle (12.40, 5.46);
+
+% =========================================================================
+% 1. TOP UNIFIED LEGEND BAR (y = 4.88 .. 5.40, Flush Right w/ Plot Frame)
+% =========================================================================
+\draw[rounded corners=2.8pt, draw=cBarBd, fill=cBarBg!75, line width=0.7pt]
+  (1.52, 4.88) rectangle (11.96, 5.40);
+
+% Left Legend Item: Agent 4D Steering (w_t v_vp)
+\filldraw[rounded corners=1.4pt, fill=cSageFill, draw=cSageBd, line width=0.75pt]
+  (1.78, 5.00) rectangle (2.20, 5.28);
+\node[anchor=west, font=\fontsize{7.5}{8.0}\selectfont\bfseries, text=cInk] at (2.30, 5.14)
+  {Agent 4D Steering ($w_t\,v_{\text{vp}}$)};
+
+% Right Legend Item: Frozen VPP-2 WAM ((1 - w_t) v_wam)
+\filldraw[rounded corners=1.4pt, fill=cLavFill, draw=cLavBd, line width=0.75pt]
+  (6.68, 5.00) rectangle (7.10, 5.28);
+\node[anchor=west, font=\fontsize{7.5}{8.0}\selectfont\bfseries, text=cInk] at (7.20, 5.14)
+  {Frozen VPP-2 WAM ($(1\!-\!w_t)\,v_{\text{wam}}$)};
+
+% =========================================================================
+% 2. PLOT AREA & VERTICAL GRIDLINES (x = 2.92 .. 11.96, width = 9.04 cm)
+% =========================================================================
+\def\xL{2.92}
+\def\wPlot{9.04}
+\def\xR{11.96}
+
+% Background & Vertical Reference Gridlines (25%, 50%, 75%)
+\fill[white] (\xL, 0.88) rectangle (\xR, 4.74);
+\foreach \p in {0.25, 0.75} {
+  \draw[cGrid, line width=0.55pt] ({\xL + \p*\wPlot}, 0.88) -- ({\xL + \p*\wPlot}, 4.74);
+}
+% 50% Midline (Subtle Dashed Reference)
+\draw[cBarBd!75, densely dashed, line width=0.65pt] ({\xL + 0.50*\wPlot}, 0.88) -- ({\xL + 0.50*\wPlot}, 4.74);
+
+% =========================================================================
+% 3. HORIZONTAL 100% STACKED BARS (8 Open-World Tasks + Overall Mean)
+% =========================================================================
+% Macro: \taskbar{y_center}{Task Name}{agent_frac}{Agent Label}{WAM Label}
+\newcommand{\taskbar}[5]{%
+  \pgfmathsetmacro{\xSplit}{\xL + #3 * \wPlot}%
+  % Task Name on Y-axis
+  \node[anchor=east, font=\fontsize{7.3}{7.8}\selectfont\bfseries, text=cInk] at (2.78, #1) {#2};
+  % Left Segment: Agent 4D Steering
+  \filldraw[fill=cSageFill, draw=cSageBd, line width=0.65pt]
+    (\xL, {#1 - 0.152}) rectangle (\xSplit, {#1 + 0.152});
+  % Right Segment: Frozen WAM
+  \filldraw[fill=cLavFill, draw=cLavBd, line width=0.65pt]
+    (\xSplit, {#1 - 0.152}) rectangle (\xR, {#1 + 0.152});
+  % Crisp Split Line
+  \draw[cInk!65, line width=0.65pt] (\xSplit, {#1 - 0.152}) -- (\xSplit, {#1 + 0.152});
+  % Segment Percentage Labels
+  \node[font=\fontsize{6.8}{7.2}\selectfont\bfseries, text=cSageTx] at ({0.5*(\xL + \xSplit)}, #1) {#4};
+  \node[font=\fontsize{6.8}{7.2}\selectfont\bfseries, text=cLavTx]  at ({0.5*(\xSplit + \xR)}, #1) {#5};
+}
+
+\taskbar{4.50}{Conveyor Pick}{0.841}{84\% Agent}{16\%}
+\taskbar{4.11}{Align Blocks}{0.765}{77\% Agent}{23\%}
+\taskbar{3.72}{Solve Equation}{0.748}{75\% Agent}{25\%}
+\taskbar{3.33}{General Pickup}{0.692}{69\% Agent}{31\%}
+\taskbar{2.94}{Classify Objects}{0.677}{68\% Agent}{32\%}
+\taskbar{2.55}{Store Tools}{0.677}{68\% Agent}{32\%}
+\taskbar{2.16}{Stack by Lang.}{0.661}{66\% Agent}{34\%}
+\taskbar{1.77}{Pour by Lang.}{0.633}{63\% Agent}{37\%}
+
+% Subtle Horizontal Dashed Divider Before Overall Summary Row
+\draw[cBarBd, densely dashed, line width=0.70pt] (0.28, 1.46) -- (\xR, 1.46);
+
+% Row 9: Bold Summary Row — Open-World Mean (70.5% / 29.5%)
+\pgfmathsetmacro{\xMeanSplit}{\xL + 0.705 * \wPlot}
+\node[anchor=east, font=\fontsize{7.5}{8.0}\selectfont\bfseries, text=cInk] at (2.78, 1.14) {Open-World Mean};
+\filldraw[fill=cSageMean, draw=cSageTx!85, line width=0.80pt]
+  (\xL, 0.97) rectangle (\xMeanSplit, 1.31);
+\filldraw[fill=cLavMean, draw=cLavTx!85, line width=0.80pt]
+  (\xMeanSplit, 0.97) rectangle (\xR, 1.31);
+\draw[cInk, line width=0.80pt] (\xMeanSplit, 0.97) -- (\xMeanSplit, 1.31);
+\node[font=\fontsize{7.1}{7.5}\selectfont\bfseries, text=cSageTx] at ({0.5*(\xL + \xMeanSplit)}, 1.14) {70.5\% Agent};
+\node[font=\fontsize{7.1}{7.5}\selectfont\bfseries, text=cLavTx]  at ({0.5*(\xMeanSplit + \xR)}, 1.14) {29.5\% WAM};
+
+% Outer Plot Frame & Axis Ticks
+\draw[cInk!85, line width=0.80pt] (\xL, 0.88) rectangle (\xR, 4.74);
+\foreach \p/\lbl in {0.00/0\%, 0.25/25\%, 0.50/50\%, 0.75/75\%, 1.00/100\%} {
+  \draw[cInk!85, line width=0.70pt] ({\xL + \p*\wPlot}, 0.88) -- ({\xL + \p*\wPlot}, 0.80);
+  \node[font=\fontsize{6.9}{7.3}\selectfont\bfseries, text=cSub] at ({\xL + \p*\wPlot}, 0.62) {\lbl};
+}
+
+% Bottom X-Axis Title
+\node[font=\fontsize{7.3}{7.8}\selectfont\bfseries, text=cInk] at ({0.5*(\xL + \xR)}, 0.22)
+  {Step-Weighted Neural Velocity Share: Agent 4D Steering vs.\ Frozen WAM (\%)};
+
+\end{tikzpicture}
+\end{document}
