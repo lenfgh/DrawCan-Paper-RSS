@@ -22,7 +22,7 @@ Under an angled overhead camera $(K, R_{cw}, o_{\text{cam}})$, projecting 2D cli
 from which we reproject clearance $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}}+h_{\text{tcp}})$, plumb foot $(X_{\text{surf},x}, X_{\text{surf},y}, Z_{\text{table}})$, and planar jaw yaw $\theta_{\text{jaw}}$ onto $C_t$, leaving wrist roll/pitch compliance to VPP-2.
 
 \noindent\textbf{Coordinate-Preserving Side-Channel Adapter.}
-Freezing all VPP-2 weights, we attach $178.8\text{M}$ ($0.92\%$) zero-initialized parameters (Fig.~\ref{fig:model_arch}): (i) a blank-subtracted latent residual $\Delta z_C = z_C - z_{\text{blank}}$ into the Video Expert; (ii) \textbf{4D tokens} combining a 3D Conv spatial grid with 2D Spatial Soft-Argmax keypoints (zero global pooling, extracting continuous 32-step coordinates, velocities, and stop flags) for the Action Expert; and (iii) modality-wise causal and gated attention with LoRA gate $\alpha\!\in\!\{0,1\}$, where $\alpha\!=\!0$ recovers bit-exact native VPP-2.
+Freezing all VPP-2 weights, we attach $178.8\text{M}$ ($0.92\%$) zero-initialized parameters~\cite{li2025controlvla} (Fig.~\ref{fig:model_arch}): (i) a blank-subtracted latent residual $\Delta z_C = z_C - z_{\text{blank}}$ into the Video Expert; (ii) \textbf{4D tokens} combining a 3D Conv spatial grid with 2D Spatial Soft-Argmax keypoints (zero global pooling, extracting continuous 32-step coordinates, velocities, and stop flags) for the Action Expert; and (iii) modality-wise causal and gated attention with LoRA gate $\alpha\!\in\!\{0,1\}$, where $\alpha\!=\!0$ recovers bit-exact native VPP-2.
 
 \subsection{Same-State Counterfactual Flow Matching}
 \label{sec:method_cf}
