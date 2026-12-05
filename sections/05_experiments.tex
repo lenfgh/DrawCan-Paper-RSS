@@ -3,17 +3,17 @@
 \label{sec:experiments}
 
 \subsection{Experimental Setup and Strict Zero-Privilege Protocol}
-We evaluate closed-loop bimanual manipulation on RoboDojo~\cite{chen2026robodojo} ARX-X5 across all $8$ official open-world tasks ($5$ frozen layouts per task $= 40$ strictly paired episodes; Table~\ref{tab:open40_main}). All runs use closed-loop execution with zero simulator state or reward access and untouched camera views over the released RoboDojo paired VPP-2 policy~\cite{guo2026vpp2}. Since stage text subgoals provide zero spatial steering in Table~\ref{tab:offline_diagnosis}, we compare \textbf{Native VPP-2} against \textbf{DrawCan} driven in closed loop by Gemini~4 Neon Extra High.
+We evaluate closed-loop bimanual manipulation on RoboDojo~\cite{chen2026robodojo} ARX-X5 across all $8$ official open-world tasks ($5$ frozen layouts per task $= 40$ strictly paired episodes; Table~\ref{tab:open40_main}). All runs use closed-loop execution with zero simulator state or reward access and untouched camera views on the released paired VPP-2 policy~\cite{guo2026vpp2}. Since stage text subgoals provide zero spatial steering in Table~\ref{tab:offline_diagnosis}, we compare \textbf{Native VPP-2} against \textbf{DrawCan} (Gemini~4 Neon Extra High).
 
 \subsection{Open-World Generalization Results}
 Although the pretrained VPP-2 policy excels on in-distribution skills with millimeter-level contact precision~\cite{guo2026vpp2}, it fails on unseen open-world tasks (Table~\ref{tab:open40_main}), reaching $0.0\%$ paired SR ($0/40$, $0.50$ mean; $3.12\%$ across all $20$ layouts/task, $160$ episodes) as its text encoder cannot ground novel categories, arithmetic expressions, or instance-specific rules.
 
-Over the identical frozen WAM, \textbf{DrawCan} achieves \emph{zero-regression} gains ($0$ paired losses across all $40$ episodes), lifting success to $17.5\%$ ($7/40$) and mean score to $21.00$ ($+20.50$ paired gain). DrawCan achieves $100\%$ completion on unseen object grasping (\texttt{general\_pickup}), solves symbolic math grounding (\texttt{solve\_equation}), and drives consistent progress across open-vocabulary sorting (\texttt{classify\_objects\_by\_language}), ordered stacking (\texttt{stack\_blocks\_by\_language}), and language-conditioned pouring (\texttt{pour\_by\_language}).
+Over the identical frozen WAM, \textbf{DrawCan} achieves \emph{zero-regression} gains ($0$ paired losses across all $40$ episodes), lifting success to $17.5\%$ ($7/40$) and mean score to $21.00$ ($+20.50$ paired gain). DrawCan achieves $100\%$ completion on unseen object grasping (\texttt{general\_pickup}), solves symbolic math grounding (\texttt{solve\_equation}), drives consistent progress on open-vocabulary sorting (\texttt{classify\_objects\_by\_language}) and ordered stacking (\texttt{stack\_blocks\_by\_language}), and achieves initial partial credit on language-conditioned pouring (\texttt{pour\_by\_language}).
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.85\linewidth]{figures/fig5_open_share_r4.pdf}
-  \caption{\textbf{Open-World Velocity Attribution.} Step-weighted neural share of Agent 4D Steering ($w_t v_{\text{vp}}$) vs.\ Frozen WAM ($(1\!-\!w_t)v_{\text{wam}}$) across all eight tasks.}
+  \includegraphics[width=0.81\linewidth]{figures/fig5_open_share_r4.pdf}
+  \caption{\textbf{Open-World Velocity Attribution.} Step-weighted neural share of Agent 4D Steering ($w_t v_{\text{vp}}$) vs.\ Frozen WAM ($(1\!-\!w_t)v_{\text{wam}}$).}
   \label{fig:open_share}
 \end{figure}
 

@@ -1,6 +1,7 @@
 # LaTeX build artifacts (keep figures/*.pdf tracked for Overleaf compilation)
 _tmp/
 /main.pdf
+/main_1338.pdf
 *.aux
 *.bbl
 *.blg
