@@ -15,17 +15,20 @@
 \usepackage{array}
 \usepackage{xcolor}
 
+% Macro for still-running Gate-5 closed-loop cells (auto-populated via generate_stage2_tables.py)
+\newcommand{\pendingcell}{\textcolor{black!55}{--}}
+
 % Clean anonymized PDF metadata
 \pdfinfo{
    /Author ()
    /Title  (From SayCan to DrawCan: Steering World-Action Models for Open-World Manipulation via Visual Prompting)
-   /Subject (Robotics: Science and Systems 2027 Stage 1 Extended Abstract)
+   /Subject (Robotics: Science and Systems 2027 Stage 2 Full Paper)
    /Keywords (World-Action Models; Visual Prompting; Flow Matching; Robotic Manipulation; Embodied Agents)
 }
 \hypersetup{
    pdfauthor={},
    pdftitle={From SayCan to DrawCan: Steering World-Action Models for Open-World Manipulation via Visual Prompting},
-   pdfsubject={Robotics: Science and Systems 2027 Stage 1 Extended Abstract},
+   pdfsubject={Robotics: Science and Systems 2027 Stage 2 Full Paper},
    pdfcreator={},
    pdfproducer={}
 }
@@ -43,24 +46,22 @@
 
 \maketitle
 
-\input{sections/00_abstract}
+\input{sections_s2/00_abstract}
 
 \IEEEpeerreviewmaketitle
 
 % =========================================================================
-% RSS 2027 Stage 1 Extended Abstract: STRICT 5 pages content + 1 page refs
+% RSS 2027 Stage 2 Full Paper (Stage-1 main.tex & main_1338.pdf untouched)
 % =========================================================================
-\input{sections/01_introduction}
-\input{sections/02_related_work}
-\input{sections/03_problem_and_diagnosis}
-\input{sections/04_method}
-\input{sections/05_experiments}
-\input{sections/06_stage2_charter}
-\input{sections/07_limitations_conclusion}
+\input{sections_s2/01_introduction}
+\input{sections_s2/02_related_work}
+\input{sections_s2/03_problem_and_diagnosis}
+\input{sections_s2/04_method}
+\input{sections_s2/05_experiments}
+\input{sections_s2/06_limitations_conclusion}
 
-% Force References onto Page 6 to guarantee strict 5+1 compliance
 \clearpage
 \bibliographystyle{plainnat}
-\bibliography{references}
+\bibliography{references_s2}
 
 \end{document}

@@ -1,0 +1,33 @@
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \caption{Controlled Paired Ablations on Frozen VPP-2 14B: (A) Off-the-Shelf SAM~3 Object-Mask Grounding and (B) In-Distribution Authority Scheduling.}
+  \label{tab:s2_ablations}
+  \setlength{\tabcolsep}{0pt}
+  \renewcommand{\arraystretch}{1.06}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cc cc@{}}
+    \toprule
+    \multicolumn{5}{@{}l}{\textbf{Part A: Off-the-Shelf SAM~3 Grounding on Unseen Open-World Manipulation (8 Tasks, 40 Paired Episodes)}} \\
+    \midrule
+    & \multicolumn{2}{c}{\textbf{w/o SAM~3 Grounding}} & \multicolumn{2}{c}{\textbf{w/ SAM~3 Grounding}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    \textbf{Multimodal Agent} & \textbf{Overall (SR\% / Mean)} & \textbf{Class.\ Lang} & \textbf{Overall (SR\% / Mean)} & \textbf{Class.\ Lang} \\
+    \midrule
+    Gemini 4 Hydrogen XHigh & 0.0\% / 1.00 & 4.0 & \textbf{7.5\% / 10.50} & \textbf{12.0} \\
+    Gemini 4 Neon Medium & 5.0\% / 6.00 & 4.0 & \textbf{7.5\% / 10.50} & \textbf{12.0} \\
+    Gemini 4 Carbon High & 7.5\% / 10.25 & 6.0 & 7.5\% / 9.75 & \textbf{18.0} \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{4.0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cc@{}}
+    \toprule
+    \multicolumn{3}{@{}l}{\textbf{Part B: Authority Scheduling on In-Distribution Manipulation (9 Tasks, 46 Paired Episodes; Gemini 4 Neon XHigh)}} \\
+    \midrule
+    \textbf{Authority Routing Policy} & \textbf{Paired SR (\%)} & \textbf{Mean Score} \\
+    \midrule
+    Native VPP-2 ($w_t\!=\!0$) & 63.0\% & 65.98 \\
+    DrawCan (Always-On High Authority) & 26.1\% & 32.61 \\
+    DrawCan (Selective Native-First Authority) & \textbf{67.4\%} & \textbf{69.89} \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}

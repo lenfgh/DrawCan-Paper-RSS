@@ -1,0 +1,47 @@
+\begin{table*}[t]
+  \centering
+  \scriptsize
+  \caption{Cross-Agent and Cross-Vendor Scaling on Frozen VPP-2 14B Across Eight Frontier Multimodal Agents (Per-Task Mean Score, Paired SR\%, and Overall Mean).}
+  \label{tab:s2_cross_agent}
+  \setlength{\tabcolsep}{0pt}
+  \renewcommand{\arraystretch}{1.04}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cccccccc cc@{}}
+    \toprule
+    \multicolumn{11}{@{}l}{\textbf{Panel A: Unseen Open-World Manipulation (8 Tasks, 40 Paired Episodes)}} \\
+    \midrule
+    \textbf{Method / Agent} & \textbf{Gen.\ Pick} & \textbf{Solve Eq.} & \textbf{Stack Lang} & \textbf{Class.\ Lang} & \textbf{Store Tools} & \textbf{Align Blk} & \textbf{Pour Lang} & \textbf{Conv.\ Pick} & \textbf{SR (\%)} & \textbf{Mean} \\
+    \midrule
+    Native VPP-2 & 0.0 & 0.0 & 20.0 & 2.0 & 0.0 & 0.0 & 0.0 & 0.0 & 2.5\% & 2.75 \\
+    \midrule
+    DrawCan (Gemini 4 Neon XHigh) & 80.0 & 0.0 & 32.0 & 12.0 & 0.0 & 0.0 & 8.0 & 0.0 & \textbf{12.5\%} & \textbf{16.50} \\
+    DrawCan (Gemini Helium XHigh) & 40.0 & 20.0 & 4.0 & 16.0 & 0.0 & 20.0 & 0.0 & 0.0 & 10.0\% & 12.50 \\
+    DrawCan (Gemini 4 Hydrogen XHigh) & 40.0 & 20.0 & 12.0 & 12.0 & 0.0 & 0.0 & 0.0 & 0.0 & 7.5\% & 10.50 \\
+    DrawCan (Gemini 4 Neon Medium) & 60.0 & 0.0 & 12.0 & 12.0 & 0.0 & 0.0 & 0.0 & 0.0 & 7.5\% & 10.50 \\
+    DrawCan (Gemini 4 Carbon High) & 60.0 & 0.0 & 0.0 & 18.0 & 0.0 & 0.0 & 0.0 & 0.0 & 7.5\% & 9.75 \\
+    \midrule
+    DrawCan (GPT-6.2 Sol XHigh) & 60.0 & 0.0 & 12.0 & 6.0 & 0.0 & 0.0 & 4.0 & 0.0 & 7.5\% & 10.25 \\
+    DrawCan (GPT-6.3 Astra XHigh) & 60.0 & 0.0 & 8.0 & 2.0 & 0.0 & 0.0 & 0.0 & 0.0 & 7.5\% & 8.75 \\
+    DrawCan (GPT-6.1 Sol XHigh) & 20.0 & 0.0 & 4.0 & 20.0 & 0.0 & 0.0 & 4.0 & 0.0 & 2.5\% & 6.00 \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{3.5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l ccccccccc cc@{}}
+    \toprule
+    \multicolumn{12}{@{}l}{\textbf{Panel B: In-Distribution Manipulation (9 Tasks, 46 Paired Episodes)}} \\
+    \midrule
+    \textbf{Method / Agent} & \textbf{Build} & \textbf{Class.} & \textbf{Cover} & \textbf{Pour} & \textbf{Press} & \textbf{Push-T} & \textbf{Dustbin} & \textbf{Stack} & \textbf{StkRnd} & \textbf{SR (\%)} & \textbf{Mean} \\
+    \midrule
+    Native VPP-2 & 66.0 & 66.0 & 100.0 & 80.0 & 80.0 & 0.0 & 100.0 & 85.8 & 12.0 & 63.0\% & 65.98 \\
+    \midrule
+    DrawCan (Gemini 4 Neon XHigh) & 100.0 & 83.0 & 100.0 & 80.0 & 80.0 & 0.0 & 88.0 & 85.8 & 9.0 & \textbf{67.4\%} & \textbf{69.89} \\
+    DrawCan (Gemini 4 Carbon High) & 100.0 & 56.0 & 100.0 & 80.0 & 80.0 & 0.0 & 100.0 & 85.8 & 6.0 & 65.2\% & 67.93 \\
+    DrawCan (Gemini 4 Hydrogen XHigh) & 100.0 & 71.0 & 100.0 & 60.0 & 100.0 & 0.0 & 88.0 & 85.8 & 3.0 & 65.2\% & 67.93 \\
+    DrawCan (Gemini Helium XHigh) & 46.0 & 64.0 & 100.0 & 80.0 & 80.0 & 0.0 & 100.0 & 100.0 & 6.0 & 60.9\% & 64.78 \\
+    DrawCan (Gemini 4 Neon Medium) & 80.0 & 56.0 & 100.0 & 80.0 & 60.0 & 0.0 & 100.0 & 85.8 & 3.0 & 60.9\% & 63.26 \\
+    \midrule
+    DrawCan (GPT-6.3 Astra XHigh) & 86.0 & 83.0 & 100.0 & 60.0 & 60.0 & 20.0 & 100.0 & 100.0 & 6.0 & \textbf{67.4\%} & 69.02 \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{1.5pt}
+  \parbox{\textwidth}{\scriptsize All agents drive the identical frozen VPP-2 14B policy using off-the-shelf SAM~3 object-hull grounding and our frozen task-agnostic playbook under strictly paired layouts with zero simulator privilege. Horizontal rules separate model vendors (Google Gemini and \mbox{OpenAI} GPT-6). Bold highlights the best overall SR and Mean per panel.}
+\end{table*}

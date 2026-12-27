@@ -1,0 +1,123 @@
+\RequirePackage{fix-cm}
+\documentclass[border=0.5pt]{standalone}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{newtxmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% =========================================================================
+% Unified Academic Palette (Stage-2 Verified VPP-2 14B Telemetry: 45,422 steps)
+% Unseen Open-World (22,684 steps, 40 eps) vs In-Distribution (22,738 steps, 46 eps)
+% =========================================================================
+\definecolor{cInk}{HTML}{14171A}
+\definecolor{cSub}{HTML}{4A525D}
+
+% Agent 4D Steering (w_t v_vp) — Botanical Sage Green
+\definecolor{cSageFill}{HTML}{CCE5C3}
+\definecolor{cSageMean}{HTML}{B0D6A3}
+\definecolor{cSageBd}{HTML}{659B57}
+\definecolor{cSageTx}{HTML}{1E461A}
+
+% Frozen VPP-2 WAM ((1-w_t) v_wam) — Wisteria Violet
+\definecolor{cLavFill}{HTML}{E3D6F6}
+\definecolor{cLavMean}{HTML}{CEB8EE}
+\definecolor{cLavBd}{HTML}{8E70BC}
+\definecolor{cLavTx}{HTML}{452B6B}
+
+\definecolor{cBarBg}{HTML}{F2F4F7}
+\definecolor{cBarBd}{HTML}{9AA3AE}
+\definecolor{cGrid}{HTML}{D5DBE3}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+% Crisp Single-Column Aspect Ratio: 12.20 cm x 6.18 cm (large, legible at 0.98\linewidth)
+\fill[white] (0.04, 0.04) rectangle (12.16, 6.14);
+
+% 1. TOP UNIFIED LEGEND BAR
+\draw[rounded corners=2.8pt, draw=cBarBd, fill=cBarBg!80, line width=0.75pt]
+  (1.22, 5.54) rectangle (12.02, 6.08);
+
+\filldraw[rounded corners=1.4pt, fill=cSageFill, draw=cSageBd, line width=0.8pt]
+  (1.50, 5.66) rectangle (1.94, 5.96);
+\node[anchor=west, font=\fontsize{8.1}{8.6}\selectfont\bfseries, text=cInk] at (2.06, 5.81)
+  {Agent 4D Steering ($w_t\,v_{\text{vp}}$)};
+
+\filldraw[rounded corners=1.4pt, fill=cLavFill, draw=cLavBd, line width=0.8pt]
+  (6.62, 5.66) rectangle (7.06, 5.96);
+\node[anchor=west, font=\fontsize{8.1}{8.6}\selectfont\bfseries, text=cInk] at (7.18, 5.81)
+  {Frozen VPP-2 WAM ($(1\!-\!w_t)\,v_{\text{wam}}$)};
+
+% 2. PLOT AREA & VERTICAL GRIDLINES
+\def\xL{3.16}
+\def\wPlot{8.86}
+\def\xR{12.02}
+
+\fill[white] (\xL, 0.94) rectangle (\xR, 5.38);
+\foreach \p in {0.25, 0.75} {
+  \draw[cGrid, line width=0.55pt] ({\xL + \p*\wPlot}, 0.94) -- ({\xL + \p*\wPlot}, 5.38);
+}
+\draw[cBarBd!80, densely dashed, line width=0.70pt] ({\xL + 0.50*\wPlot}, 0.94) -- ({\xL + 0.50*\wPlot}, 5.38);
+
+% 3. EIGHT UNSEEN OPEN-WORLD TASKS (Exact Step-Weighted Shares, 22,684 steps)
+\newcommand{\taskbar}[5]{%
+  \pgfmathsetmacro{\xSplit}{\xL + #3 * \wPlot}%
+  \node[anchor=east, font=\fontsize{7.8}{8.3}\selectfont\bfseries, text=cInk] at (3.02, #1) {#2};
+  \filldraw[fill=cSageFill, draw=cSageBd, line width=0.68pt]
+    (\xL, {#1 - 0.155}) rectangle (\xSplit, {#1 + 0.155});
+  \filldraw[fill=cLavFill, draw=cLavBd, line width=0.68pt]
+    (\xSplit, {#1 - 0.155}) rectangle (\xR, {#1 + 0.155});
+  \draw[cInk!65, line width=0.68pt] (\xSplit, {#1 - 0.155}) -- (\xSplit, {#1 + 0.155});
+  \node[font=\fontsize{7.0}{7.4}\selectfont\bfseries, text=cSageTx] at ({0.5*(\xL + \xSplit)}, #1) {#4};
+  \node[font=\fontsize{6.8}{7.2}\selectfont\bfseries, text=cLavTx]  at ({0.5*(\xSplit + \xR)}, #1) {#5};
+}
+
+\taskbar{5.14}{Conveyor Pick}{0.943}{94\%}{6\%}
+\taskbar{4.72}{Pour by Lang.}{0.889}{89\%}{11\%}
+\taskbar{4.30}{Solve Equation}{0.777}{78\%}{22\%}
+\taskbar{3.88}{Stack by Lang.}{0.762}{76\%}{24\%}
+\taskbar{3.46}{General Pickup}{0.741}{74\%}{26\%}
+\taskbar{3.04}{Align Blocks}{0.739}{74\%}{26\%}
+\taskbar{2.62}{Classify Lang.}{0.703}{70\%}{30\%}
+\taskbar{2.20}{Store Tools}{0.681}{68\%}{32\%}
+
+% Divider before Regime Comparison Summary Rows
+\draw[cBarBd, densely dashed, line width=0.80pt] (0.18, 1.90) -- (\xR, 1.90);
+
+% Summary Row A: Unseen Open-World Mean (78.1% / 21.9%)
+\pgfmathsetmacro{\xOpenSplit}{\xL + 0.781 * \wPlot}
+\node[anchor=east, font=\fontsize{8.0}{8.5}\selectfont\bfseries, text=cSageTx] at (3.02, 1.62) {Open-World Mean};
+\filldraw[fill=cSageMean, draw=cSageTx!90, line width=0.85pt]
+  (\xL, 1.44) rectangle (\xOpenSplit, 1.80);
+\filldraw[fill=cLavMean, draw=cLavTx!90, line width=0.85pt]
+  (\xOpenSplit, 1.44) rectangle (\xR, 1.80);
+\draw[cInk, line width=0.85pt] (\xOpenSplit, 1.44) -- (\xOpenSplit, 1.80);
+\node[font=\fontsize{7.4}{7.8}\selectfont\bfseries, text=cSageTx] at ({0.5*(\xL + \xOpenSplit)}, 1.62) {78.1\%};
+\node[font=\fontsize{7.4}{7.8}\selectfont\bfseries, text=cLavTx]  at ({0.5*(\xOpenSplit + \xR)}, 1.62) {21.9\%};
+
+% Summary Row B: In-Distribution Mean (21.5% / 78.5%)
+\pgfmathsetmacro{\xIdSplit}{\xL + 0.215 * \wPlot}
+\node[anchor=east, font=\fontsize{8.0}{8.5}\selectfont\bfseries, text=cLavTx] at (3.02, 1.18) {In-Dist.\ Mean};
+\filldraw[fill=cSageMean, draw=cSageTx!90, line width=0.85pt]
+  (\xL, 1.00) rectangle (\xIdSplit, 1.36);
+\filldraw[fill=cLavMean, draw=cLavTx!90, line width=0.85pt]
+  (\xIdSplit, 1.00) rectangle (\xR, 1.36);
+\draw[cInk, line width=0.85pt] (\xIdSplit, 1.00) -- (\xIdSplit, 1.36);
+\node[font=\fontsize{7.4}{7.8}\selectfont\bfseries, text=cSageTx] at ({0.5*(\xL + \xIdSplit)}, 1.18) {21.5\%};
+\node[font=\fontsize{7.4}{7.8}\selectfont\bfseries, text=cLavTx]  at ({0.5*(\xIdSplit + \xR)}, 1.18) {78.5\%};
+
+% Outer Plot Frame & Axis Ticks
+\draw[cInk!85, line width=0.85pt] (\xL, 0.94) rectangle (\xR, 5.38);
+\foreach \p/\lbl in {0.00/0\%, 0.25/25\%, 0.50/50\%, 0.75/75\%, 1.00/100\%} {
+  \draw[cInk!85, line width=0.75pt] ({\xL + \p*\wPlot}, 0.94) -- ({\xL + \p*\wPlot}, 0.85);
+  \node[font=\fontsize{7.4}{7.8}\selectfont\bfseries, text=cSub] at ({\xL + \p*\wPlot}, 0.65) {\lbl};
+}
+
+% Bottom X-Axis Title
+\node[font=\fontsize{7.9}{8.4}\selectfont\bfseries, text=cInk] at ({0.5*(\xL + \xR)}, 0.24)
+  {Step-Weighted Neural Velocity Share: Agent 4D Steering vs.\ Frozen WAM (\%)};
+
+\end{tikzpicture}
+\end{document}

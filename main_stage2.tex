@@ -1,0 +1,67 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{times}
+
+% Official RSS template packages (DO NOT alter margins, font sizes, or spacing)
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{multicol}
+\usepackage[bookmarks=true,hidelinks]{hyperref}
+
+% Standard academic math, tables, and graphics packages (Type-1 font safe)
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+
+% Macro for still-running Gate-5 closed-loop cells (auto-populated via generate_stage2_tables.py)
+\newcommand{\pendingcell}{\textcolor{black!55}{--}}
+
+% Clean anonymized PDF metadata
+\pdfinfo{
+   /Author ()
+   /Title  (From SayCan to DrawCan: Steering World-Action Models for Open-World Manipulation via Visual Prompting)
+   /Subject (Robotics: Science and Systems 2027 Stage 2 Full Paper)
+   /Keywords (World-Action Models; Visual Prompting; Flow Matching; Robotic Manipulation; Embodied Agents)
+}
+\hypersetup{
+   pdfauthor={},
+   pdftitle={From SayCan to DrawCan: Steering World-Action Models for Open-World Manipulation via Visual Prompting},
+   pdfsubject={Robotics: Science and Systems 2027 Stage 2 Full Paper},
+   pdfcreator={},
+   pdfproducer={}
+}
+
+% Suppress benign pdflatex PDF 1.5+ page-group notice on included vector figures
+\pdfsuppresswarningpagegroup=1
+
+\begin{document}
+
+% Paper title
+\title{From SayCan to DrawCan: Steering World-Action Models for Open-World Manipulation via Visual Prompting}
+
+% Double-blind anonymous author line (OpenReview Submission #1338)
+\author{Author Names Omitted for Anonymous Review. Paper-ID 1338}
+
+\maketitle
+
+\input{sections_s2/00_abstract}
+
+\IEEEpeerreviewmaketitle
+
+% =========================================================================
+% RSS 2027 Stage 2 Full Paper (Stage-1 main.tex & main_1338.pdf untouched)
+% =========================================================================
+\input{sections_s2/01_introduction}
+\input{sections_s2/02_related_work}
+\input{sections_s2/03_problem_and_diagnosis}
+\input{sections_s2/04_method}
+\input{sections_s2/05_experiments}
+\input{sections_s2/06_limitations_conclusion}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references_s2}
+
+\end{document}
