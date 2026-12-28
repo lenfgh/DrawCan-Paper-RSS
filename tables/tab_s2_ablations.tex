@@ -5,17 +5,19 @@
   \label{tab:s2_ablations}
   \setlength{\tabcolsep}{0pt}
   \renewcommand{\arraystretch}{1.06}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cc cc@{}}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l ccc ccc@{}}
     \toprule
-    \multicolumn{5}{@{}l}{\textbf{Part A: Off-the-Shelf SAM~3 Grounding on Unseen Open-World Manipulation (8 Tasks, 40 Paired Episodes)}} \\
+    \multicolumn{7}{@{}l}{\textbf{Part A: Off-the-Shelf SAM~3 Grounding on Unseen Open-World Manipulation (8 Tasks, 40 Paired Episodes)}} \\
     \midrule
-    & \multicolumn{2}{c}{\textbf{w/o SAM~3 Grounding}} & \multicolumn{2}{c}{\textbf{w/ SAM~3 Grounding}} \\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-    \textbf{Multimodal Agent} & \textbf{Overall (SR\% / Mean)} & \textbf{Class.\ Lang} & \textbf{Overall (SR\% / Mean)} & \textbf{Class.\ Lang} \\
+    & \multicolumn{3}{c}{\textbf{w/o SAM~3 Grounding}} & \multicolumn{3}{c}{\textbf{w/ SAM~3 Grounding}} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \textbf{Multimodal Agent} & \textbf{Overall (SR\% / Mean)} & \textbf{Gen.\ Pick} & \textbf{Class.\ Lang} & \textbf{Overall (SR\% / Mean)} & \textbf{Gen.\ Pick} & \textbf{Class.\ Lang} \\
     \midrule
-    Gemini 4 Hydrogen XHigh & 0.0\% / 1.00 & 4.0 & \textbf{7.5\% / 10.50} & \textbf{12.0} \\
-    Gemini 4 Neon Medium & 5.0\% / 6.00 & 4.0 & \textbf{7.5\% / 10.50} & \textbf{12.0} \\
-    Gemini 4 Carbon High & 7.5\% / 10.25 & 6.0 & 7.5\% / 9.75 & \textbf{18.0} \\
+    Gemini 4 Hydrogen XHigh & 0.0\% / 1.00 & 0.0 & 4.0 & \textbf{7.5\% / 10.50} & \textbf{40.0} & \textbf{12.0} \\
+    Gemini 4 Neon Medium & 5.0\% / 6.00 & 40.0 & 4.0 & \textbf{7.5\% / 10.50} & \textbf{60.0} & \textbf{12.0} \\
+    Gemini 4 Carbon High & 7.5\% / 10.25 & 40.0 & 6.0 & 7.5\% / 9.75 & \textbf{60.0} & \textbf{18.0} \\
+    \midrule
+    \mbox{OpenAI} GPT-6.3 Astra XHigh & 2.5\% / 3.75 & 20.0 & 10.0 & \textbf{7.5\% / 8.75} & \textbf{60.0} & 2.0 \\
     \bottomrule
   \end{tabular*}
   \vspace{4.0pt}
