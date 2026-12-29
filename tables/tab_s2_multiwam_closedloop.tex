@@ -14,10 +14,10 @@
     VPP-2 14B & Wan2.1-14B + Joint-2B (16D EE) & 178.8M / 19.4B (0.92\%) & 2.5\% / 2.75 & \textbf{12.5\% / 16.50} & 63.0\% / 65.98 & \textbf{67.4\% / 69.89} \\
     InternW0-$\Delta$ & Wan2.2-5B + RynnBrain (14D Joint) & 47.1M / 9.1B (0.52\%) & 10.0\% / 12.25 & \textbf{15.0\% / 17.25} & 34.8\% / 38.59 & \textbf{37.0\% / 42.07} \\
     WALL-OSS 1.0 Lite & Qwen3.5-VL + MoT (20D Rel-EE) & 34.0M / 6.1B (0.55\%) & 17.5\% / 18.50 & \textbf{20.0\% / 22.25} & 54.3\% / 57.93 & 52.2\% / 55.33 \\
-    Awomo-0.5I & Qwen3-VL + FLUX.2 DiT (14D Joint) & 46.5M / 8.5B (0.55\%) & 17.5\% / 24.75 & \pendingcell & 50.0\% / 53.04 & \textbf{50.0\% / 53.37} \\
+    Awomo-0.5I & Qwen3-VL + FLUX.2 DiT (14D Joint) & 46.5M / 8.5B (0.55\%) & 17.5\% / 24.75 & 10.0\% / 16.62 & 50.0\% / 53.04 & \textbf{50.0\% / 53.37} \\
     OpenWAM & Wan2.2-5B + ActionDiT (20D EE) & 58.5M / 6.8B (0.86\%) & 2.5\% / 2.75 & 0.0\% / 0.25 & 21.7\% / 27.07 & \textbf{30.4\% / 33.15} \\
     \bottomrule
   \end{tabular*}
   \vspace{1.5pt}
-  \parbox{\textwidth}{\scriptsize Strictly paired single-attempt evaluations on RoboDojo ARX-X5 with zero simulator privilege and untouched RGB observations. \textbf{Native} executes each unmodified frozen policy ($w_t\!=\!0$) at its native control horizon; \textbf{DrawCan} attaches $<\!1\%$ trainable dual-branch parameters ($w_t\!=\!0$ recovers exact native behavior). Bold denotes DrawCan outperforming its paired native backbone; \pendingcell{} marks evaluations currently in progress.}
+  \parbox{\textwidth}{\scriptsize Strictly paired single-attempt evaluations on RoboDojo ARX-X5 with zero simulator privilege and untouched RGB observations. \textbf{Native} executes each unmodified frozen policy ($w_t\!=\!0$) at its native control horizon; \textbf{DrawCan} attaches $<\!1\%$ trainable dual-branch parameters ($w_t\!=\!0$ recovers exact native behavior). Bold denotes DrawCan outperforming its paired native backbone.}
 \end{table*}
