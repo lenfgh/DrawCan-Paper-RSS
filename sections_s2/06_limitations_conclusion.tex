@@ -1,13 +1,15 @@
-% Stage-2 Section VI: Limitations and Conclusion
+% Section VI: Limitations and Conclusion
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
 
 \noindent\textbf{Limitations.}
-Our multi-WAM closed-loop evaluation and rollout forensics highlight four methodological boundaries:
+Our multi-WAM closed-loop evaluation and failure analysis highlight four methodological boundaries:
 (i)~\emph{Base-WAM Out-of-Distribution Contact Ceiling}: because DrawCan keeps the underlying WAM completely frozen, open-world closed-loop performance remains upper-bounded by the pretrained base policy's out-of-distribution contact physics, as seen when a highly obedient adapter on OpenWAM still encounters elevated vertical-spike instability on unseen objects compared to in-distribution scenes;
 (ii)~\emph{3D Orientation and Recessed-Slot Tolerance}: overhead surface-ray unprojection (Eq.~\ref{eq:ray_unproj}) paired with single-axis forearm roll enables block stacking, open-vocabulary sorting, and single-bottle transfers, yet centimeter-level landing tolerance still challenges millimeter-clearance recessed slots (\texttt{store\_tools\_in\_toolbox}) and full $SO(3)$ lateral insertions;
 (iii)~\emph{Calibrated Camera Extrinsics}: deterministic 4D reprojection assumes calibrated camera geometry $(K, R_{cw})$ and approximate surface heights rather than uncalibrated multi-view 3D reconstruction; and
 (iv)~\emph{Synchronous Turn-Based Replanning on Dynamic Targets}: executing fixed open-loop action chunks synchronized with multi-stage agent deliberation struggles to intercept fast-moving conveyor targets (\texttt{pick\_from\_conveyor\_by\_image}), motivating asynchronous replanning or velocity-conditioned shorter horizons.
+\newpage
+\input{tables/tab_s2_ablations}
 
 \noindent\textbf{Conclusion.}
-We introduced \textbf{DrawCan}, shifting agent-policy communication from low-bandwidth text (\emph{SayCan}) to universal decoupled 4D visual prompting over frozen World-Action Models. Combining a zero-contamination trajectory side-canvas, off-the-shelf semantic hull grounding, same-state counterfactual flow matching, shift-invariant denoising-time velocity hand-off, and selective native-first routing transfers reliably across five heterogeneous WAM families with under $1\%$ trainable parameters and exact native equivalence. Across diverse frontier multimodal agents and pretrained backbones, DrawCan unlocks unseen open-world manipulation while preserving and lifting in-distribution motor skills, demonstrating that coarse-to-fine visual authority hand-off bridges high-level reasoning with fine-grained contact compliance.
+We introduced \textbf{DrawCan}, shifting agent-policy communication from low-bandwidth text (\emph{SayCan}) to decoupled 4D visual prompting over frozen World-Action Models. Combining a decoupled trajectory side-canvas, off-the-shelf semantic hull grounding, same-state counterfactual flow matching, shift-invariant denoising-time velocity hand-off, and selective native-first routing transfers reliably across five heterogeneous WAM families with under $1\%$ trainable parameters and unchanged native behavior at $w_t\!=\!0$. Across diverse multimodal agents and pretrained backbones, DrawCan enables unseen open-world manipulation while preserving and improving in-distribution motor skills, showing that coarse-to-fine velocity hand-off bridges high-level reasoning with fine-grained contact compliance.

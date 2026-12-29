@@ -29,8 +29,16 @@
 \definecolor{cIce}{HTML}{326996}
 \definecolor{cRed}{HTML}{C2492B}
 
-\newcommand{\antigravitylogo}[3]{%
-  \node[inner sep=0pt] at (#1,#2) {\includegraphics[height=#3cm]{assets_new/antigravity_logo.png}};%
+% Clean pure-TikZ Multimodal Agent glyph (#1=x, #2=y, #3=height cm)
+\newcommand{\agentglyph}[3]{%
+  \begin{scope}[shift={(#1,#2)}, scale={#3*0.50}]
+    \filldraw[fill=cTopBg!85!white, draw=cAgyBlue, line width=0.68pt] (0,0) circle[radius=1.0cm];
+    \fill[cAgyBlue] (0,0.68) .. controls (0.07,0.14) and (0.14,0.07) .. (0.68,0)
+                             .. controls (0.14,-0.07) and (0.07,-0.14) .. (0,-0.68)
+                             .. controls (-0.07,-0.14) and (-0.14,-0.07) .. (-0.68,0)
+                             .. controls (-0.14,0.07) and (-0.07,0.14) .. (0,0.68) -- cycle;
+    \fill[cCurveGreen] (0.48,0.48) circle[radius=0.13cm];
+  \end{scope}%
 }
 
 \newcommand{\snowflake}[3]{%
@@ -80,7 +88,7 @@
 \draw[card, draw=cTopBd!75, fill=white!94!cTopBg] (4.62, 7.66) rectangle (9.84, 9.72);
 \draw[card, draw=cTopBd] (4.46, 7.52) rectangle (9.68, 9.58);
 
-\antigravitylogo{4.98}{9.24}{0.42}
+\agentglyph{4.98}{9.24}{0.42}
 \node[anchor=west, font=\fontsize{8.0}{8.6}\selectfont\bfseries, text=cInk] at (5.32, 9.24)
   {Failure Diagnosis Agent};
 
@@ -111,10 +119,10 @@
 \node[anchor=west, font=\fontsize{6.8}{7.3}\selectfont\bfseries, text=cMidTx] at (12.50, 7.01)
   {Distill};
 
-% DECK 2 (MIDDLE): EXPERIENCE PLAYBOOK
+% DECK 2 (MIDDLE): EXPERIENCE MEMORY
 \draw[deck, draw=cMidBd, fill=cMidBg!75] (0.08, 3.82) rectangle (14.72, 6.66);
 \node[anchor=north west, font=\fontsize{8.8}{9.5}\selectfont\bfseries, text=cMidTx] at (0.30, 6.52)
-  {EXPERIENCE PLAYBOOK};
+  {EXPERIENCE MEMORY};
 
 \draw[rounded corners=3.5pt, draw=cMidBd, fill=white, line width=0.75pt] (0.28, 3.98) rectangle (5.68, 6.02);
 \node[inner sep=0pt] at (1.22, 5.50) {\includegraphics[width=1.68cm,height=0.92cm]{assets_new/clean_pour_liquid_into_cup.png}};
@@ -131,7 +139,7 @@
 
 \draw[pill, draw=cMidBd, fill=cMidBg!65] (6.46, 5.08) rectangle (10.26, 5.82);
 \node[font=\fontsize{7.1}{7.7}\selectfont\bfseries, text=cInk] at (8.36, 5.45)
-  {Authority Scheduling};
+  {Blending Schedule};
 
 \draw[pill, draw=cMidBd, fill=cMidBg!65] (10.46, 5.08) rectangle (14.26, 5.82);
 \node[font=\fontsize{7.1}{7.7}\selectfont\bfseries, text=cInk] at (12.36, 5.45)
@@ -145,13 +153,13 @@
 \node[font=\fontsize{7.1}{7.7}\selectfont\bfseries, text=cInk] at (12.36, 4.55)
   {Dynamic \& Horizon Planning};
 
-% FROZEN PLAYBOOK DIVIDER PILL
+% FROZEN EXPERIENCE MEMORY DIVIDER PILL
 \draw[cBarBd, densely dashed, line width=0.8pt] (0.16, 3.40) -- (14.64, 3.40);
 \draw[rounded corners=8pt, draw=cMidBd, fill=white, line width=0.9pt] (4.82, 3.12) rectangle (9.98, 3.68);
 \fill[cMidTx, rounded corners=0.8pt] (5.24, 3.23) rectangle (5.52, 3.45);
 \draw[cMidTx, line width=0.85pt] (5.29, 3.45) arc[start angle=180, end angle=0, radius=0.09cm];
 \node[anchor=west, font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cMidTx] at (5.66, 3.40)
-  {Frozen Experience Playbook};
+  {Frozen Experience Memory};
 
 % DECK 3 (BOTTOM): CLOSED-LOOP RUNTIME HARNESS
 \draw[deck, draw=cBotBd, fill=cBotBg] (0.08, 0.08) rectangle (14.72, 2.98);
@@ -166,7 +174,7 @@
   {Subgoal Plan};
 
 \draw[card, draw=cTopBd, line width=0.95pt] (3.92, 1.04) rectangle (7.28, 1.98);
-\antigravitylogo{4.52}{1.51}{0.40}
+\agentglyph{4.52}{1.51}{0.40}
 \node[anchor=west, font=\fontsize{7.9}{8.5}\selectfont\bfseries, text=cInk] at (4.86, 1.51)
   {4D Grounding};
 
@@ -176,9 +184,9 @@
   {WAM Rollout};
 
 \draw[card, draw=cTopBd, line width=0.95pt] (11.40, 1.04) rectangle (14.34, 1.98);
-\antigravitylogo{12.04}{1.51}{0.40}
+\agentglyph{12.04}{1.51}{0.40}
 \node[anchor=west, font=\fontsize{7.9}{8.5}\selectfont\bfseries, text=cInk] at (12.38, 1.51)
-  {Visual Audit};
+  {Video Check};
 
 \draw[->, cInk, line width=0.95pt] (3.18, 1.51) -- (3.92, 1.51);
 \draw[->, cAgyBlue, line width=0.95pt] (7.28, 1.51) -- (7.84, 1.51);
@@ -194,7 +202,7 @@
   (12.87, 1.04) -- (12.87, 0.56) -- (5.60, 0.56) -- (5.60, 1.04);
 \draw[pill, draw=cBotBd, fill=cBotBg] (7.72, 0.35) rectangle (10.74, 0.77);
 \node[font=\fontsize{6.6}{7.1}\selectfont\bfseries, text=cInk] at (9.23, 0.56)
-  {Anomaly $\to$ Re-Ground};
+  {Failure $\to$ Replan};
 
 \end{tikzpicture}
 \end{document}

@@ -24,6 +24,7 @@
 \definecolor{cHarTx}{HTML}{946A24}
 \definecolor{cBarBg}{HTML}{ECEEF1}
 \definecolor{cBarBd}{HTML}{9AA3AE}
+\definecolor{cAgyBlue}{HTML}{2B5B94}
 \definecolor{cCanvasBg}{HTML}{0A0E14}
 \definecolor{cPinGold}{HTML}{F5C542}
 \definecolor{cPinCyan}{HTML}{4FD1C5}
@@ -33,8 +34,16 @@
 \definecolor{cPourCrimson}{HTML}{FF3030}
 \definecolor{cHorizonCyan}{HTML}{00D8FF}
 
-\newcommand{\antigravitylogo}[3]{%
-  \node[inner sep=0pt] at (#1,#2) {\includegraphics[height=#3cm]{assets_new/antigravity_logo.png}};%
+% Clean pure-TikZ Multimodal Agent glyph (#1=x, #2=y, #3=height cm)
+\newcommand{\agentglyph}[3]{%
+  \begin{scope}[shift={(#1,#2)}, scale={#3*0.50}]
+    \filldraw[fill=cSkyBg!85!white, draw=cAgyBlue, line width=0.62pt] (0,0) circle[radius=1.0cm];
+    \fill[cAgyBlue] (0,0.68) .. controls (0.07,0.14) and (0.14,0.07) .. (0.68,0)
+                             .. controls (0.14,-0.07) and (0.07,-0.14) .. (0,-0.68)
+                             .. controls (-0.07,-0.14) and (-0.14,-0.07) .. (-0.68,0)
+                             .. controls (-0.14,0.07) and (-0.07,0.14) .. (0,0.68) -- cycle;
+    \fill[cSageTx] (0.48,0.48) circle[radius=0.13cm];
+  \end{scope}%
 }
 
 \newcommand{\numbadge}[5]{%
@@ -74,7 +83,7 @@
 % --- 1B. BOTTOM BOX: Closed-Loop Inference ---
 \draw[panel, draw=cHarBd] (0.06, 0.08) rectangle (5.56, 2.34);
 \fill[cHarBg, rounded corners=3.5pt] (0.10, 1.90) rectangle (5.52, 2.30);
-\antigravitylogo{0.94}{2.10}{0.27}
+\agentglyph{0.94}{2.10}{0.27}
 \node[anchor=west, font=\fontsize{7.0}{7.5}\selectfont\bfseries, text=cHarTx] at (1.18, 2.10)
   {Closed-Loop Inference $\cdot$ Agent};
 
@@ -89,7 +98,7 @@
 
 \draw[subpill, draw=cHarBd!90, fill=white] (1.76, 0.94) rectangle (5.42, 1.76);
 \node[font=\fontsize{6.0}{6.5}\selectfont\bfseries, text=cInk] at (3.59, 1.50)
-  {Structured Spec: Arm (L/R), $[u,v]$};
+  {Prompt Parameters: Arm (L/R), $[u,v]$};
 \node[font=\fontsize{5.7}{6.2}\selectfont\bfseries, text=cSub] at (3.59, 1.16)
   {$(h_{\text{surf}},\, h_{\text{tcp}}),\; (\theta_{\text{jaw}},\, \phi_{\text{roll}}),\; \Delta t_{\text{stop}}$};
 

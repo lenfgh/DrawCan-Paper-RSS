@@ -1,35 +1,20 @@
-\begin{table*}[t]
+\begin{table}[!t]
   \centering
-  \footnotesize
-  \caption{Controlled Paired Ablations on Frozen VPP-2 14B: (A) Off-the-Shelf SAM~3 Object-Mask Grounding and (B) In-Distribution Authority Scheduling.}
+  \scriptsize
+  \caption{Closed-Loop Component Ablations on Frozen VPP-2 14B (Gemini~4 Neon XHigh; $\text{SR}\%\,/\,\text{Mean}$).}
   \label{tab:s2_ablations}
   \setlength{\tabcolsep}{0pt}
-  \renewcommand{\arraystretch}{1.06}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l ccc ccc@{}}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cc@{}}
     \toprule
-    \multicolumn{7}{@{}l}{\textbf{Part A: Off-the-Shelf SAM~3 Grounding on Unseen Open-World Manipulation (8 Tasks, 40 Paired Episodes)}} \\
+    \textbf{Configuration} & \textbf{Open-World} & \textbf{In-Dist.} \\
     \midrule
-    & \multicolumn{3}{c}{\textbf{w/o SAM~3 Grounding}} & \multicolumn{3}{c}{\textbf{w/ SAM~3 Grounding}} \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-    \textbf{Multimodal Agent} & \textbf{Overall (SR\% / Mean)} & \textbf{Gen.\ Pick} & \textbf{Class.\ Lang} & \textbf{Overall (SR\% / Mean)} & \textbf{Gen.\ Pick} & \textbf{Class.\ Lang} \\
+    Native Policy ($w_t\!=\!0$) & 2.5\% / 2.75 & 63.0\% / 65.98 \\
+    w/o Selective Routing (Always High $w_t$) & 12.5\% / 16.50 & 26.1\% / 32.61 \\
+    w/o Cosine Hand-Off (Constant $w_t$) & 10.0\% / 10.75 & -- \\
+    w/o Object-Hull Grounding & 10.0\% / 11.00 & -- \\
     \midrule
-    Gemini 4 Hydrogen XHigh & 0.0\% / 1.00 & 0.0 & 4.0 & \textbf{7.5\% / 10.50} & \textbf{40.0} & \textbf{12.0} \\
-    Gemini 4 Neon Medium & 5.0\% / 6.00 & 40.0 & 4.0 & \textbf{7.5\% / 10.50} & \textbf{60.0} & \textbf{12.0} \\
-    Gemini 4 Carbon High & 7.5\% / 10.25 & 40.0 & 6.0 & 7.5\% / 9.75 & \textbf{60.0} & \textbf{18.0} \\
-    \midrule
-    \mbox{OpenAI} GPT-6.3 Astra XHigh & 2.5\% / 3.75 & 20.0 & 10.0 & \textbf{7.5\% / 8.75} & \textbf{60.0} & 2.0 \\
+    \textbf{DrawCan (Full)} & \textbf{12.5\% / 16.50} & \textbf{67.4\% / 69.89} \\
     \bottomrule
   \end{tabular*}
-  \vspace{4.0pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cc@{}}
-    \toprule
-    \multicolumn{3}{@{}l}{\textbf{Part B: Authority Scheduling on In-Distribution Manipulation (9 Tasks, 46 Paired Episodes; Gemini 4 Neon XHigh)}} \\
-    \midrule
-    \textbf{Authority Routing Policy} & \textbf{Paired SR (\%)} & \textbf{Mean Score} \\
-    \midrule
-    Native VPP-2 ($w_t\!=\!0$) & 63.0\% & 65.98 \\
-    DrawCan (Always-On High Authority) & 26.1\% & 32.61 \\
-    DrawCan (Selective Native-First Authority) & \textbf{67.4\%} & \textbf{69.89} \\
-    \bottomrule
-  \end{tabular*}
-\end{table*}
+\end{table}

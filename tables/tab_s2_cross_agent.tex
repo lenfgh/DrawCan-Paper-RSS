@@ -1,7 +1,7 @@
 \begin{table*}[t]
   \centering
   \scriptsize
-  \caption{Cross-Agent and Cross-Vendor Scaling on Frozen VPP-2 14B Across Eight Frontier Multimodal Agents (Per-Task Mean Score, Paired SR\%, and Overall Mean).}
+  \caption{Cross-Agent and Cross-Family Scaling on Frozen VPP-2 14B Across Eight Multimodal Agents (Per-Task Mean Score, Paired SR\%, and Overall Mean).}
   \label{tab:s2_cross_agent}
   \setlength{\tabcolsep}{0pt}
   \renewcommand{\arraystretch}{1.04}
@@ -45,5 +45,5 @@
     \bottomrule
   \end{tabular*}
   \vspace{1.5pt}
-  \parbox{\textwidth}{\scriptsize All agents drive the identical frozen VPP-2 14B policy using off-the-shelf SAM~3 object-hull grounding and our frozen task-agnostic playbook under strictly paired layouts with zero simulator privilege. Horizontal rules separate model vendors (Google Gemini and \mbox{OpenAI} GPT-6). Bold highlights the best overall SR and Mean per panel.}
+  \parbox{\textwidth}{\scriptsize All agents drive the same frozen VPP-2 14B policy using off-the-shelf SAM~3 object-hull grounding and our frozen task-agnostic experience memory on paired layouts from camera and proprioceptive observations alone. Horizontal rules separate model families (Google Gemini and \mbox{OpenAI} GPT-6). Bold highlights the best overall SR and Mean per panel.}
 \end{table*}

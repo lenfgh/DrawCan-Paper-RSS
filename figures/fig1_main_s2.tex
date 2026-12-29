@@ -9,7 +9,7 @@
 \usetikzlibrary{arrows.meta,bending,positioning,calc,shadows}
 
 % =========================================================================
-% Unified Refined Academic Palette (Stage-2 clean vector build: fig1_main_s2)
+% Unified Academic Palette (fig1_main_s2)
 % =========================================================================
 \definecolor{cInk}{HTML}{14171A}
 \definecolor{cSub}{HTML}{4A525D}
@@ -55,8 +55,16 @@
 \definecolor{cIce}{HTML}{326996}
 \definecolor{cFire}{HTML}{C2492B}
 
-\newcommand{\antigravitylogo}[3]{%
-  \node[inner sep=0pt] at (#1,#2) {\includegraphics[height=#3cm]{assets_new/antigravity_logo.png}};%
+% Clean pure-TikZ Multimodal Agent glyph (#1=x, #2=y, #3=height cm)
+\newcommand{\agentglyph}[3]{%
+  \begin{scope}[shift={(#1,#2)}, scale={#3*0.50}]
+    \filldraw[fill=cSkyBg!85!white, draw=cAgyBlue, line width=0.68pt] (0,0) circle[radius=1.0cm];
+    \fill[cAgyBlue] (0,0.68) .. controls (0.07,0.14) and (0.14,0.07) .. (0.68,0)
+                             .. controls (0.14,-0.07) and (0.07,-0.14) .. (0,-0.68)
+                             .. controls (-0.07,-0.14) and (-0.14,-0.07) .. (-0.68,0)
+                             .. controls (-0.14,0.07) and (-0.07,0.14) .. (0,0.68) -- cycle;
+    \fill[cCurveGreen] (0.48,0.48) circle[radius=0.13cm];
+  \end{scope}%
 }
 
 \newcommand{\snowflake}[3]{%
@@ -144,8 +152,7 @@
 
 % =========================================================================
 % COLUMN 2 TOP (CENTER-TOP, x = 4.68 .. 19.32, y = 4.50 .. 10.28):
-% DRAWCAN FRAMEWORK (Stage-2 Fix: >=10pt separation between Cross-Attn bar
-% and WAM Velocity label + crisp top headroom for purple curve!)
+% DRAWCAN FRAMEWORK
 % =========================================================================
 \draw[panel, draw=cSageTx!75] (4.68, 4.50) rectangle (19.32, 10.28);
 \node[font=\fontsize{10.6}{11.2}\selectfont\bfseries, text=cSageTx] at (12.00, 9.98)
@@ -171,7 +178,7 @@
 
 % --- Col 2 (x = 7.00 .. 8.88): Multimodal Agent ---
 \draw[modbox, draw=cLeftBd, fill=white, line width=0.95pt] (7.00, 5.30) rectangle (8.88, 9.18);
-\antigravitylogo{7.94}{8.38}{0.68}
+\agentglyph{7.94}{8.38}{0.68}
 \node[font=\fontsize{7.9}{8.5}\selectfont\bfseries, text=cInk, align=center] at (7.94, 7.44)
   {Multimodal\\Agent};
 
@@ -314,7 +321,7 @@
 \draw[->, cCurveViolet, line width=1.05pt, rounded corners=2pt]
   (16.28, 6.08) -- (16.44, 6.08) -- (16.44, 7.98) -- (16.64, 7.98);
 
-% Tight Top Authority Weight Rail
+% Tight Top Weight Rail
 \draw[->, cAgyBlue, line width=1.00pt, rounded corners=2.8pt]
   (7.94, 9.18) -- (7.94, 9.54) -- (17.91, 9.54) -- (17.91, 9.18);
 \draw[subpill, draw=cLeftBd, fill=cLeftBg] (11.12, 9.37) rectangle (14.72, 9.71);
@@ -339,11 +346,11 @@
 
 % =========================================================================
 % COLUMN 2 BOTTOM (CENTER-BOTTOM, x = 4.68 .. 19.32, y = 0.08 .. 4.24):
-% CLOSED-LOOP AGENTIC HARNESS & EXPERIENCE PLAYBOOK
+% CLOSED-LOOP HARNESS & EXPERIENCE MEMORY
 % =========================================================================
 \draw[panel, draw=cHarBd] (4.68, 0.08) rectangle (19.32, 4.24);
 \node[font=\fontsize{10.0}{10.6}\selectfont\bfseries, text=cHarTx] at (12.00, 3.92)
-  {Closed-Loop Agentic Harness \& Experience Playbook};
+  {Closed-Loop Harness \& Experience Memory};
 
 \node[font=\fontsize{7.3}{7.9}\selectfont\bfseries, text=cInk] at (5.92, 3.42)
   {Rollout Videos};
@@ -360,14 +367,14 @@
 \node[font=\fontsize{6.8}{7.4}\selectfont\itshape\bfseries, text=cLeftTx] at (8.64, 3.40)
   {Plan \& Ground};
 \node[font=\fontsize{6.8}{7.4}\selectfont\itshape\bfseries, text=cHarTx] at (8.64, 0.40)
-  {Audit \& Distill};
+  {Verify \& Distill};
 
 \draw[-{Stealth[length=1.80mm, width=1.30mm, bend]}, cAgyBlue, line width=1.08pt, line cap=round]
   ($(8.64, 1.91) + (145:1.08)$) arc[start angle=145, end angle=35, radius=1.08cm];
 \draw[-{Stealth[length=1.80mm, width=1.30mm, bend]}, cHarTx, line width=1.08pt, line cap=round]
   ($(8.64, 1.91) + (-35:1.08)$) arc[start angle=-35, end angle=-145, radius=1.08cm];
 
-\antigravitylogo{8.64}{2.26}{0.52}
+\agentglyph{8.64}{2.26}{0.52}
 \node[font=\fontsize{7.3}{7.9}\selectfont\bfseries, text=cInk, align=center] at (8.64, 1.56)
   {Multimodal\\Agent};
 
@@ -377,7 +384,7 @@
 \draw[modbox, draw=cSageBd, fill=cSageBg!70, line width=0.85pt] (10.30, 0.30) rectangle (14.86, 3.56);
 \fill[cSageBg, rounded corners=3.0pt] (10.34, 3.14) rectangle (14.82, 3.52);
 \node[font=\fontsize{7.5}{8.1}\selectfont\bfseries, text=cSageTx] at (12.58, 3.33)
-  {Experience Playbook};
+  {Experience Memory};
 
 \draw[rounded corners=2.2pt, draw=cSageBd, fill=white] (10.46, 1.80) rectangle (14.70, 3.04);
 \node[inner sep=0pt] at (11.20, 2.71) {\includegraphics[width=1.28cm,height=0.52cm]{assets_new/clean_pour_liquid_into_cup.png}};
@@ -389,7 +396,7 @@
 
 \draw[subpill, draw=cSageBd, fill=white] (10.46, 1.08) rectangle (12.52, 1.68);
 \node[font=\fontsize{5.9}{6.4}\selectfont\bfseries, text=cInk, align=center] at (11.49, 1.38)
-  {Authority\\Scheduling};
+  {Blending\\Schedule};
 
 \draw[subpill, draw=cSageBd, fill=white] (12.64, 1.08) rectangle (14.70, 1.68);
 \node[font=\fontsize{5.9}{6.4}\selectfont\bfseries, text=cInk, align=center] at (13.67, 1.38)
@@ -424,7 +431,7 @@
   {\includegraphics[width=1.04cm,height=0.64cm]{assets_new/round_exec_2_done.png}};
 \draw[subpill, draw=cLavBd, fill=cLavBg] (16.40, 0.50) rectangle (18.84, 1.18);
 \node[font=\fontsize{6.4}{7.0}\selectfont\bfseries, text=cInk] at (17.62, 0.84)
-  {3. Audit \& Re-Ground};
+  {3. Verify \& Replan};
 
 \draw[->, cInk!80, line width=0.8pt] (17.62, 2.46) -- (17.62, 2.16);
 \draw[->, cInk!80, line width=0.8pt] (17.62, 1.48) -- (17.62, 1.18);
